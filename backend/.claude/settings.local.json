@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find / -maxdepth 4 -iname \"*AI-Automation-CI-CD*\" -not -path \"*/Library/*\")",
+      "Read(//Users/abdesamadeyes/**)",
+      "Bash(ngrok version *)"
+    ]
+  }
+}

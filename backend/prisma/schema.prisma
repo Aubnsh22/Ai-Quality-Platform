@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Review {
+  id             Int      @id @default(autoincrement())
+  prNumber       Int
+  repoFullName   String
+  senderName     String
+  aiReview       String   @db.Text
+  tnrScript      String?  @db.Text
+  status         String   @default("SUCCESS")
+  createdAt      DateTime @default(now())
+}
