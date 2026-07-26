@@ -5,11 +5,11 @@ import { PrismaClient } from '@prisma/client';
 
 const app = express();
 
-// 1. CORS Middleware (Wide-open for local dev)
+// 1. CORS Middleware - explicit localhost:3000 for local dev
 app.use(cors({
-    origin: '*',
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-GitHub-Event']
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use(express.json());
