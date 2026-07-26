@@ -11,7 +11,7 @@ app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({ status: 'OK' });
 });
 app.get('/', (req: Request, res: Response) => {
-    res.send('🚀 AI Automation CI/CD Server is Live and Running!');
+    res.json({ status: "OK", message: "AI Software Quality Backend is running!" });
 });
 app.post('/webhook/github', async (req: Request, res: Response) => {
     const eventType = req.headers['x-github-event'];
