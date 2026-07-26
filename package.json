@@ -4,8 +4,8 @@
   "private": true,
   "main": "api/index.ts",
   "scripts": {
-    "build": "prisma generate --config=prisma.config.ts && mkdir -p node_modules/@prisma && cp -R backend/node_modules/@prisma/client node_modules/@prisma/",
-    "postinstall": "prisma generate --config=prisma.config.ts && mkdir -p node_modules/@prisma && cp -R backend/node_modules/@prisma/client node_modules/@prisma/"
+    "build": "prisma generate --config=prisma.config.ts",
+    "postinstall": "prisma generate --config=prisma.config.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.9.0",
