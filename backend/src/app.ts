@@ -7,17 +7,19 @@ app.use(express.json());
 
 const prisma = new PrismaClient();
 
-app.get('/health', (req: Request, res: Response) => {
-    res.status(200).json({ status: 'OK' });
-});
-app.get('/', (req: Request, res: Response) => {
+app.get(['/', '/api'], (req: Request, res: Response) => {
     res.json({ status: "OK", message: "AI Software Quality Backend is running!" });
 });
-app.post('/webhook/github', async (req: Request, res: Response) => {
+
+app.get(['/health', '/api/health'], (req: Request, res: Response) => {
+    res.status(200).json({ status: 'OK' });
+});
+
+app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: Response) => {
     const eventType = req.headers['x-github-event'];
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-    if (eventType === 'pull_resquest') {
+    if (eventType === 'pull_request' || eventType === 'pull_resquest') {
         const action = req.body.action;
         if (action === 'opened' || action === 'synchronize') {
             const senderName = req.body.sender?.login || 'Unknown User';
