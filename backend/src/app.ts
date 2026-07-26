@@ -1,8 +1,10 @@
 import express, { Request, Response } from 'express';
+import cors from 'cors';
 import Groq from 'groq-sdk';
 import { PrismaClient } from '@prisma/client';
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const prisma = new PrismaClient();
