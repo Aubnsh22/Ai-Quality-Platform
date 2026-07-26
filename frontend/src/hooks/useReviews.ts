@@ -3,6 +3,25 @@ import axios from 'axios';
 import { Review, Stats } from '../types';
 
 const API_BASE_URL = 'http://localhost:8080/api';
+const FALLBACK_API_URL = 'http://127.0.0.1:8080/api';
+
+async function fetchWithFallback<T>(endpoint: string): Promise<T> {
+  try {
+    const response = await axios.get<T>(`${API_BASE_URL}${endpoint}`);
+    console.log(`Fetched Data from ${API_BASE_URL}${endpoint}:`, response.data);
+    return response.data;
+  } catch (err1: any) {
+    console.warn(`Primary URL ${API_BASE_URL}${endpoint} failed (${err1.message}), attempting fallback...`);
+    try {
+      const response = await axios.get<T>(`${FALLBACK_API_URL}${endpoint}`);
+      console.log(`Fetched Data from fallback ${FALLBACK_API_URL}${endpoint}:`, response.data);
+      return response.data;
+    } catch (err2: any) {
+      console.error(`Axios Error fetching ${endpoint}:`, err2);
+      throw err2;
+    }
+  }
+}
 
 // Fetch all reviews
 export function useReviews() {
@@ -10,15 +29,14 @@ export function useReviews() {
     queryKey: ['reviews'],
     queryFn: async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/reviews`);
-        console.log('Fetched Reviews Data:', response.data);
-        return Array.isArray(response.data) ? response.data : [];
+        const data = await fetchWithFallback<Review[]>('/reviews');
+        return Array.isArray(data) ? data : [];
       } catch (err) {
-        console.error('Error fetching reviews:', err);
+        console.error('Axios Error in useReviews:', err);
         return [];
       }
     },
-    refetchInterval: 2000, // auto refresh every 2s for immediate dashboard updates
+    refetchInterval: 2000, // auto refresh every 2s for live updates
   });
 }
 
@@ -28,11 +46,10 @@ export function useStats() {
     queryKey: ['stats'],
     queryFn: async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/stats`);
-        console.log('Fetched Stats Data:', response.data);
-        return response.data;
+        const data = await fetchWithFallback<Stats>('/stats');
+        return data;
       } catch (err) {
-        console.error('Error fetching stats:', err);
+        console.error('Axios Error in useStats:', err);
         return { totalReviews: 0, uniqueRepos: 0, latestReview: null };
       }
     },
@@ -46,8 +63,7 @@ export function useReview(id: number | null) {
     queryKey: ['review', id],
     queryFn: async () => {
       if (!id) throw new Error('No ID provided');
-      const response = await axios.get(`${API_BASE_URL}/reviews/${id}`);
-      return response.data;
+      return await fetchWithFallback<Review>(`/reviews/${id}`);
     },
     enabled: !!id,
   });
@@ -59,8 +75,13 @@ export function useDeleteReview() {
 
   return useMutation({
     mutationFn: async (id: number) => {
-      const response = await axios.delete(`${API_BASE_URL}/reviews/${id}`);
-      return response.data;
+      try {
+        const response = await axios.delete(`${API_BASE_URL}/reviews/${id}`);
+        return response.data;
+      } catch (err) {
+        const response = await axios.delete(`${FALLBACK_API_URL}/reviews/${id}`);
+        return response.data;
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews'] });
