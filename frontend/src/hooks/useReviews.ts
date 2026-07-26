@@ -9,10 +9,16 @@ export function useReviews() {
   return useQuery<Review[]>({
     queryKey: ['reviews'],
     queryFn: async () => {
-      const response = await axios.get(`${API_BASE_URL}/reviews`);
-      return response.data;
+      try {
+        const response = await axios.get(`${API_BASE_URL}/reviews`);
+        console.log('Fetched Reviews Data:', response.data);
+        return Array.isArray(response.data) ? response.data : [];
+      } catch (err) {
+        console.error('Error fetching reviews:', err);
+        return [];
+      }
     },
-    refetchInterval: 5000, // auto refresh every 5s for live review updates
+    refetchInterval: 2000, // auto refresh every 2s for immediate dashboard updates
   });
 }
 
@@ -21,10 +27,16 @@ export function useStats() {
   return useQuery<Stats>({
     queryKey: ['stats'],
     queryFn: async () => {
-      const response = await axios.get(`${API_BASE_URL}/stats`);
-      return response.data;
+      try {
+        const response = await axios.get(`${API_BASE_URL}/stats`);
+        console.log('Fetched Stats Data:', response.data);
+        return response.data;
+      } catch (err) {
+        console.error('Error fetching stats:', err);
+        return { totalReviews: 0, uniqueRepos: 0, latestReview: null };
+      }
     },
-    refetchInterval: 5000,
+    refetchInterval: 2000,
   });
 }
 

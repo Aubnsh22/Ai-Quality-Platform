@@ -4,11 +4,15 @@ import Groq from 'groq-sdk';
 import { PrismaClient } from '@prisma/client';
 
 const app = express();
+
+// 1. CORS Middleware (Must be first)
 app.use(cors({
-    origin: '*',
-    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    origin: ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:8080'],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-GitHub-Event']
 }));
+
 app.use(express.json());
 
 const prisma = new PrismaClient();

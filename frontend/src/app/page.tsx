@@ -16,6 +16,9 @@ export default function Dashboard() {
 
   const [selectedReview, setSelectedReview] = useState<Review | null>(null);
 
+  const totalCount = stats?.totalReviews ?? (Array.isArray(reviews) ? reviews.length : 0);
+  const uniqueCount = stats?.uniqueRepos ?? (Array.isArray(reviews) ? new Set(reviews.map((r) => r.repoFullName)).size : 0);
+
   const latestDateFormatted = stats?.latestReview
     ? new Date(stats.latestReview).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : 'None';
@@ -52,14 +55,14 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <StatCard
             title="Total Reviews"
-            value={stats?.totalReviews ?? 0}
+            value={totalCount}
             subtext="PR code reviews generated"
             icon={FileCode}
             gradient="from-indigo-600 to-blue-600"
           />
           <StatCard
             title="Unique Repositories"
-            value={stats?.uniqueRepos ?? 0}
+            value={uniqueCount}
             subtext="Active GitHub projects monitored"
             icon={FolderGit2}
             gradient="from-purple-600 to-pink-600"
