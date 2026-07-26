@@ -1,20 +1,23 @@
 import express, { Request, Response } from 'express';
 import Groq from 'groq-sdk';
 import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
 
 const app = express();
 app.use(express.json());
 
+const prisma = new PrismaClient();
+
 app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({ status: 'OK' });
 });
-
+app.get('/', (req: Request, res: Response) => {
+    res.send('🚀 AI Automation CI/CD Server is Live and Running!');
+});
 app.post('/webhook/github', async (req: Request, res: Response) => {
     const eventType = req.headers['x-github-event'];
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-    if (eventType === 'pull_request') {
+    if (eventType === 'pull_resquest') {
         const action = req.body.action;
         if (action === 'opened' || action === 'synchronize') {
             const senderName = req.body.sender?.login || 'Unknown User';
@@ -33,55 +36,60 @@ app.post('/webhook/github', async (req: Request, res: Response) => {
 
                 if (response.ok) {
                     const diffCode = await response.text();
-                    console.log(`💻 PR Diff retrieved successfully!`);
-                    console.log(`🤖 Groq AI (Llama 3.1) is generating the Code Review... please wait.`);
+                    console.log(`📄 [PR Diff Retrieved Successfully]`);
+
+                    console.log(`🤖 Groq AI (Llama 3.1) is generating Code Review...`);
 
                     const chatCompletion = await groq.chat.completions.create({
                         messages: [
                             {
-                                role: "system",
-                                content: "You are an expert software engineer. Your task is to perform a Code Review on the provided Pull Request git diff. Analyze the changes, identify potential bugs, and suggest improvements. Keep your response concise, professional, and strictly in English. Format your response using Markdown."
+                                role: 'system',
+                                content: 'You are an expert software engineer performing a GitHub Pull Request code review. Provide clear, professional Markdown feedback.'
                             },
                             {
-                                role: "user",
-                                content: `Here is the PR Git Diff:\n\n${diffCode}`
+                                role: 'user',
+                                content: `Please review the following code diff:\n\n${diffCode}`
                             }
                         ],
-                        model: "llama-3.1-8b-instant",
-                        temperature: 0.5,
+                        model: 'llama-3.1-8b-instant',
                     });
 
-                    const aiReview = chatCompletion.choices[0]?.message?.content;
-                    console.log(`\n✅ [AI REVIEW GENERATED]\n----------------------------------`);
+                    const aiReviewText = chatCompletion.choices[0]?.message?.content || 'No review generated.';
 
-                    if (aiReview) {
-                        console.log(`\n✍️ Pushing the review comment to the Pull Request...`);
-                        const commentResponse = await fetch(
-                            `https://api.github.com/repos/${repoFullName}/issues/${prNumber}/comments`,
-                            {
-                                method: 'POST',
-                                headers: {
-                                    'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
-                                    'Accept': 'application/vnd.github.v3+json',
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ body: `### 🤖 AI Code Review\n\n${aiReview}` })
+                    // 1. Post Review Comment to GitHub PR
+                    console.log(`📝 Pushing review comment to Pull Request #${prNumber}...`);
+                    await fetch(`https://api.github.com/repos/${repoFullName}/issues/${prNumber}/comments`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
+                            'Accept': 'application/vnd.github.v3+json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ body: aiReviewText })
+                    });
+                    console.log(`✅ Review comment posted to GitHub PR!`);
+
+                    // 2. Save Review to Aiven MySQL Cloud Database
+                    try {
+                        await prisma.review.create({
+                            data: {
+                                prNumber: prNumber,
+                                repoFullName: repoFullName,
+                                senderName: senderName,
+                                aiReview: aiReviewText,
+                                status: 'SUCCESS'
                             }
-                        );
-
-                        if (commentResponse.ok) {
-                            const data = await commentResponse.json();
-                            console.log(`🎉 Comment posted to PR! View it here: ${data.html_url}`);
-                        } else {
-                            const err = await commentResponse.json();
-                            console.log(`❌ Failed. Status: ${commentResponse.status}`, err);
-                        }
+                        });
+                        console.log('✅ Review successfully saved to Aiven Cloud MySQL Database!');
+                    } catch (dbError) {
+                        console.error('❌ Error saving review to Database:', dbError);
                     }
+
                 } else {
-                    console.log(`❌ Error fetching PR diff. Status: ${response.status}`);
+                    console.error(`❌ Failed to fetch PR diff: ${response.status}`);
                 }
             } catch (error) {
-                console.log(`❌ Connection error:`, error);
+                console.error(`❌ Error processing Webhook:`, error);
             }
         }
     }
