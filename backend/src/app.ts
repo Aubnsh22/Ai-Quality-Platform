@@ -4,7 +4,11 @@ import Groq from 'groq-sdk';
 import { PrismaClient } from '@prisma/client';
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-GitHub-Event']
+}));
 app.use(express.json());
 
 const prisma = new PrismaClient();
@@ -140,7 +144,25 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: R
 
                     const aiReviewText = chatCompletion.choices[0]?.message?.content || 'No review generated.';
 
-                    // 1. Post Review Comment to GitHub PR
+                    // 2. Generate Non-Regression (TNR) Test Script (Jest)
+                    console.log(`🧪 Groq AI (Llama 3.1) is generating Non-Regression (TNR) Test Script (Jest)...`);
+                    const tnrCompletion = await groq.chat.completions.create({
+                        messages: [
+                            {
+                                role: 'system',
+                                content: 'You are an expert QA automation engineer. Generate a runnable Jest non-regression test script (TypeScript/JavaScript) for the provided code diff. Output clean, well-commented test code inside markdown code blocks.'
+                            },
+                            {
+                                role: 'user',
+                                content: `Generate a Jest Non-Regression Test Script for this code diff:\n\n${diffCode}`
+                            }
+                        ],
+                        model: 'llama-3.1-8b-instant',
+                    });
+
+                    const tnrScriptText = tnrCompletion.choices[0]?.message?.content || '// No TNR script generated.';
+
+                    // 3. Post Review Comment to GitHub PR
                     console.log(`📝 Pushing review comment to Pull Request #${prNumber}...`);
                     await fetch(`https://api.github.com/repos/${repoFullName}/issues/${prNumber}/comments`, {
                         method: 'POST',
@@ -153,7 +175,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: R
                     });
                     console.log(`✅ Review comment posted to GitHub PR!`);
 
-                    // 2. Save Review to Aiven MySQL Cloud Database
+                    // 4. Save Review & TNR Script to Aiven MySQL Cloud Database
                     try {
                         await prisma.review.create({
                             data: {
@@ -161,10 +183,11 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: R
                                 repoFullName: repoFullName,
                                 senderName: senderName,
                                 aiReview: aiReviewText,
+                                tnrScript: tnrScriptText,
                                 status: 'SUCCESS'
                             }
                         });
-                        console.log('✅ Review successfully saved to Aiven Cloud MySQL Database!');
+                        console.log('✅ Review & TNR Script successfully saved to Aiven Cloud MySQL Database!');
                     } catch (dbError) {
                         console.error('❌ Error saving review to Database:', dbError);
                     }
