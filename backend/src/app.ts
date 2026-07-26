@@ -15,6 +15,86 @@ app.get(['/health', '/api/health'], (req: Request, res: Response) => {
     res.status(200).json({ status: 'OK' });
 });
 
+// GET /api/reviews - Fetch all stored reviews
+app.get(['/api/reviews', '/reviews'], async (req: Request, res: Response) => {
+    try {
+        const reviews = await prisma.review.findMany({
+            orderBy: { createdAt: 'desc' }
+        });
+        res.json(reviews);
+    } catch (error) {
+        console.error('Error fetching reviews:', error);
+        res.status(500).json({ error: 'Failed to fetch reviews' });
+    }
+});
+
+// GET /api/reviews/:id - Fetch single review by ID
+app.get(['/api/reviews/:id', '/reviews/:id'], async (req: Request, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (isNaN(id)) {
+            res.status(400).json({ error: 'Invalid review ID' });
+            return;
+        }
+        const review = await prisma.review.findUnique({
+            where: { id }
+        });
+        if (!review) {
+            res.status(404).json({ error: 'Review not found' });
+            return;
+        }
+        res.json(review);
+    } catch (error) {
+        console.error('Error fetching review:', error);
+        res.status(500).json({ error: 'Failed to fetch review' });
+    }
+});
+
+// DELETE /api/reviews/:id - Delete a review by ID
+app.delete(['/api/reviews/:id', '/reviews/:id'], async (req: Request, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (isNaN(id)) {
+            res.status(400).json({ error: 'Invalid review ID' });
+            return;
+        }
+        const review = await prisma.review.delete({
+            where: { id }
+        });
+        res.json({ message: 'Review deleted successfully', review });
+    } catch (error) {
+        console.error('Error deleting review:', error);
+        res.status(500).json({ error: 'Failed to delete review' });
+    }
+});
+
+// GET /api/stats - Aggregated database statistics
+app.get(['/api/stats', '/stats'], async (req: Request, res: Response) => {
+    try {
+        const totalReviews = await prisma.review.count();
+
+        const distinctRepos = await prisma.review.findMany({
+            select: { repoFullName: true },
+            distinct: ['repoFullName']
+        });
+        const uniqueRepos = distinctRepos.length;
+
+        const latest = await prisma.review.findFirst({
+            orderBy: { createdAt: 'desc' }
+        });
+        const latestReview = latest ? latest.createdAt : null;
+
+        res.json({
+            totalReviews,
+            uniqueRepos,
+            latestReview
+        });
+    } catch (error) {
+        console.error('Error fetching stats:', error);
+        res.status(500).json({ error: 'Failed to fetch stats' });
+    }
+});
+
 app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: Response) => {
     const eventType = req.headers['x-github-event'];
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
