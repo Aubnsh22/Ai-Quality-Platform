@@ -195,6 +195,26 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: Request, res: R
                         console.error('❌ Error saving review to Database:', dbError);
                     }
 
+                    // 5. Notify n8n Automation Workflow
+                    if (process.env.N8N_WEBHOOK_URL) {
+                        try {
+                            await fetch(process.env.N8N_WEBHOOK_URL, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    prNumber,
+                                    author: senderName,
+                                    repoFullName,
+                                    aiReview: aiReviewText,
+                                    tnrScript: tnrScriptText
+                                })
+                            });
+                            console.log('🚀 Data sent to n8n!');
+                        } catch (n8nError) {
+                            console.error('❌ Error sending data to n8n:', n8nError);
+                        }
+                    }
+
                 } else {
                     console.error(`❌ Failed to fetch PR diff: ${response.status}`);
                 }

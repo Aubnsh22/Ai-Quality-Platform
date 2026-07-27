@@ -62,6 +62,7 @@ export default function ReviewTable({
               <th className="px-6 py-3">Repository</th>
               <th className="px-6 py-3">Author</th>
               <th className="px-6 py-3">Status</th>
+              <th className="px-6 py-3">Automation</th>
               <th className="px-6 py-3">Date</th>
               <th className="px-6 py-3 text-right">Actions</th>
             </tr>
@@ -74,13 +75,14 @@ export default function ReviewTable({
                   <td className="px-6 py-4"><div className="h-4 bg-zinc-800 rounded w-36" /></td>
                   <td className="px-6 py-4"><div className="h-4 bg-zinc-800 rounded w-24" /></td>
                   <td className="px-6 py-4"><div className="h-4 bg-zinc-800 rounded w-16" /></td>
+                  <td className="px-6 py-4"><div className="h-4 bg-zinc-800 rounded w-20" /></td>
                   <td className="px-6 py-4"><div className="h-4 bg-zinc-800 rounded w-24" /></td>
                   <td className="px-6 py-4 text-right"><div className="h-4 bg-zinc-800 rounded w-20 ml-auto" /></td>
                 </tr>
               ))
             ) : filteredReviews.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">
+                <td colSpan={7} className="px-6 py-12 text-center text-zinc-500">
                   <div className="flex flex-col items-center justify-center space-y-3">
                     <Inbox className="h-10 w-10 text-zinc-600" />
                     <p className="text-sm font-medium">No code reviews found.</p>
@@ -114,6 +116,12 @@ export default function ReviewTable({
                   <td className="px-6 py-4">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       {review.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                      <span>✅</span>
+                      <span>Notified</span>
                     </span>
                   </td>
                   <td className="px-6 py-4 text-xs text-zinc-400">
