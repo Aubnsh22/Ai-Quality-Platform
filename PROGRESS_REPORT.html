@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Software Quality Platform — Progress Report | PFA 2026</title>
+  <style>
+    /* ============================
+       BASE & VARIABLES
+    ============================ */
+    :root {
+      --bg:          #f4f6fb;
+      --surface:     #ffffff;
+      --surface-2:   #f0f4ff;
+      --border:      #dde3f0;
+      --text:        #1a1d2e;
+      --text-muted:  #6b7280;
+      --accent:      #4f46e5;
+      --accent-2:    #7c3aed;
+      --accent-3:    #0ea5e9;
+      --success:     #059669;
+      --warning:     #d97706;
+      --danger:      #dc2626;
+      --teal:        #0d9488;
+      --gradient:    linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0ea5e9 100%);
+      --shadow-sm:   0 1px 4px rgba(79,70,229,.08);
+      --shadow-md:   0 4px 24px rgba(79,70,229,.12);
+      --shadow-lg:   0 12px 48px rgba(79,70,229,.18);
+      --radius:      14px;
+      --radius-sm:   8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ============================
+       PRINT STYLES
+    ============================ */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      section, .card { box-shadow: none !important; border: 1px solid #ccc; }
+      .hero { background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ============================
+       HERO HEADER
+    ============================ */
+    .hero {
+      background: var(--gradient);
+      color: #fff;
+      padding: 60px 40px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      opacity: .85;
+      max-width: 600px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-meta-item .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .65;
+      font-weight: 600;
+    }
+
+    .hero-meta-item .value {
+      font-size: 14px;
+      font-weight: 700;
+      opacity: .95;
+    }
+
+    /* ============================
+       MAIN LAYOUT
+    ============================ */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-label .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    p { color: var(--text-muted); margin-bottom: 12px; }
+
+    /* ============================
+       CARDS
+    ============================ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s;
+    }
+
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* ============================
+       EXECUTIVE SUMMARY
+    ============================ */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) { .summary-grid { grid-template-columns: 1fr; } }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .stat-card.indigo::before  { background: linear-gradient(90deg, #4f46e5, #7c3aed); }
+    .stat-card.teal::before    { background: linear-gradient(90deg, #0ea5e9, #0d9488); }
+    .stat-card.purple::before  { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+    .stat-card.green::before   { background: linear-gradient(90deg, #059669, #0ea5e9); }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* ============================
+       ARCHITECTURE DIAGRAM
+    ============================ */
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .arch-diagram .arch-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      min-width: 560px;
+    }
+
+    .arch-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .arch-box {
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      min-width: 110px;
+      line-height: 1.4;
+    }
+
+    .arch-box.github   { background: #24292e; color: #fff; }
+    .arch-box.backend  { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+    .arch-box.groq     { background: linear-gradient(135deg, #0ea5e9, #0d9488); color: #fff; }
+    .arch-box.db       { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .arch-box.frontend { background: linear-gradient(135deg, #1a1d2e, #4f46e5); color: #fff; }
+    .arch-box.n8n      { background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; }
+
+    .arch-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-align: center; }
+
+    .arch-arrow {
+      font-size: 20px;
+      color: var(--border);
+      padding: 0 6px;
+      align-self: center;
+      margin-top: -12px;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .arch-vert {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 8px 0;
+    }
+
+    .arch-vert-arrow { font-size: 18px; color: var(--border); }
+
+    /* ============================
+       FEATURES
+    ============================ */
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .feature-icon.indigo  { background: #eef2ff; }
+    .feature-icon.teal    { background: #f0fdfa; }
+    .feature-icon.purple  { background: #faf5ff; }
+    .feature-icon.amber   { background: #fffbeb; }
+    .feature-icon.sky     { background: #f0f9ff; }
+    .feature-icon.orange  { background: #fff7ed; }
+
+    .feature-body { flex: 1; }
+
+    .feature-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge.green  { background: #dcfce7; color: #166534; }
+    .badge.blue   { background: #dbeafe; color: #1e40af; }
+    .badge.purple { background: #ede9fe; color: #5b21b6; }
+    .badge.amber  { background: #fef3c7; color: #92400e; }
+    .badge.teal   { background: #ccfbf1; color: #134e4a; }
+    .badge.sky    { background: #e0f2fe; color: #075985; }
+    .badge.orange { background: #ffedd5; color: #9a3412; }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 3px 0;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ============================
+       SCREENSHOTS
+    ============================ */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .screenshot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .screenshot-placeholder {
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .screenshot-placeholder .ph-icon { font-size: 40px; opacity: .6; }
+    .screenshot-placeholder .ph-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      opacity: .5;
+    }
+
+    .screenshot-placeholder .ph-num {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,.25);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(255,255,255,.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .ph-1 { background: linear-gradient(135deg, #24292e, #4f46e5); color: #fff; }
+    .ph-2 { background: linear-gradient(135deg, #0ea5e9, #7c3aed); color: #fff; }
+    .ph-3 { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; }
+    .ph-4 { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .ph-5 { background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; }
+
+    .screenshot-info {
+      padding: 16px 18px;
+    }
+
+    .screenshot-info h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .screenshot-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ============================
+       FUTURE IMPROVEMENTS
+    ============================ */
+    .future-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .future-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .future-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .future-body h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .future-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .future-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eef2ff;
+      border-radius: 100px;
+      padding: 2px 10px;
+    }
+
+    /* ============================
+       TECH STACK TABLE
+    ============================ */
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .stack-table th {
+      background: var(--surface-2);
+      padding: 10px 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .stack-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .stack-table tr:last-child td { border-bottom: none; }
+    .stack-table tr:hover td { background: var(--surface-2); }
+
+    .stack-table td:first-child {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ============================
+       STATUS BAR
+    ============================ */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+      margin-bottom: 32px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    /* ============================
+       DIVIDER
+    ============================ */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    .footer {
+      background: var(--text);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+
+    .footer strong { color: rgba(255,255,255,.9); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO HEADER ===== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span>🎓</span>
+      PFA — Projet de Fin d'Année 2026
+    </div>
+    <h1>AI Software Quality Platform<br/>Progress Report</h1>
+    <p class="hero-subtitle">
+      An automated AI-powered GitHub Pull Request code review, TNR test generation,
+      and real-time quality monitoring platform built with Express.js, Groq AI,
+      Prisma + MySQL, Next.js and n8n automation workflows.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Developer</span>
+        <span class="value">Abdessamad</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Lead Supervisor</span>
+        <span class="value">Saad</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Report Date</span>
+        <span class="value">July 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Project</span>
+        <span class="value">PFA 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Status</span>
+        <span class="value">✅ Phase 1 Complete</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== STATUS BAR ===== -->
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    All core systems are operational — Backend API (Port 8080) · Frontend Dashboard (Port 3000) · Aiven Cloud MySQL · n8n Automation
+  </div>
+
+  <!-- ===== EXECUTIVE SUMMARY ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>Executive Summary</div>
+    <h2>Project Overview</h2>
+
+    <div class="summary-grid" style="margin-bottom: 24px;">
+      <div class="stat-card indigo">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Core Modules Implemented</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Phase 1 Objectives Complete</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-number">3</div>
+        <div class="stat-label">AI Models Integrated</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Automated Reviews per PR</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>
+        The <strong>AI Software Quality Platform</strong> is an end-to-end DevOps automation solution
+        designed to bridge the gap between developer productivity and software quality assurance.
+        When a GitHub Pull Request is opened or updated, the system automatically:
+      </p>
+      <ul class="feature-list" style="margin-top: 10px;">
+        <li>Receives the GitHub Webhook event and extracts the unified code diff</li>
+        <li>Sends the diff to <strong>Groq AI (Llama 3.1 8B Instant)</strong> for expert code review generation</li>
+        <li>Generates a <strong>Jest Non-Regression Test (TNR) Script</strong> automatically</li>
+        <li>Posts the AI code review as a comment directly on the GitHub Pull Request</li>
+        <li>Persists the review and TNR script in <strong>Aiven Cloud MySQL</strong> via Prisma ORM</li>
+        <li>Triggers an <strong>n8n automation workflow</strong> for team email notifications</li>
+        <li>Exposes data via a real-time <strong>Next.js Quality Dashboard</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>System Architecture</div>
+    <h2>Architecture Diagram</h2>
+
+    <div class="arch-diagram">
+      <div class="arch-title">End-to-End Data Flow — AI Software Quality Platform</div>
+
+      <!-- Row 1: GitHub → Backend -->
+      <div class="arch-row">
+        <div class="arch-node">
+          <div class="arch-box github">🐙 GitHub<br/>Pull Request</div>
+          <div class="arch-label">Developer opens / updates PR</div>
+        </div>
+        <div class="arch-arrow">──→</div>
+        <div class="arch-node">
+          <div class="arch-box backend">⚡ Express.js<br/>Backend (Port 8080)</div>
+          <div class="arch-label">POST /webhook/github<br/>Prisma ORM · CORS · dotenv</div>
+        </div>
+      </div>
+
+      <!-- Vertical: Backend → Groq AI -->
+      <div class="arch-vert">
+        <div class="arch-vert-arrow">↓</div>
+        <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Fetch PR Diff (GitHub API)</div>
+        <div class="arch-vert-arrow">↓</div>
+      </div>
+
+      <!-- Row 2: Groq AI -->
+      <div class="arch-row">
+        <div class="arch-node">
+          <div class="arch-box groq">🤖 Groq AI<br/>Llama 3.1 8B</div>
+          <div class="arch-label">Code Review Generation<br/>TNR Script Generation</div>
+        </div>
+        <div class="arch-arrow">──→</div>
+        <div class="arch-node">
+          <div class="arch-box github">💬 GitHub PR<br/>Comment</div>
+          <div class="arch-label">POST /issues/:id/comments</div>
+        </div>
+      </div>
+
+      <!-- Vertical: to DB -->
+      <div class="arch-vert">
+        <div class="arch-vert-arrow">↓</div>
+        <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Save review + tnrScript to MySQL</div>
+        <div class="arch-vert-arrow">↓</div>
+      </div>
+
+      <!-- Row 3: MySQL & n8n -->
+      <div class="arch-row">
+        <div class="arch-node">
+          <div class="arch-box db">🛢️ Aiven MySQL<br/>Cloud Database</div>
+          <div class="arch-label">Review · TNR Script · Status<br/>Persistent Cloud Storage</div>
+        </div>
+        <div class="arch-arrow">  ←──→  </div>
+        <div class="arch-node">
+          <div class="arch-box frontend">📊 Next.js<br/>Dashboard (Port 3000)</div>
+          <div class="arch-label">GET /api/reviews · /api/stats<br/>Real-time polling (2s)</div>
+        </div>
+      </div>
+
+      <!-- Vertical to n8n -->
+      <div class="arch-vert">
+        <div class="arch-vert-arrow">↓</div>
+        <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">POST to n8n Webhook URL</div>
+        <div class="arch-vert-arrow">↓</div>
+      </div>
+
+      <!-- Row 4: n8n -->
+      <div class="arch-row">
+        <div class="arch-node">
+          <div class="arch-box n8n">⚙️ n8n Automation<br/>Workflow</div>
+          <div class="arch-label">sakoura.app.n8n.cloud<br/>Email Notifications · Team Alerts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== TECH STACK ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>Technology Stack</div>
+    <h2>Implementation Stack</h2>
+    <div class="card">
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Technology</th>
+            <th>Purpose</th>
+            <th>Version</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Backend Runtime</td>
+            <td>Node.js + Express.js</td>
+            <td>REST API, Webhook handler, CORS middleware</td>
+            <td>Express v5.x</td>
+          </tr>
+          <tr>
+            <td>Language</td>
+            <td>TypeScript</td>
+            <td>Type-safe backend + frontend development</td>
+            <td>v7.0.2</td>
+          </tr>
+          <tr>
+            <td>AI Engine</td>
+            <td>Groq SDK (Llama 3.1 8B)</td>
+            <td>Code review generation + TNR test script generation</td>
+            <td>groq-sdk v1.3</td>
+          </tr>
+          <tr>
+            <td>ORM</td>
+            <td>Prisma ORM</td>
+            <td>Type-safe MySQL queries, schema migrations</td>
+            <td>v6.19.x</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>Aiven Cloud MySQL</td>
+            <td>Persistent cloud storage for reviews and TNR scripts</td>
+            <td>MySQL 8.x</td>
+          </tr>
+          <tr>
+            <td>Frontend</td>
+            <td>Next.js 15 + Tailwind CSS</td>
+            <td>Real-time quality dashboard, App Router, dark UI</td>
+            <td>Next.js 15</td>
+          </tr>
+          <tr>
+            <td>State / Fetching</td>
+            <td>TanStack React Query + Axios</td>
+            <td>Auto-polling (2s), cache invalidation, mutations</td>
+            <td>v5.x</td>
+          </tr>
+          <tr>
+            <td>UI Components</td>
+            <td>Lucide React + Tailwind</td>
+            <td>Icons, stat cards, review table, modal tabs</td>
+            <td>–</td>
+          </tr>
+          <tr>
+            <td>Automation</td>
+            <td>n8n Cloud</td>
+            <td>Webhook-triggered email notifications and team alerts</td>
+            <td>sakoura.app.n8n.cloud</td>
+          </tr>
+          <tr>
+            <td>Tunneling (Dev)</td>
+            <td>localhost.run (SSH)</td>
+            <td>Public HTTPS URL for GitHub Webhook delivery</td>
+            <td>–</td>
+          </tr>
+          <tr>
+            <td>Environment</td>
+            <td>dotenv / dotenv-config</td>
+            <td>Secure injection of API keys, DB URLs, ports</td>
+            <td>v17.x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== COMPLETED FEATURES ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>Completed Features</div>
+    <h2>Implemented Modules — Detailed Breakdown</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+
+      <!-- Feature 1 -->
+      <div class="feature-card">
+        <div class="feature-icon indigo">🐙</div>
+        <div class="feature-body">
+          <h3>GitHub Webhooks Integration</h3>
+          <p>
+            The backend exposes a <code style="background:#eef2ff;color:#4f46e5;padding:1px 6px;border-radius:4px;font-size:12px;">POST /webhook/github</code>
+            endpoint registered as the delivery URL on GitHub Repository Settings.
+            It processes <strong>pull_request</strong> events for <em>opened</em> and <em>synchronize</em> actions.
+            The handler extracts the sender login, repository full name, and PR number from the event payload.
+          </p>
+          <ul class="feature-list">
+            <li>Validates X-GitHub-Event header for security</li>
+            <li>Fetches the full unified diff via <code style="background:#f0f9ff;color:#0369a1;padding:1px 6px;border-radius:4px;font-size:12px;">application/vnd.github.v3.diff</code> Accept header</li>
+            <li>Handles both <code>opened</code> and <code>synchronize</code> PR actions</li>
+            <li>Returns HTTP 200 immediately to prevent GitHub timeout (30s)</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge blue">Express.js</span>
+            <span class="badge sky">GitHub API v3</span>
+            <span class="badge amber">localhost.run SSH Tunnel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card">
+        <div class="feature-icon teal">🤖</div>
+        <div class="feature-body">
+          <h3>Groq AI — Code Review Generation & Automated PR Comments</h3>
+          <p>
+            After fetching the PR diff, the backend calls the <strong>Groq API</strong> with
+            the <strong>Llama 3.1 8B Instant</strong> model to generate a professional Markdown
+            code review. The review includes strengths, issues, security considerations, and
+            improvement recommendations. It is posted back to the GitHub PR as an automated comment.
+          </p>
+          <ul class="feature-list">
+            <li>System prompt: expert software engineer performing PR code review</li>
+            <li>Sends the full diff as user message content</li>
+            <li>Posts AI review via GitHub Issues Comments API</li>
+            <li>AI review is also saved to the <code>aiReview TEXT</code> column in MySQL</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge teal">Groq API</span>
+            <span class="badge purple">Llama 3.1 8B Instant</span>
+            <span class="badge sky">GitHub API Comments</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card">
+        <div class="feature-icon purple">🧪</div>
+        <div class="feature-body">
+          <h3>Automated Non-Regression Test (TNR) Script Generation — Jest/TypeScript</h3>
+          <p>
+            Following the code review generation, a second Groq AI request is made with a specialized
+            <strong>QA automation engineer</strong> system prompt to generate a complete
+            Jest Non-Regression Test suite in TypeScript/JavaScript. This script validates the
+            changed code logic and is stored in the database for future reference and CI/CD integration.
+          </p>
+          <ul class="feature-list">
+            <li>Generates runnable Jest test suites with proper describe/test/expect blocks</li>
+            <li>Tests are tailored specifically to the PR diff scope</li>
+            <li>Stored in the <code>tnrScript TEXT</code> column alongside the review</li>
+            <li>Viewable via the Dashboard Modal "TNR Test Script" tab with Copy Code button</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge purple">Groq AI</span>
+            <span class="badge amber">Jest/TypeScript</span>
+            <span class="badge teal">Auto-Generated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-card">
+        <div class="feature-icon amber">🛢️</div>
+        <div class="feature-body">
+          <h3>Cloud MySQL Persistence — Aiven.io via Prisma ORM</h3>
+          <p>
+            All reviews and generated TNR scripts are persisted to a managed
+            <strong>Aiven Cloud MySQL</strong> instance using <strong>Prisma ORM</strong> with a
+            type-safe schema. The database is accessible from anywhere over TLS/SSL,
+            ensuring production-grade data durability and reliability.
+          </p>
+          <ul class="feature-list">
+            <li>Prisma schema defines the <code>Review</code> model with all required fields</li>
+            <li>Fields: id, prNumber, repoFullName, senderName, aiReview, tnrScript, status, createdAt</li>
+            <li>Connected via <code>DATABASE_URL</code> with SSL enforced</li>
+            <li>REST endpoints: GET /api/reviews, GET /api/reviews/:id, DELETE /api/reviews/:id, GET /api/stats</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge amber">Aiven Cloud MySQL</span>
+            <span class="badge blue">Prisma ORM v6</span>
+            <span class="badge teal">TLS/SSL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-card">
+        <div class="feature-icon sky">📊</div>
+        <div class="feature-body">
+          <h3>Next.js Real-Time Quality Dashboard</h3>
+          <p>
+            A professional dark-themed Next.js 15 dashboard provides real-time visibility into all
+            code reviews. The dashboard auto-polls the backend API every 2 seconds using TanStack
+            React Query, displaying stat cards, a searchable review table, and a full-featured
+            modal for viewing AI reviews and TNR test scripts.
+          </p>
+          <ul class="feature-list">
+            <li>Stat cards: Total Reviews, Unique Repositories, Latest Activity timestamp</li>
+            <li>Searchable, paginated review table with Author, PR#, Repo, Status, Automation columns</li>
+            <li>Modal with tabbed view: AI Code Review + Generated TNR Test Suite</li>
+            <li>Copy to Clipboard buttons for AI Review and TNR Script</li>
+            <li>Delete review functionality with confirmation dialog</li>
+            <li>Auto-refresh spinner and manual refresh button in header</li>
+            <li>"✅ Notified" Automation badge per review row</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge blue">Next.js 15</span>
+            <span class="badge purple">Tailwind CSS</span>
+            <span class="badge teal">TanStack React Query</span>
+            <span class="badge sky">Axios</span>
+            <span class="badge amber">Lucide Icons</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-card">
+        <div class="feature-icon orange">⚙️</div>
+        <div class="feature-body">
+          <h3>n8n Automation Workflows — Webhook → Email Notifications</h3>
+          <p>
+            After each successful DB save, the backend fires a POST request to the
+            <strong>n8n Cloud webhook URL</strong> with the full review payload.
+            This triggers an n8n automation workflow configured by the team supervisor
+            to send structured email/Slack notifications to the team.
+          </p>
+          <ul class="feature-list">
+            <li>Payload: { prNumber, author, repoFullName, aiReview, tnrScript }</li>
+            <li>n8n Workflow: <code>sakoura.app.n8n.cloud/webhook/ai-report</code></li>
+            <li>Gracefully handles failures (n8n errors don't break the PR flow)</li>
+            <li>Logged as: "🚀 Data sent to n8n!" on success</li>
+          </ul>
+          <div class="feature-badge-row">
+            <span class="badge green">✅ Implemented</span>
+            <span class="badge orange">n8n Cloud</span>
+            <span class="badge teal">Webhook POST</span>
+            <span class="badge blue">Email Automation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider page-break"></div>
+
+  <!-- ===== SCREENSHOTS ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>Live Demonstrations</div>
+    <h2>Screenshots & Visual Evidence</h2>
+
+    <div class="screenshots-grid">
+
+      <div class="screenshot-card">
+        <div class="screenshot-placeholder ph-1">
+          <div class="ph-num">01</div>
+          <div class="ph-icon">🐙</div>
+          <div class="ph-label">GitHub PR Comment</div>
+        </div>
+        <div class="screenshot-info">
+          <h4>GitHub PR — AI Code Review Comment</h4>
+          <p>Automated Llama 3.1 AI code review posted as a comment on a live GitHub Pull Request, including code quality analysis and improvement recommendations.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <div class="screenshot-placeholder ph-2">
+          <div class="ph-num">02</div>
+          <div class="ph-icon">📊</div>
+          <div class="ph-label">Quality Dashboard</div>
+        </div>
+        <div class="screenshot-info">
+          <h4>Next.js Quality Dashboard — localhost:3000</h4>
+          <p>Real-time dashboard displaying stat cards, review table with PR details, author names, status badges, and Automation "✅ Notified" column.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <div class="screenshot-placeholder ph-3">
+          <div class="ph-num">03</div>
+          <div class="ph-icon">🧪</div>
+          <div class="ph-label">TNR Modal</div>
+        </div>
+        <div class="screenshot-info">
+          <h4>Generated TNR Test Suite — Modal View</h4>
+          <p>Dashboard review modal showing the "Generated TNR Test Script (Jest)" tab with auto-generated TypeScript test code and a Copy Code button.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <div class="screenshot-placeholder ph-4">
+          <div class="ph-num">04</div>
+          <div class="ph-icon">🛢️</div>
+          <div class="ph-label">Aiven Cloud MySQL</div>
+        </div>
+        <div class="screenshot-info">
+          <h4>Aiven Cloud MySQL — Database Persistence</h4>
+          <p>Aiven Cloud console or Prisma Studio view showing stored Review records with PR numbers, AI review content, TNR scripts, and timestamps.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-card">
+        <div class="screenshot-placeholder ph-5">
+          <div class="ph-num">05</div>
+          <div class="ph-icon">⚙️</div>
+          <div class="ph-label">n8n Workflow</div>
+        </div>
+        <div class="screenshot-info">
+          <h4>n8n Workflow Execution & Email Notification</h4>
+          <p>n8n Cloud workflow execution view showing the triggered automation and resulting email notification delivered to the team with PR review details.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider page-break"></div>
+
+  <!-- ===== FUTURE IMPROVEMENTS ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>Future Improvements</div>
+    <h2>Roadmap — Next Implementation Phases</h2>
+
+    <div class="future-grid">
+
+      <div class="future-item">
+        <div class="future-num">1</div>
+        <div class="future-body">
+          <h4>Permanent Cloud Deployment (24/7 Uptime)</h4>
+          <p>
+            Deploy the Express.js backend to <strong>Render.com</strong> or <strong>Railway</strong>
+            and the Next.js frontend to <strong>Vercel</strong>. Configure production environment variables,
+            persistent Prisma Client generation on build, and a permanent GitHub Webhook URL
+            eliminating the need for localhost.run SSH tunneling during development.
+          </p>
+          <span class="future-ref">🚀 Production Deployment</span>
+        </div>
+      </div>
+
+      <div class="future-item">
+        <div class="future-num">2</div>
+        <div class="future-body">
+          <h4>Webhook HMAC Security — X-Hub-Signature-256 Verification</h4>
+          <p>
+            Implement cryptographic HMAC-SHA256 signature verification on incoming GitHub webhook
+            payloads using the <code>X-Hub-Signature-256</code> header and a configured
+            <strong>Webhook Secret</strong>. Reject any requests that fail signature validation
+            to prevent spoofed webhook attacks and unauthorized review generation.
+          </p>
+          <span class="future-ref">🔒 Security Hardening</span>
+        </div>
+      </div>
+
+      <div class="future-item">
+        <div class="future-num">3</div>
+        <div class="future-body">
+          <h4>Local LLM Integration — Ollama / vLLM (Etape 8 — PDF 1)</h4>
+          <p>
+            Transition from the Groq Cloud API to locally-hosted open-source LLMs using
+            <strong>Ollama</strong> or <strong>vLLM</strong>. Supported models include
+            <strong>Llama 3</strong>, <strong>Qwen</strong>, <strong>DeepSeek Coder</strong>,
+            and <strong>Mistral</strong>. This eliminates API rate limits, reduces latency, and
+            allows the entire system to operate air-gapped for enterprise environments, as specified
+            in Étape 8 of the PFA specification document.
+          </p>
+          <span class="future-ref">🤖 Étape 8 — PDF 1</span>
+        </div>
+      </div>
+
+      <div class="future-item">
+        <div class="future-num">4</div>
+        <div class="future-body">
+          <h4>GitHub Actions CI/CD Logs Parsing (Etape 5 & 6 — PDF 1)</h4>
+          <p>
+            Extend the webhook handler to process <strong>workflow_run</strong> events
+            (<code>workflow_completed</code> / <code>workflow_failed</code>) from GitHub Actions.
+            The system will fetch raw build and test logs via the <strong>GitHub Actions API</strong>,
+            clean and parse them, and pass them to the AI for intelligent failure analysis
+            and root-cause identification, as described in Étapes 5 &amp; 6 of the PFA specification.
+          </p>
+          <span class="future-ref">⚙️ Étapes 5 &amp; 6 — PDF 1</span>
+        </div>
+      </div>
+
+      <div class="future-item">
+        <div class="future-num">5</div>
+        <div class="future-body">
+          <h4>Human Resources Table & RBAC Permissions (Etape 10 — PDF 1)</h4>
+          <p>
+            Implement a <strong>human_resources</strong> database table and a complete
+            Role-Based Access Control (RBAC) system. Define roles including
+            <strong>ADMIN</strong> and <strong>MEMBER</strong> with different permission levels
+            for accessing projects, viewing reviews, and managing the quality platform.
+            Add JWT authentication and session management to the Express.js backend and
+            Next.js frontend, as specified in Étape 10 of the PFA requirement document.
+          </p>
+          <span class="future-ref">👥 Étape 10 — PDF 1</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== API REFERENCE ===== -->
+  <section>
+    <div class="section-label"><div class="dot"></div>API Reference</div>
+    <h2>Backend REST API Endpoints</h2>
+    <div class="card">
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge sky">GET</span></td>
+            <td><code>/</code> · <code>/api</code></td>
+            <td>Health check — returns server status message</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge sky">GET</span></td>
+            <td><code>/health</code></td>
+            <td>Health check endpoint for uptime monitoring</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge sky">GET</span></td>
+            <td><code>/api/reviews</code></td>
+            <td>Fetch all stored reviews ordered by createdAt DESC</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge sky">GET</span></td>
+            <td><code>/api/reviews/:id</code></td>
+            <td>Fetch a single review by its database ID</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge purple">DELETE</span></td>
+            <td><code>/api/reviews/:id</code></td>
+            <td>Delete a review by ID — removes from MySQL database</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge sky">GET</span></td>
+            <td><code>/api/stats</code></td>
+            <td>Aggregated stats: totalReviews, uniqueRepos, latestReview</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge amber">POST</span></td>
+            <td><code>/webhook/github</code></td>
+            <td>GitHub PR webhook receiver — triggers full AI review pipeline</td>
+            <td><span class="badge green">✅ Live</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>
+    <strong>AI Software Quality Platform</strong> — PFA 2026
+    &nbsp;·&nbsp; Developer: <strong>Abdessamad</strong>
+    &nbsp;·&nbsp; Lead Supervisor: <strong>Saad</strong>
+    &nbsp;·&nbsp; Report generated: <strong>July 2026</strong>
+  </p>
+  <p style="margin-top: 8px; font-size: 11px; opacity: .5;">
+    Stack: Express.js · TypeScript · Groq AI (Llama 3.1) · Prisma ORM · Aiven MySQL · Next.js 15 · TanStack Query · n8n Cloud
+  </p>
+</footer>
+
+</body>
+</html>
