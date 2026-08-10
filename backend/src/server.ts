@@ -1,13 +1,12 @@
 import 'dotenv/config';
 import app from './app';
 
-const PORT = process.env.PORT || 8080;
+const port = Number(process.env.PORT || 8080);
 
-// ENV sanity check on startup
-console.log('ENV Check -> Database URL present:', !!process.env.DATABASE_URL);
-console.log('ENV Check -> n8n URL present:', !!process.env.N8N_WEBHOOK_URL);
+console.log('Environment check — database configured:', Boolean(process.env.DATABASE_URL));
+console.log('Environment check — n8n configured:', Boolean(process.env.N8N_WEBHOOK_URL));
 
-app.listen(Number(PORT), '0.0.0.0', () => {
-    console.log(`🚀 L'serveur khdam mzyan f l'port ${PORT}`);
-    console.log(`👉 Tésti l'endpoint: http://localhost:${PORT}/health`);
+app.listen(port, '0.0.0.0', () => {
+    console.log(`AI Quality API listening on port ${port}`);
+    console.log(`Health endpoint: http://localhost:${port}/health`);
 });

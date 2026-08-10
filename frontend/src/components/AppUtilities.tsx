@@ -1,0 +1,32 @@
+'use client';
+
+import { Bell, LogOut, RefreshCw, Search, UserRound } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+interface AppUtilitiesProps { onRefresh?: () => void; refreshing?: boolean; showSearch?: boolean; onSearch?: () => void }
+interface StoredUser { firstname?: string; lastname?: string; email?: string; role?: string }
+
+export default function AppUtilities({ onRefresh, refreshing = false, showSearch = false, onSearch }: AppUtilitiesProps) {
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [user, setUser] = useState<StoredUser>({});
+  useEffect(() => {
+    const saved = window.localStorage.getItem('quality_user');
+    if (!saved) return;
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setUser(JSON.parse(saved));
+    } catch { window.localStorage.removeItem('quality_user'); }
+  }, []);
+  const logout = () => {
+    window.localStorage.removeItem('quality_access_token');
+    window.localStorage.removeItem('quality_user');
+    window.location.assign('/landing');
+  };
+  const displayName = [user.firstname, user.lastname].filter(Boolean).join(' ') || user.email || 'Workspace user';
+  return <div className="app-utilities">
+    {showSearch && <button className="app-utility-button" onClick={onSearch} disabled={!onSearch} aria-label="Search workspace" title="Search workspace"><Search size={15} /></button>}
+    <button className="app-utility-button" onClick={onRefresh} disabled={!onRefresh || refreshing} aria-label="Refresh data" title="Refresh data"><RefreshCw size={15} className={refreshing ? 'spin' : ''} /></button>
+    <button className="app-utility-button app-notification-button" aria-label="Notifications" title="Notifications"><Bell size={15} /><i /></button>
+    <div className="app-profile-wrap"><button className="app-avatar" onClick={() => setProfileOpen((open) => !open)} aria-label="Open user profile" aria-expanded={profileOpen} title="User profile"><UserRound size={15} /></button>{profileOpen && <div className="app-profile-menu"><p>{displayName}</p><small>{user.role || 'Member'}</small><button onClick={logout}><LogOut size={13} />Log out</button></div>}</div>
+  </div>;
+}

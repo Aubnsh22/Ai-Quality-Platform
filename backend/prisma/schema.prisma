@@ -1,19 +1,137 @@
-generator client {
-  provider = "prisma-client-js"
-}
-
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Project {
+  id           Int                   @id @default(autoincrement())
+  name         String
+  repository   String                @unique
+  createdAt    DateTime              @default(now())
+  tickets      Ticket[]
+  githubEvents GithubEvent[]
+  workflowLogs WorkflowLog[]
+  aiAnalyses   AiAnalysis[]
+  memberAccess MemberProjectAccess[]
+}
+
+model GithubEvent {
+  id           Int           @id @default(autoincrement())
+  deliveryId   String?       @unique
+  projectId    Int
+  eventType    String
+  action       String?
+  branch       String?
+  author       String?
+  commitSha    String?
+  prNumber     Int?
+  payload      String        @db.LongText
+  createdAt    DateTime      @default(now())
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workflowLogs WorkflowLog[]
+
+  @@index([projectId, createdAt])
+  @@index([eventType, createdAt])
+}
+
+model WorkflowLog {
+  id            Int          @id @default(autoincrement())
+  projectId     Int
+  githubEventId Int?
+  workflowName  String?
+  status        String       @default("UNKNOWN")
+  source        String       @default("GITHUB")
+  log           String       @db.LongText
+  createdAt     DateTime     @default(now())
+  project       Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  githubEvent   GithubEvent? @relation(fields: [githubEventId], references: [id], onDelete: SetNull)
+  aiAnalyses    AiAnalysis[]
+
+  @@index([projectId, createdAt])
+  @@index([status, createdAt])
+}
+
+model AiAnalysis {
+  id            Int          @id @default(autoincrement())
+  projectId     Int
+  workflowLogId Int
+  response      String       @db.LongText
+  createdAt     DateTime     @default(now())
+  project       Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workflowLog   WorkflowLog  @relation(fields: [workflowLogId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@index([workflowLogId])
+}
+
 model Review {
-  id             Int      @id @default(autoincrement())
-  prNumber       Int
-  repoFullName   String
-  senderName     String
-  aiReview       String   @db.Text
-  tnrScript      String?  @db.Text
-  status         String   @default("SUCCESS")
-  createdAt      DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  prNumber     Int
+  repoFullName String
+  senderName   String
+  aiReview     String   @db.Text
+  tnrScript    String?  @db.Text
+  status       String   @default("SUCCESS")
+  createdAt    DateTime @default(now())
+}
+
+model Ticket {
+  id          Int             @id @default(autoincrement())
+  projectId   Int
+  title       String
+  summary     String          @db.Text
+  description String          @db.Text
+  severity    String          @default("MEDIUM") // HIGH, MEDIUM, LOW
+  category    String          @default("BUG")    // BUG, SECURITY, PERFORMANCE, SYNTAX
+  rootCause   String?         @db.Text
+  solution    String?         @db.Text
+  status      String          @default("OPEN")   // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+  priority    String          @default("MEDIUM") // CRITICAL, HIGH, MEDIUM, LOW
+  assignedTo  String?
+  files       String?         @db.Text
+  commitSha   String?
+  branch      String?
+  author      String?
+  githubUrl   String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @default(now()) @updatedAt
+  resolvedAt  DateTime?
+  project     Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  history     TicketHistory[]
+}
+
+model TicketHistory {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  action    String
+  changedBy String
+  createdAt DateTime @default(now())
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            Int                   @id @default(autoincrement())
+  firstname     String
+  lastname      String
+  email         String                @unique
+  password      String
+  role          String                @default("MEMBER") // ADMIN, MEMBER
+  createdAt     DateTime              @default(now())
+  projectAccess MemberProjectAccess[]
+}
+
+model MemberProjectAccess {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  projectId Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, projectId])
+  @@index([projectId])
 }
