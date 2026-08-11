@@ -353,15 +353,61 @@ app.get(['/api/projects', '/projects'], requireAuth, requireProjectAccess, async
             where: whereClause,
             include: {
                 _count: {
-                    select: { tickets: true }
+                    select: { tickets: true, reviews: true }
+                },
+                memberAccess: {
+                    include: {
+                        user: { select: { id: true, firstname: true, lastname: true, email: true, role: true } }
+                    }
                 }
             },
             orderBy: { createdAt: 'desc' }
         });
-        res.json(projects);
+        const formattedProjects = projects.map(p => ({
+            ...p,
+            team: p.memberAccess.map(ma => ma.user)
+        }));
+        res.json(formattedProjects);
     } catch (error) {
         console.error('Error fetching projects:', error);
         res.status(500).json({ error: 'Failed to fetch projects' });
+    }
+});
+
+app.get(['/api/projects/:id', '/projects/:id'], requireAuth, requireProjectAccess, async (req: AuthRequest, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (isNaN(id)) {
+            res.status(400).json({ error: 'Invalid project ID' });
+            return;
+        }
+        if (req.allowedProjectIds && !req.allowedProjectIds.includes(id)) {
+            res.status(403).json({ error: 'Forbidden' });
+            return;
+        }
+        const project = await prisma.project.findUnique({
+            where: { id },
+            include: {
+                tickets: { orderBy: { createdAt: 'desc' } },
+                reviews: { orderBy: { createdAt: 'desc' } },
+                memberAccess: {
+                    include: {
+                        user: { select: { id: true, firstname: true, lastname: true, email: true, role: true } }
+                    }
+                }
+            }
+        });
+        if (!project) {
+            res.status(404).json({ error: 'Project not found' });
+            return;
+        }
+        res.json({
+            ...project,
+            team: project.memberAccess.map(ma => ma.user)
+        });
+    } catch (error) {
+        console.error('Error fetching project:', error);
+        res.status(500).json({ error: 'Failed to fetch project' });
     }
 });
 
@@ -1052,6 +1098,7 @@ async function downloadWorkflowLogs(repoFullName: string, runId: number) {
 
 async function notifyN8n(payload: Record<string, unknown>) {
     if (!process.env.N8N_WEBHOOK_URL) return;
+    console.log("DEBUG: Calling n8n at URL:", process.env.N8N_WEBHOOK_URL);
     const response = await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1189,6 +1236,18 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
         }
     }
 
+    if (eventType === 'push' && project) {
+        try {
+            await prisma.project.update({
+                where: { id: project.id },
+                data: { pushCount: { increment: 1 } }
+            });
+            console.log(`🚀 [PUSH DETECTED] Incremented pushCount for ${project.repository}`);
+        } catch (error) {
+            console.error('Failed to increment pushCount:', error);
+        }
+    }
+
     if (eventType === 'pull_request' || eventType === 'pull_resquest') {
         const action = req.body.action;
         if (action === 'opened' || action === 'synchronize') {
@@ -1217,7 +1276,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     console.log(`🤖 Groq AI (Llama 3.1) is generating Code Review...`);
 
                     const aiReviewText = await generateAiText(
-                        'You are an expert software engineer performing a GitHub Pull Request code review. Provide clear, professional Markdown feedback.',
+                        'You are an expert software engineer performing a GitHub Pull Request code review. Provide clear, professional Markdown feedback. Return the response STRICTLY as a professional Markdown (.md) formatted string.',
                         `Please review the following code diff:\n\n${diffCode.slice(0, 120_000)}`
                     ) || 'No review generated.';
 
@@ -1246,6 +1305,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     try {
                         await prisma.review.create({
                             data: {
+                                projectId: project.id,
                                 prNumber: prNumber,
                                 repoFullName: repoFullName,
                                 senderName: senderName,
@@ -1283,6 +1343,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
 
                     // 5. Notify n8n Automation Workflow
                     if (process.env.N8N_WEBHOOK_URL) {
+                        console.log("DEBUG: Calling n8n at URL:", process.env.N8N_WEBHOOK_URL);
                         try {
                             await fetch(process.env.N8N_WEBHOOK_URL, {
                                 method: 'POST',
@@ -1319,6 +1380,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     console.error(`❌ Failed to fetch PR diff: ${response.status}`);
                     await prisma.review.create({
                         data: {
+                            projectId: project.id,
                             prNumber,
                             repoFullName,
                             senderName,
@@ -1331,6 +1393,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                 console.error(`❌ Error processing Webhook:`, error);
                 await prisma.review.create({
                     data: {
+                        projectId: project.id,
                         prNumber,
                         repoFullName,
                         senderName,
