@@ -31,3 +31,5 @@ Never commit `.env` files or tokens. Rotate any secret that was pasted into a ch
 ## Repository workflow
 
 Branch naming, promotion, and pull request requirements are documented in `docs/BRANCHING_STRATEGY.md`. GitHub Actions validates backend type checking/build and frontend lint/build on `main` and `develop`.
+
+<!-- test n8n webhook -->
