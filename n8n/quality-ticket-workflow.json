@@ -1,4 +1,5 @@
 {
+  "id": "aiQualityNotifications01",
   "name": "AI Quality Platform Notifications",
   "nodes": [
     {
@@ -78,6 +79,48 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [720, 380]
+    },
+    {
+      "parameters": {
+        "sendTo": "pizzamenuflip@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "send-failure-email",
+      "name": "Send Failure Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [980, 220],
+      "webhookId": "send-failure-email",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ypi1VWxZqZFtpkxE",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "pizzamenuflip@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "send-review-email",
+      "name": "Send Review Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [980, 380],
+      "webhookId": "send-review-email",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ypi1VWxZqZFtpkxE",
+          "name": "Gmail account"
+        }
+      }
     }
   ],
   "connections": {
@@ -87,7 +130,9 @@
         [{ "node": "Format Failure", "type": "main", "index": 0 }],
         [{ "node": "Format Review", "type": "main", "index": 0 }]
       ]
-    }
+    },
+    "Format Failure": { "main": [[{ "node": "Send Failure Email", "type": "main", "index": 0 }]] },
+    "Format Review": { "main": [[{ "node": "Send Review Email", "type": "main", "index": 0 }]] }
   },
   "pinData": {},
   "settings": { "executionOrder": "v1" },
