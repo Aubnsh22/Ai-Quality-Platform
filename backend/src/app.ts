@@ -39,11 +39,30 @@ app.use(express.json({
 
 const prisma = new PrismaClient();
 
+function normalizeRepository(repository: unknown) {
+    return String(repository || '')
+        .trim()
+        .replace(/^https?:\/\/(?:www\.)?github\.com\//i, '')
+        .replace(/^git@github\.com:/i, '')
+        .replace(/\.git$/i, '')
+        .replace(/^\/+|\/+$/g, '');
+}
+
+function normalizeNotificationEmails(value: unknown) {
+    const emails = (Array.isArray(value) ? value : String(value || '').split(','))
+        .map(email => String(email).trim().toLowerCase())
+        .filter(Boolean);
+    const invalid = emails.find(email => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    if (invalid) throw new Error(`Invalid notification email: ${invalid}`);
+    return [...new Set(emails)].join(',');
+}
+
 async function findOrCreateProject(repository?: string) {
-    if (!repository) return null;
-    const existing = await prisma.project.findUnique({ where: { repository } });
+    const normalizedRepository = normalizeRepository(repository);
+    if (!normalizedRepository) return null;
+    const existing = await prisma.project.findUnique({ where: { repository: normalizedRepository } });
     if (existing) return existing;
-    return prisma.project.create({ data: { name: repository, repository } });
+    return prisma.project.create({ data: { name: normalizedRepository, repository: normalizedRepository } });
 }
 
 // Authenticated Request Interface
@@ -418,13 +437,76 @@ app.post(['/api/projects', '/projects'], requireAuth, requireAdmin, async (req: 
             res.status(400).json({ error: 'Name and repository are required' });
             return;
         }
+        const normalizedRepository = normalizeRepository(repository);
+        if (!/^[^/\s]+\/[^/\s]+$/.test(normalizedRepository)) {
+            res.status(400).json({ error: 'Repository must be a GitHub URL or owner/repository' });
+            return;
+        }
         const project = await prisma.project.create({
-            data: { name, repository }
+            data: { name: String(name).trim(), repository: normalizedRepository }
         });
         res.status(201).json(project);
     } catch (error) {
         console.error('Error creating project:', error);
-        res.status(500).json({ error: 'Failed to create project' });
+        res.status(409).json({ error: 'This repository is already connected' });
+    }
+});
+
+app.patch(['/api/projects/:id', '/projects/:id'], requireAuth, requireAdmin, async (req: AuthRequest, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id)) {
+            res.status(400).json({ error: 'Invalid project ID' });
+            return;
+        }
+        const data: any = {};
+        if (req.body.name !== undefined) data.name = String(req.body.name).trim();
+        if (req.body.repository !== undefined) {
+            const repository = normalizeRepository(req.body.repository);
+            if (!/^[^/\s]+\/[^/\s]+$/.test(repository)) {
+                res.status(400).json({ error: 'Repository must be a GitHub URL or owner/repository' });
+                return;
+            }
+            data.repository = repository;
+        }
+        if (req.body.notificationEmails !== undefined) data.notificationEmails = normalizeNotificationEmails(req.body.notificationEmails) || null;
+        if (req.body.notifyOnReview !== undefined) data.notifyOnReview = Boolean(req.body.notifyOnReview);
+        if (req.body.notifyOnFailure !== undefined) data.notifyOnFailure = Boolean(req.body.notifyOnFailure);
+        const project = await prisma.project.update({ where: { id }, data });
+        res.json(project);
+    } catch (error) {
+        console.error('Error updating project:', error);
+        const message = error instanceof Error && error.message.startsWith('Invalid notification email') ? error.message : 'Failed to update project';
+        res.status(message.startsWith('Invalid') ? 400 : 500).json({ error: message });
+    }
+});
+
+app.post(['/api/projects/:id/test-notification', '/projects/:id/test-notification'], requireAuth, requireAdmin, async (req: AuthRequest, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        const project = await prisma.project.findUnique({ where: { id } });
+        if (!project) {
+            res.status(404).json({ error: 'Project not found' });
+            return;
+        }
+        if (!project.notificationEmails) {
+            res.status(400).json({ error: 'Add at least one notification email first' });
+            return;
+        }
+        await notifyN8n({
+            type: 'pull_request_review',
+            project,
+            repoFullName: project.repository,
+            prNumber: 'TEST',
+            author: req.user?.email || 'Workspace administrator',
+            notificationEmail: project.notificationEmails,
+            notificationEmails: project.notificationEmails,
+            notificationMessage: `AI Quality Platform notifications are connected for ${project.name}.`
+        });
+        res.json({ message: 'Test notification sent', recipients: project.notificationEmails.split(',') });
+    } catch (error) {
+        console.error('Error testing notification:', error);
+        res.status(502).json({ error: 'n8n could not send the test notification' });
     }
 });
 
@@ -1110,7 +1192,6 @@ async function downloadWorkflowLogs(repoFullName: string, runId: number) {
 
 async function notifyN8n(payload: Record<string, unknown>) {
     if (!process.env.N8N_WEBHOOK_URL) return;
-    console.log("DEBUG: Calling n8n at URL:", process.env.N8N_WEBHOOK_URL);
     const response = await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1127,7 +1208,7 @@ function logNotificationResult(channel: string, result: PromiseSettledResult<unk
     console.log(`${channel} notification processed.`, result.value);
 }
 
-async function processWorkflowRun(project: { id: number; repository: string }, githubEventId: number, payload: any) {
+async function processWorkflowRun(project: { id: number; repository: string; notificationEmails: string | null; notifyOnFailure: boolean }, githubEventId: number, payload: any) {
     const run = payload.workflow_run;
     if (!run?.id) return;
     const conclusion = String(run.conclusion || run.status || 'UNKNOWN').toUpperCase();
@@ -1182,7 +1263,9 @@ async function processWorkflowRun(project: { id: number; repository: string }, g
     });
     await prisma.ticketHistory.create({ data: { ticketId: ticket.id, action: 'CREATED_FROM_WORKFLOW_FAILURE', changedBy: 'SYSTEM' } });
     const notifications = await Promise.allSettled([
-        notifyN8n({ type: 'workflow_failure', project, workflowRun: run, analysis, ticket }),
+        project.notifyOnFailure
+            ? notifyN8n({ type: 'workflow_failure', project, workflowRun: run, analysis, ticket, notificationEmail: project.notificationEmails, notificationEmails: project.notificationEmails })
+            : Promise.resolve({ skipped: true }),
         sendWorkflowFailureEmail({
             projectName: project.repository,
             repository: project.repository,
@@ -1354,17 +1437,16 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     const ticket = null;
 
                     // 5. Notify n8n Automation Workflow
-                    if (process.env.N8N_WEBHOOK_URL) {
-                        console.log("DEBUG: Calling n8n at URL:", process.env.N8N_WEBHOOK_URL);
+                    if (process.env.N8N_WEBHOOK_URL && project.notifyOnReview) {
                         try {
-                            await fetch(process.env.N8N_WEBHOOK_URL, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
+                            await notifyN8n({
                                     type: 'pull_request_review',
                                     prNumber,
                                     author: senderName,
                                     repoFullName,
+                                    project,
+                                    notificationEmail: project.notificationEmails,
+                                    notificationEmails: project.notificationEmails,
                                     aiReview: aiReviewText,
                                     notificationMessage: [
                                         'AI QUALITY PLATFORM',
@@ -1382,7 +1464,6 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                                     ].join('\n'),
                                     tnrScript: tnrScriptText,
                                     ticket: ticket
-                                })
                             });
                             console.log('🚀 Data sent to n8n!');
                         } catch (n8nError) {

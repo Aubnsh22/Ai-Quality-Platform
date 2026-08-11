@@ -13,6 +13,9 @@ model Project {
   repository   String                @unique
   createdAt    DateTime              @default(now())
   pushCount    Int                   @default(0)
+  notificationEmails String?         @db.Text
+  notifyOnReview     Boolean         @default(true)
+  notifyOnFailure    Boolean         @default(true)
   tickets      Ticket[]
   githubEvents GithubEvent[]
   workflowLogs WorkflowLog[]

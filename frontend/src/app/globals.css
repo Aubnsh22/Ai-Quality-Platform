@@ -1513,3 +1513,48 @@ body, .vision-root {
 .ticket-assignee-control button { border-radius: 8px; padding: .55rem .75rem; background: var(--accent); color: #17202a; font-size: .61rem; font-weight: 750; }
 .ticket-assignee-control button:disabled { cursor: not-allowed; opacity: .38; }
 .ticket-badge-severity-critical { border-color: rgba(255,98,112,.2) !important; background: rgba(255,98,112,.1) !important; color: #ffb4bc !important; }
+
+/* Sprint demo completion: one utility pill and self-service project controls. */
+@media (min-width: 1024px) {
+  .vision-header {
+    top: 1.4rem;
+    right: clamp(1rem, 3vw, 2.8rem);
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .vision-header > .app-utilities { margin: 0; }
+}
+.project-selector-actions { display: flex; align-items: end; gap: .55rem; }
+.project-add-button { display: inline-flex; align-items: center; gap: .35rem; border-radius: 9px; padding: .72rem .82rem; background: #17202a; color: var(--accent); font-size: .62rem; font-weight: 750; white-space: nowrap; transition: transform .18s ease, filter .18s ease; }
+.project-add-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.project-connect-card, .project-notification-card { display: grid; grid-template-columns: minmax(220px,.72fr) minmax(320px,1.28fr); gap: 1.3rem; margin-top: .8rem; border: 1px solid rgba(255,255,255,.68); border-radius: 15px; padding: 1.2rem 1.25rem; background: rgba(255,255,244,.7); box-shadow: 0 13px 30px rgba(76,96,28,.08); }
+.project-connect-card h2, .project-notification-card h2 { margin: .42rem 0 0; color: #17202a; font-size: 1rem; letter-spacing: -.04em; }
+.project-connect-card > div:first-child > p:last-child, .project-notification-card p:last-child { margin: .38rem 0 0; color: #7a8875; font-size: .61rem; line-height: 1.5; }
+.project-connect-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.project-connect-fields label, .notification-email-field { display: grid; gap: .35rem; color: #60705c; font-size: .59rem; font-weight: 700; }
+.project-connect-fields input, .notification-email-field input { width: 100%; border: 1px solid rgba(31,48,24,.13); border-radius: 8px; padding: .66rem .7rem; background: rgba(255,255,244,.82); color: #29382b; font-size: .68rem; outline: none; }
+.project-connect-fields input:focus, .notification-email-field input:focus { border-color: rgba(82,100,0,.4); box-shadow: 0 0 0 3px rgba(200,255,0,.14); }
+.project-connect-fields > div { grid-column: 1/-1; display: flex; justify-content: flex-end; gap: .4rem; }
+.project-connect-fields button, .notification-actions button { display: inline-flex; align-items: center; gap: .32rem; border-radius: 8px; padding: .58rem .72rem; color: #667462; font-size: .61rem; font-weight: 730; }
+.project-connect-fields button.primary, .notification-actions button.primary { background: #17202a; color: var(--accent); }
+.project-connect-fields button:disabled, .notification-actions button:disabled { cursor: wait; opacity: .5; }
+.project-notification-heading { display: flex; align-items: flex-start; gap: .7rem; }
+.project-notification-heading > span { display: grid; height: 2.1rem; width: 2.1rem; flex: none; place-items: center; border-radius: 9px; background: #17202a; color: var(--accent); }
+.project-notification-form { display: grid; gap: .8rem; }
+.notification-email-field small { color: #929e8d; font-size: .53rem; font-weight: 500; }
+.notification-switches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.notification-switches label { display: flex; align-items: flex-start; gap: .55rem; border: 1px solid rgba(31,48,24,.09); border-radius: 9px; padding: .68rem; background: rgba(238,246,213,.55); cursor: pointer; }
+.notification-switches input { margin-top: .12rem; accent-color: #708e00; }
+.notification-switches span { display: grid; gap: .16rem; }
+.notification-switches b { color: #354437; font-size: .62rem; }
+.notification-switches small { color: #7e8b79; font-size: .54rem; }
+.notification-actions { display: flex; align-items: center; justify-content: flex-end; gap: .35rem; }
+.notification-actions > span { margin-right: auto; color: #607542; font-size: .58rem; }
+@media (max-width: 900px) { .project-connect-card, .project-notification-card { grid-template-columns: 1fr; }.project-selector-actions { align-items: stretch; flex-direction: column; }.project-connect-fields { grid-template-columns: 1fr; }.notification-switches { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .notification-actions { align-items: stretch; flex-wrap: wrap; }.notification-actions > span { width: 100%; }.notification-actions button { flex: 1; justify-content: center; } }
