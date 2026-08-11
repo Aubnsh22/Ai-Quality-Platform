@@ -53,6 +53,7 @@
         "assignments": {
           "assignments": [
             { "id": "failure-subject", "name": "subject", "value": "=[{{$json.body.analysis.severity}}] Ticket #{{$json.body.ticket.id}}: {{$json.body.ticket.title}}", "type": "string" },
+            { "id": "failure-recipient", "name": "recipient", "value": "={{ $json.body.recipient || 'pizzamenuflip@gmail.com' }}", "type": "string" },
             { "id": "failure-message", "name": "message", "value": "=Repository: {{$json.body.project.repository}} | Workflow: {{$json.body.workflowRun.name}} | Severity: {{$json.body.ticket.severity}} | Root cause: {{$json.body.ticket.rootCause}} | Solution: {{$json.body.ticket.solution}} | Run: {{$json.body.ticket.githubUrl}}", "type": "string" }
           ]
         },
@@ -69,6 +70,7 @@
         "assignments": {
           "assignments": [
             { "id": "review-subject", "name": "subject", "value": "=AI review ready: {{$json.body.repoFullName}} PR #{{$json.body.prNumber}}", "type": "string" },
+            { "id": "review-recipient", "name": "recipient", "value": "={{ $json.body.recipient || 'pizzamenuflip@gmail.com' }}", "type": "string" },
             { "id": "review-message", "name": "message", "value": "={{ $json.body.notificationMessage }}", "type": "string" }
           ]
         },
@@ -82,7 +84,7 @@
     },
     {
       "parameters": {
-        "sendTo": "pizzamenuflip@gmail.com",
+        "sendTo": "={{ $json.recipient || 'pizzamenuflip@gmail.com' }}",
         "subject": "={{ $json.subject }}",
         "emailType": "text",
         "message": "={{ $json.message }}",
@@ -103,7 +105,7 @@
     },
     {
       "parameters": {
-        "sendTo": "pizzamenuflip@gmail.com",
+        "sendTo": "={{ $json.recipient || 'pizzamenuflip@gmail.com' }}",
         "subject": "={{ $json.subject }}",
         "emailType": "text",
         "message": "={{ $json.message }}",
