@@ -1246,6 +1246,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     try {
                         await prisma.review.create({
                             data: {
+                                projectId: project.id,
                                 prNumber: prNumber,
                                 repoFullName: repoFullName,
                                 senderName: senderName,
@@ -1319,6 +1320,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                     console.error(`❌ Failed to fetch PR diff: ${response.status}`);
                     await prisma.review.create({
                         data: {
+                            projectId: project.id,
                             prNumber,
                             repoFullName,
                             senderName,
@@ -1331,6 +1333,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                 console.error(`❌ Error processing Webhook:`, error);
                 await prisma.review.create({
                     data: {
+                        projectId: project.id,
                         prNumber,
                         repoFullName,
                         senderName,

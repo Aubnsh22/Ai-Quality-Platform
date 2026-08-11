@@ -12,10 +12,12 @@ model Project {
   name         String
   repository   String                @unique
   createdAt    DateTime              @default(now())
+  pushCount    Int                   @default(0)
   tickets      Ticket[]
   githubEvents GithubEvent[]
   workflowLogs WorkflowLog[]
   aiAnalyses   AiAnalysis[]
+  reviews      Review[]
   memberAccess MemberProjectAccess[]
 }
 
@@ -70,6 +72,7 @@ model AiAnalysis {
 
 model Review {
   id           Int      @id @default(autoincrement())
+  projectId    Int
   prNumber     Int
   repoFullName String
   senderName   String
@@ -77,6 +80,9 @@ model Review {
   tnrScript    String?  @db.Text
   status       String   @default("SUCCESS")
   createdAt    DateTime @default(now())
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
 
 model Ticket {
