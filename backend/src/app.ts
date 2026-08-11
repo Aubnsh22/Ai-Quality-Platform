@@ -519,7 +519,11 @@ app.get(['/api/dashboard/overview', '/dashboard/overview'], requireAuth, require
         const ticketWhere: any = req.allowedProjectIds ? { projectId: { in: projectIds } } : {};
         const workflowWhere: any = req.allowedProjectIds ? { projectId: { in: projectIds } } : {};
         const reviewWhere: any = repositories ? { repoFullName: { in: repositories } } : {};
-        const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+        // Use calendar days in UTC so activity created today is included in the
+        // final trend bucket instead of falling just outside the 30-day window.
+        const today = new Date();
+        today.setUTCHours(0, 0, 0, 0);
+        const since = new Date(today.getTime() - 29 * 24 * 60 * 60 * 1000);
 
         const [
             projects, events, reviews, tickets, workflows
