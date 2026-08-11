@@ -967,6 +967,18 @@ function cleanWorkflowLog(raw: string) {
         .slice(0, 180_000);
 }
 
+function readableAiText(raw: string) {
+    const candidate = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+    try {
+        const parsed = JSON.parse(candidate) as Record<string, unknown>;
+        const content = parsed.response || parsed.review || parsed.summary || parsed.message;
+        if (typeof content === 'string') return content.replace(/\\n/g, '\n').trim();
+        return JSON.stringify(parsed, null, 2);
+    } catch {
+        return candidate.replace(/\\n/g, '\n').trim();
+    }
+}
+
 async function generateAiText(system: string, prompt: string) {
     const provider = (process.env.AI_PROVIDER || (process.env.OLLAMA_BASE_URL ? 'ollama' : 'groq')).toLowerCase();
     if (provider === 'ollama') {
@@ -1294,6 +1306,20 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                                     author: senderName,
                                     repoFullName,
                                     aiReview: aiReviewText,
+                                    notificationMessage: [
+                                        'AI QUALITY PLATFORM',
+                                        '',
+                                        `Repository: ${repoFullName}`,
+                                        `Pull request: #${prNumber}`,
+                                        `Author: ${senderName}`,
+                                        '',
+                                        'AI REVIEW',
+                                        '---------',
+                                        readableAiText(aiReviewText),
+                                        '',
+                                        'A Jest non-regression test was generated and saved with this review.',
+                                        `Open the pull request: https://github.com/${repoFullName}/pull/${prNumber}`
+                                    ].join('\n'),
                                     tnrScript: tnrScriptText,
                                     ticket: ticket
                                 })

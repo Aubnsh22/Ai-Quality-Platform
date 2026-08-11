@@ -69,7 +69,7 @@
         "assignments": {
           "assignments": [
             { "id": "review-subject", "name": "subject", "value": "=AI review ready: {{$json.body.repoFullName}} PR #{{$json.body.prNumber}}", "type": "string" },
-            { "id": "review-message", "name": "message", "value": "=Author: {{$json.body.author}} | {{$json.body.aiReview}}", "type": "string" }
+            { "id": "review-message", "name": "message", "value": "={{ $json.body.notificationMessage }}", "type": "string" }
           ]
         },
         "options": {}
