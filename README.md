@@ -16,6 +16,8 @@ Create a repository webhook whose payload URL is `<PUBLIC_BACKEND_URL>/webhook/g
 
 Pull-request events trigger an AI review, Jest TNR generation, a GitHub PR comment, persistence in MySQL, and optional n8n notification. Completed workflow events download GitHub Actions logs; failed runs are cleaned, analyzed by AI, and converted into quality tickets.
 
+Import `n8n/quality-ticket-workflow.json` into n8n, connect its formatted outputs to your email or messaging nodes, activate it, and set `N8N_WEBHOOK_URL` to its production webhook URL.
+
 ## AI providers
 
 Groq is the default. To keep analysis local, run Ollama, pull the configured model, and set `AI_PROVIDER=ollama`. The provider configuration is shared by pull-request review and workflow-log analysis.
@@ -25,3 +27,7 @@ Groq is the default. To keep analysis local, run Ollama, pull the configured mod
 Administrators manage accounts, roles, passwords, projects, and member assignments. Members can access only explicitly assigned projects. The API enforces project scope on protected routes; the frontend does not act as the security boundary.
 
 Never commit `.env` files or tokens. Rotate any secret that was pasted into a chat, terminal recording, screenshot, or public repository.
+
+## Repository workflow
+
+Branch naming, promotion, and pull request requirements are documented in `docs/BRANCHING_STRATEGY.md`. GitHub Actions validates backend type checking/build and frontend lint/build on `main` and `develop`.

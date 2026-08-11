@@ -1,0 +1,98 @@
+{
+  "name": "AI Quality Platform Notifications",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quality-ticket",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "quality-webhook",
+      "name": "Quality Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "ai-quality-platform-notifications"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [{ "leftValue": "={{ $json.body.type }}", "rightValue": "workflow_failure", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Workflow failure"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [{ "leftValue": "={{ $json.body.type }}", "rightValue": "pull_request_review", "operator": { "type": "string", "operation": "equals" } }],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pull request review"
+            }
+          ]
+        },
+        "options": { "fallbackOutput": "extra" }
+      },
+      "id": "notification-type",
+      "name": "Notification Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "failure-subject", "name": "subject", "value": "=[{{$json.body.analysis.severity}}] Ticket #{{$json.body.ticket.id}}: {{$json.body.ticket.title}}", "type": "string" },
+            { "id": "failure-message", "name": "message", "value": "=Repository: {{$json.body.project.repository}} | Workflow: {{$json.body.workflowRun.name}} | Severity: {{$json.body.ticket.severity}} | Root cause: {{$json.body.ticket.rootCause}} | Solution: {{$json.body.ticket.solution}} | Run: {{$json.body.ticket.githubUrl}}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-failure",
+      "name": "Format Failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "review-subject", "name": "subject", "value": "=AI review ready: {{$json.body.repoFullName}} PR #{{$json.body.prNumber}}", "type": "string" },
+            { "id": "review-message", "name": "message", "value": "=Author: {{$json.body.author}} | {{$json.body.aiReview}}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-review",
+      "name": "Format Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, 380]
+    }
+  ],
+  "connections": {
+    "Quality Webhook": { "main": [[{ "node": "Notification Type", "type": "main", "index": 0 }]] },
+    "Notification Type": {
+      "main": [
+        [{ "node": "Format Failure", "type": "main", "index": 0 }],
+        [{ "node": "Format Review", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "versionId": "7b846521-e384-48ae-bfc8-725c090aa001",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

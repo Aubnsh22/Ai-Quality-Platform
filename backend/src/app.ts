@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import AdmZip from 'adm-zip';
+import { sendPullRequestReviewEmail, sendWorkflowFailureEmail } from './services/email.service';
 
 const app = express();
 
@@ -1059,6 +1060,14 @@ async function notifyN8n(payload: Record<string, unknown>) {
     if (!response.ok) throw new Error(`n8n returned ${response.status}`);
 }
 
+function logNotificationResult(channel: string, result: PromiseSettledResult<unknown>) {
+    if (result.status === 'rejected') {
+        console.error(`${channel} notification failed:`, result.reason);
+        return;
+    }
+    console.log(`${channel} notification processed.`, result.value);
+}
+
 async function processWorkflowRun(project: { id: number; repository: string }, githubEventId: number, payload: any) {
     const run = payload.workflow_run;
     if (!run?.id) return;
@@ -1113,7 +1122,26 @@ async function processWorkflowRun(project: { id: number; repository: string }, g
         }
     });
     await prisma.ticketHistory.create({ data: { ticketId: ticket.id, action: 'CREATED_FROM_WORKFLOW_FAILURE', changedBy: 'SYSTEM' } });
-    await notifyN8n({ type: 'workflow_failure', project, workflowRun: run, analysis, ticket });
+    const notifications = await Promise.allSettled([
+        notifyN8n({ type: 'workflow_failure', project, workflowRun: run, analysis, ticket }),
+        sendWorkflowFailureEmail({
+            projectName: project.repository,
+            repository: project.repository,
+            workflowName: run.name || 'GitHub Actions workflow',
+            ticketId: ticket.id,
+            title: ticket.title,
+            severity: ticket.severity,
+            status: ticket.status,
+            rootCause: ticket.rootCause,
+            solution: ticket.solution,
+            files: ticket.files,
+            author: ticket.author,
+            assignedTo: ticket.assignedTo,
+            githubUrl: ticket.githubUrl
+        })
+    ]);
+    logNotificationResult('n8n', notifications[0]);
+    logNotificationResult('Email', notifications[1]);
 }
 
 // ==========================================
@@ -1260,6 +1288,7 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({
+                                    type: 'pull_request_review',
                                     prNumber,
                                     author: senderName,
                                     repoFullName,
@@ -1272,6 +1301,18 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
                         } catch (n8nError) {
                             console.error('❌ Error sending data to n8n:', n8nError);
                         }
+                    }
+
+                    try {
+                        const emailResult = await sendPullRequestReviewEmail({
+                            repository: repoFullName,
+                            prNumber,
+                            author: senderName,
+                            aiReview: aiReviewText
+                        });
+                        console.log('Email notification processed.', emailResult);
+                    } catch (emailError) {
+                        console.error('Email notification failed:', emailError);
                     }
 
                 } else {
