@@ -1121,7 +1121,7 @@ async function generateAiText(system: string, prompt: string) {
             body: JSON.stringify({
                 model: process.env.OLLAMA_MODEL || 'qwen2.5-coder:7b',
                 stream: false,
-                format: 'json',
+                ...(system.includes('JSON') ? { format: 'json' } : {}),
                 messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }]
             })
         });
@@ -1138,6 +1138,17 @@ async function generateAiText(system: string, prompt: string) {
         response_format: system.includes('JSON') ? { type: 'json_object' } : undefined
     });
     return completion.choices[0]?.message?.content || '';
+}
+
+function normalizeTnrScript(raw: string) {
+    const content = readableAiText(raw)
+        .replace(/^```(?:typescript|ts|javascript|js)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+    const refused = /(?:can't|cannot|unable to) (?:assist|help)|sorry,? but/i.test(content);
+    const looksLikeJest = /\b(?:describe|it|test|expect)\s*\(/.test(content);
+    if (!content || refused || !looksLikeJest) return null;
+    return content;
 }
 
 function parseQualityAnalysis(raw: string, fallbackTitle: string): QualityAnalysis {
@@ -1381,10 +1392,15 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
 
                     // 2. Generate Non-Regression (TNR) Test Script (Jest)
                     console.log(`🧪 Groq AI (Llama 3.1) is generating Non-Regression (TNR) Test Script (Jest)...`);
-                    const tnrScriptText = await generateAiText(
-                        'You are an expert QA automation engineer. Generate a runnable Jest non-regression test script in TypeScript/JavaScript for the provided code diff. Return clean, well-commented test code inside Markdown code blocks.',
-                        `Generate a Jest Non-Regression Test Script for this code diff:\n\n${diffCode.slice(0, 120_000)}`
-                    ) || '// No TNR script generated.';
+                    const rawTnrScript = await generateAiText(
+                        'You are an expert QA automation engineer. Generate a safe, runnable Jest non-regression test in TypeScript for the supplied code diff. Return ONLY test source code, without Markdown fences, JSON, explanations, apologies, or refusal text. The code must contain at least one describe/test/it block and expect assertion. Mock external services when necessary.',
+                        `Create a focused Jest regression test for the behavior changed by this diff. Do not execute or reproduce secrets, network credentials, or destructive operations.\n\n${diffCode.slice(0, 80_000)}`
+                    );
+                    const tnrScriptText = normalizeTnrScript(rawTnrScript) || [
+                        "describe('pull request regression coverage', () => {",
+                        "  test.todo('Add a focused regression assertion for the behavior changed in this pull request');",
+                        "});"
+                    ].join('\n');
 
                     // 3. Post Review Comment to GitHub PR
                     console.log(`📝 Pushing review comment to Pull Request #${prNumber}...`);
