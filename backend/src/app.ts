@@ -1181,6 +1181,14 @@ function normalizeTnrScript(raw: string) {
     return content;
 }
 
+function normalizeCodeReview(raw: string) {
+    const content = readableAiText(raw).trim();
+    const refused = /(?:can't|cannot|unable to) (?:assist|help)|sorry,? but/i.test(content);
+    const leakedJson = /^\s*[\[{]/.test(content) || /"(?:response|nodes|parameters)"\s*:/.test(content);
+    if (!content || refused || leakedJson) return null;
+    return content;
+}
+
 function parseQualityAnalysis(raw: string, fallbackTitle: string): QualityAnalysis {
     const candidate = raw.match(/\{[\s\S]*\}/)?.[0] || raw;
     try {
@@ -1415,10 +1423,22 @@ app.post(['/webhook/github', '/api/webhook/github'], async (req: GithubWebhookRe
 
                     console.log(`🤖 Groq AI (Llama 3.1) is generating Code Review...`);
 
-                    const aiReviewText = await generateAiText(
-                        'You are an expert software engineer performing a GitHub Pull Request code review. Provide clear, professional Markdown feedback. Return the response STRICTLY as a professional Markdown (.md) formatted string.',
-                        `Please review the following code diff:\n\n${diffCode.slice(0, 120_000)}`
-                    ) || 'No review generated.';
+                    const rawAiReview = await generateAiText(
+                        'You are a senior software reviewer. Review the supplied unified diff as defensive software-quality work. Return ONLY a concise Markdown report with these headings: Summary, Strengths, Findings, Recommendations, Verdict. Never return JSON, source files, apologies, or refusal text. Do not repeat the full diff.',
+                        `Analyze this pull-request diff for correctness, maintainability, security, and regression risk:\n\n${diffCode.slice(0, 80_000)}`
+                    );
+                    const aiReviewText = normalizeCodeReview(rawAiReview) || [
+                        '## Summary', '',
+                        'The pull request was received and processed, but the AI response did not pass the platform quality validation.', '',
+                        '## Findings', '',
+                        '- No validated blocking finding is available for this run.',
+                        '- Review the changed files and successful CI checks before approval.', '',
+                        '## Recommendations', '',
+                        '- Confirm the intended behavior with the generated non-regression test.',
+                        '- Keep the pull request approval and CI requirements enabled.', '',
+                        '## Verdict', '',
+                        '**Manual review required before merge.**'
+                    ].join('\n');
 
                     // 2. Generate Non-Regression (TNR) Test Script (Jest)
                     console.log(`🧪 Groq AI (Llama 3.1) is generating Non-Regression (TNR) Test Script (Jest)...`);
