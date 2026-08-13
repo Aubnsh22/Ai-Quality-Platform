@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Calendar, Check, Copy, Download, FileCode2, GitPullRequest, Sparkles, TestTube2, User, X } from 'lucide-react';
+import { API_BASE_URL } from '../lib/api';
 import type { Review } from '../types';
 
 interface ReviewModalProps { review: Review | null; onClose: () => void }
@@ -56,12 +57,21 @@ export default function ReviewModal({ review, onClose }: ReviewModalProps) {
     anchor.remove();
     URL.revokeObjectURL(url);
   };
+  const downloadServerMarkdown = async () => {
+    const token = window.localStorage.getItem('quality_access_token');
+    if (!token) return downloadMarkdown();
+    const response = await fetch(`${API_BASE_URL}/reviews/${review.id}/report.md`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!response.ok) return downloadMarkdown();
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = `${safeFilename(review.repoFullName)}-pr-${review.prNumber}-review.md`; document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+  };
 
   return <div className="review-modal-backdrop" onMouseDown={onClose}>
     <section className="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" onMouseDown={(event) => event.stopPropagation()}>
       <header className="review-modal-header">
         <div className="review-modal-title"><span><Sparkles size={18} /></span><div><p>AI QUALITY REPORT</p><h2 id="review-modal-title">Pull request #{review.prNumber}</h2><small>{review.repoFullName}</small></div></div>
-        <div className="review-modal-header-actions"><button className="review-download" onClick={downloadMarkdown}><Download size={14} />Download .md</button><button className="review-close" onClick={onClose} aria-label="Close review"><X size={18} /></button></div>
+        <div className="review-modal-header-actions"><button className="review-download" onClick={() => void downloadServerMarkdown()}><Download size={14} />Download .md</button><button className="review-close" onClick={onClose} aria-label="Close review"><X size={18} /></button></div>
       </header>
 
       <div className="review-modal-meta"><span><GitPullRequest size={14} />PR #{review.prNumber}</span><span><User size={14} />{review.senderName}</span><span><Calendar size={14} />{new Date(review.createdAt).toLocaleString()}</span><b>{review.status}</b></div>

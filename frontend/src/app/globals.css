@@ -1559,6 +1559,11 @@ body, .vision-root {
 .project-connect-fields button.primary, .notification-actions button.primary { background: #17202a; color: var(--accent); }
 .project-connect-fields button:disabled, .notification-actions button:disabled { cursor: wait; opacity: .5; }
 .project-notification-heading { display: flex; align-items: flex-start; gap: .7rem; }
+.project-team-card { margin-top: .8rem; border: 1px solid rgba(255,255,255,.66); border-radius: 15px; background: rgba(255,255,244,.66); box-shadow: 0 13px 30px rgba(76,96,28,.08); }
+.project-team-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; padding: 1rem 1.25rem 1.25rem; }
+.project-team-list article { display: flex; min-width: 0; align-items: center; gap: .55rem; border: 1px solid rgba(31,48,24,.08); border-radius: 9px; padding: .62rem; background: rgba(238,246,213,.45); }
+.project-team-list article > span { display: grid; height: 1.9rem; width: 1.9rem; flex: none; place-items: center; border-radius: 7px; background: #17202a; color: var(--accent); font-size: .56rem; font-weight: 780; }
+.project-team-list article > div { min-width: 0; flex: 1; }.project-team-list b, .project-team-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.project-team-list b { color: #29382b; font-size: .62rem; }.project-team-list small { margin-top: .15rem; color: #7d8a79; font-size: .54rem; }.project-team-list em { border-radius: 999px; padding: .22rem .34rem; background: rgba(111,142,0,.12); color: #5d7800; font-size: .48rem; font-style: normal; font-weight: 750; }
 .project-notification-heading > span { display: grid; height: 2.1rem; width: 2.1rem; flex: none; place-items: center; border-radius: 9px; background: #17202a; color: var(--accent); }
 .project-notification-form { display: grid; gap: .8rem; }
 .notification-email-field small { color: #929e8d; font-size: .53rem; font-weight: 500; }
@@ -1571,4 +1576,5 @@ body, .vision-root {
 .notification-actions { display: flex; align-items: center; justify-content: flex-end; gap: .35rem; }
 .notification-actions > span { margin-right: auto; color: #607542; font-size: .58rem; }
 @media (max-width: 900px) { .project-connect-card, .project-notification-card { grid-template-columns: 1fr; }.project-selector-actions { align-items: stretch; flex-direction: column; }.project-connect-fields { grid-template-columns: 1fr; }.notification-switches { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .project-team-list { grid-template-columns: 1fr; padding-inline: 1rem; } }
 @media (max-width: 560px) { .notification-actions { align-items: stretch; flex-wrap: wrap; }.notification-actions > span { width: 100%; }.notification-actions button { flex: 1; justify-content: center; } }
