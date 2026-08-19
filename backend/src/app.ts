@@ -542,13 +542,19 @@ app.post(['/api/projects/:id/test-notification', '/projects/:id/test-notificatio
 
 app.get(['/api/dashboard/overview', '/dashboard/overview'], requireAuth, requireProjectAccess, async (req: AuthRequest, res: Response) => {
     try {
-        const projectWhere: any = req.allowedProjectIds ? { id: { in: req.allowedProjectIds } } : {};
-        const projectIds = req.allowedProjectIds || (await prisma.project.findMany({ select: { id: true } })).map(project => project.id);
-        const repositories = await allowedRepositories(req.allowedProjectIds);
-        const eventWhere: any = req.allowedProjectIds ? { projectId: { in: projectIds } } : {};
-        const ticketWhere: any = req.allowedProjectIds ? { projectId: { in: projectIds } } : {};
-        const workflowWhere: any = req.allowedProjectIds ? { projectId: { in: projectIds } } : {};
-        const reviewWhere: any = repositories ? { repoFullName: { in: repositories } } : {};
+        const requestedProjectId = req.query.projectId ? Number(req.query.projectId) : undefined;
+        if (requestedProjectId && req.allowedProjectIds && !req.allowedProjectIds.includes(requestedProjectId)) {
+            res.status(403).json({ error: 'Forbidden: You do not have access to this project' });
+            return;
+        }
+        const projectIds = requestedProjectId ? [requestedProjectId] : req.allowedProjectIds || (await prisma.project.findMany({ select: { id: true } })).map(project => project.id);
+        const selectedProjects = await prisma.project.findMany({ where: { id: { in: projectIds } }, select: { repository: true } });
+        const repositories = selectedProjects.map(project => project.repository);
+        const projectWhere: any = { id: { in: projectIds } };
+        const eventWhere: any = { projectId: { in: projectIds } };
+        const ticketWhere: any = { projectId: { in: projectIds } };
+        const workflowWhere: any = { projectId: { in: projectIds } };
+        const reviewWhere: any = { projectId: { in: projectIds }, repoFullName: { in: repositories } };
         // Use calendar days in UTC so activity created today is included in the
         // final trend bucket instead of falling just outside the 30-day window.
         const today = new Date();

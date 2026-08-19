@@ -92,7 +92,11 @@ export default function ProjectsPage() {
         setReviews(reviewResponse.data);
         setTickets(ticketResponse.data);
         setLogs(logResponse.data);
-        setSelectedId((current) => current && projectResponse.data.some((project) => String(project.id) === current) ? current : projectResponse.data[0] ? String(projectResponse.data[0].id) : '');
+        setSelectedId((current) => {
+          const saved = window.localStorage.getItem('quality_selected_project');
+          if (saved && projectResponse.data.some((project) => String(project.id) === saved)) return saved;
+          return current && projectResponse.data.some((project) => String(project.id) === current) ? current : projectResponse.data[0] ? String(projectResponse.data[0].id) : '';
+        });
       } catch (loadError) {
         if (!mounted) return;
         if (axios.isAxiosError(loadError) && loadError.response?.status === 401) { window.localStorage.removeItem('quality_access_token'); router.replace('/'); return; }
@@ -106,6 +110,11 @@ export default function ProjectsPage() {
   }, [token, refreshKey, router]);
 
   const project = projects.find((item) => String(item.id) === selectedId) ?? projects[0];
+  useEffect(() => {
+    if (!selectedId) return;
+    window.localStorage.setItem('quality_selected_project', selectedId);
+    window.dispatchEvent(new Event('quality-project-change'));
+  }, [selectedId]);
   useEffect(() => {
     if (!token || !project?.id) return;
     let active = true;

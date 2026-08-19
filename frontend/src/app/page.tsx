@@ -2,11 +2,18 @@
 
 import CommandCenter from '../components/CommandCenter';
 import { useDashboardOverview, useReviews, useStats } from '../hooks/useReviews';
+import { useEffect, useState } from 'react';
 
 export default function Dashboard() {
-  const reviewsQuery = useReviews();
+  const [projectVersion, setProjectVersion] = useState(0);
+  useEffect(() => {
+    const refreshProject = () => setProjectVersion((value) => value + 1);
+    window.addEventListener('quality-project-change', refreshProject);
+    return () => window.removeEventListener('quality-project-change', refreshProject);
+  }, []);
+  const reviewsQuery = useReviews(true, projectVersion);
   const statsQuery = useStats();
-  const overviewQuery = useDashboardOverview();
+  const overviewQuery = useDashboardOverview(true, projectVersion);
 
   const refreshDashboard = () => {
     void reviewsQuery.refetch();

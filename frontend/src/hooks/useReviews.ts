@@ -4,17 +4,23 @@ import { DashboardOverview, Review, Stats } from '../types';
 
 import { API_BASE_URL } from '../lib/api';
 
-function authConfig() {
+function selectedProjectId() {
+  if (typeof window === 'undefined') return 'ALL';
+  return window.localStorage.getItem('quality_selected_project') || 'ALL';
+}
+
+function authConfig(withProject = false) {
   const token = typeof window !== 'undefined' ? window.localStorage.getItem('quality_access_token') : null;
-  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+  const projectId = selectedProjectId();
+  return { ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}), ...(withProject && projectId !== 'ALL' ? { params: { projectId } } : {}) };
 }
 
 // Fetch all reviews
-export function useReviews(enabled = true) {
+export function useReviews(enabled = true, projectVersion = 0) {
   return useQuery<Review[]>({
-    queryKey: ['reviews'],
+    queryKey: ['reviews', projectVersion, selectedProjectId()],
     queryFn: async () => {
-      const response = await axios.get(`${API_BASE_URL}/reviews`, authConfig());
+      const response = await axios.get(`${API_BASE_URL}/reviews`, authConfig(true));
       console.log('Fetched Reviews:', response.data);
       return Array.isArray(response.data) ? response.data : [];
     },
@@ -37,11 +43,11 @@ export function useStats(enabled = true) {
   });
 }
 
-export function useDashboardOverview(enabled = true) {
+export function useDashboardOverview(enabled = true, projectVersion = 0) {
   return useQuery<DashboardOverview>({
-    queryKey: ['dashboard-overview'],
+    queryKey: ['dashboard-overview', projectVersion, selectedProjectId()],
     queryFn: async () => {
-      const response = await axios.get(`${API_BASE_URL}/dashboard/overview`, authConfig());
+      const response = await axios.get(`${API_BASE_URL}/dashboard/overview`, authConfig(true));
       return response.data;
     },
     enabled,

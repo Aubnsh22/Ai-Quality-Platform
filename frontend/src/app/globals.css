@@ -1364,6 +1364,8 @@ body, .vision-root {
 
 /* Shared top utilities: refresh, notifications, and profile are one component too. */
 .app-utilities { display: flex; align-items: center; gap: .25rem; margin-left: auto; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; padding: .26rem; background: rgba(248,252,230,.58); box-shadow: 0 10px 28px rgba(66,83,24,.1); backdrop-filter: blur(18px); }
+.app-project-selector { display: flex; align-items: center; gap: .3rem; min-width: 150px; padding: 0 .45rem; color: #52654d; }
+.app-project-selector select { max-width: 145px; border: 0; outline: 0; background: transparent; color: #314033; font-size: .62rem; font-weight: 700; cursor: pointer; }
 .app-utility-button { position: relative; display: grid; height: 2.05rem; width: 2.05rem; place-items: center; border-radius: 50%; color: #314033; transition: background .18s ease, transform .18s ease; }
 .app-utility-button:hover { background: rgba(23,32,42,.08); transform: translateY(-1px); }.app-utility-button:disabled { cursor: default; opacity: .55; }.app-utility-button:disabled:hover { background: transparent; transform: none; }
 .app-notification-button i { position: absolute; top: .4rem; right: .42rem; height: .34rem; width: .34rem; border: 1.5px solid #edf4d5; border-radius: 50%; background: #e97676; }.app-avatar { display: grid; height: 2.05rem; width: 2.05rem; place-items: center; border-radius: 50%; background: #17202a; color: var(--accent); }
