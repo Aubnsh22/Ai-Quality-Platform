@@ -19,6 +19,10 @@ The webhook signature is checked before an event is processed. Project membershi
 
 This repository contains the platform implementation and deployment configuration. The README describes implemented paths; it does not claim measured review accuracy, production uptime, or an external deployment.
 
+## Collaboration and contribution scope
+
+This is a team project. Ayoub's merged contribution is the [local n8n workflow import fix](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/1). His [dashboard and self-service notification work](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/6) and [architecture documentation](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/7) are open pull requests, so they should not be presented as shipped on `main`. Other implementation work in this repository belongs to its respective contributors.
+
 ## Local setup
 
 1. Copy `backend/.env.example` to `backend/.env` and provide your own secrets.
