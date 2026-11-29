@@ -1,6 +1,33 @@
 # AI Software Quality Platform
 
-The platform receives GitHub events, reviews pull requests with AI, generates Jest non-regression tests, analyzes failed GitHub Actions workflows, creates traceable quality tickets, and exposes project-scoped dashboards.
+A GitHub-integrated platform for reviewing pull requests, generating regression tests and diagnosing CI failures with language models.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[GitHub] --> B[Signed webhook]
+  B --> C[Pull request analysis]
+  B --> D[CI log analysis]
+  C --> E[AI provider]
+  D --> E
+  C --> F[PR feedback and Jest tests]
+  D --> G[Quality tickets]
+  F --> H[(MySQL)]
+  G --> H
+  H --> I[Project dashboard]
+  G --> J[n8n notifications]
+```
+
+## Engineering highlights
+
+- Webhook signature verification before processing GitHub events.
+- Automated pull request feedback and Jest regression test generation.
+- Failed GitHub Actions log analysis and traceable quality tickets.
+- Project-scoped authorization enforced by the API.
+- Groq and local Ollama inference options.
+
+AI-generated reviews and tests require developer validation.
 
 ## Local setup
 
