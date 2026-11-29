@@ -2,6 +2,27 @@
 
 The platform receives GitHub events, reviews pull requests with AI, generates Jest non-regression tests, analyzes failed GitHub Actions workflows, creates traceable quality tickets, and exposes project-scoped dashboards.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  GH[GitHub events] --> WH[Signed webhook endpoint]
+  WH --> API[Backend services]
+  API --> AI[Groq or local Ollama]
+  API --> DB[(MySQL via Prisma)]
+  API --> N8N[n8n notifications]
+  DB --> UI[Next.js project dashboard]
+  API --> GH
+```
+
+The webhook signature is checked before an event is processed. Project membership is enforced by the API; hiding a control in the dashboard is not treated as authorization. The local Ollama option keeps analysis available without a hosted model provider.
+
+This repository contains the platform implementation and deployment configuration. The README describes implemented paths; it does not claim measured review accuracy, production uptime, or an external deployment.
+
+## Collaboration and contribution scope
+
+This is a team project. Ayoub's merged contribution is the [local n8n workflow import fix](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/1). His [dashboard and self-service notification work](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/6) and [architecture documentation](https://github.com/Aubnsh22/Ai-Quality-Platform/pull/7) are open pull requests, so they should not be presented as shipped on `main`. Other implementation work in this repository belongs to its respective contributors.
+
 ## Local setup
 
 1. Copy `backend/.env.example` to `backend/.env` and provide your own secrets.
