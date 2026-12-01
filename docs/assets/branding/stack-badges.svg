@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 36" role="img" aria-labelledby="t">
+  <title id="t">Technology stack: TypeScript, Next.js, MySQL, Ollama</title>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="0" y="1" width="112" height="34" rx="8" fill="#182b3a"/><text x="56" y="23" fill="#e9f4f2">TypeScript</text>
+    <rect x="120" y="1" width="98" height="34" rx="8" fill="#182b3a"/><text x="169" y="23" fill="#e9f4f2">Next.js</text>
+    <rect x="226" y="1" width="92" height="34" rx="8" fill="#182b3a"/><text x="272" y="23" fill="#e9f4f2">MySQL</text>
+    <rect x="326" y="1" width="95" height="34" rx="8" fill="#182b3a"/><text x="373" y="23" fill="#e9f4f2">Ollama</text>
+    <rect x="429" y="1" width="61" height="34" rx="8" fill="#b8ed00"/><text x="459" y="23" fill="#101b28">RAG</text>
+  </g>
+</svg>
