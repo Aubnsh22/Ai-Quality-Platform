@@ -13,7 +13,7 @@ Start with [the project README](../README.md) for a one-page overview.
 | [Testing](TESTING.md) | Fast checks, integration fixtures, and what each test proves |
 | [Operations and security](OPERATIONS.md) | Secrets, project isolation, logging, and deployment boundaries |
 | [Architecture decisions](adr/README.md) | Decisions supported by measurements and implementation constraints |
-| [Project case study](PORTFOLIO.md) | Technical summary for interviews |
+| [Engineering case study](CASE_STUDY.md) | Problem, implementation, measured results, and remaining limits |
 | [Branching strategy](BRANCHING_STRATEGY.md) | Repository workflow |
 
 All screenshots in [assets/screenshots](assets/screenshots/) are captures of the running local UI populated by `backend/scripts/seed-docs-demo.ts`. The records are synthetic. Charts in [assets/charts](assets/charts/) are generated from saved raw artifacts with `python docs/scripts/generate-charts.py`.
