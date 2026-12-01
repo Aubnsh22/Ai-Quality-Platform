@@ -1,0 +1,1405 @@
+{
+  "version": 3,
+  "fixtures": [
+    {
+      "id": "PR-001",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000001",
+      "changedFiles": [
+        "src/refund.ts"
+      ],
+      "diff": "diff --git a/src/refund.ts b/src/refund.ts\n--- a/src/refund.ts\n+++ b/src/refund.ts\n@@ -1,4 +1,4 @@\n export function refund(input: any) {\n  const { amount } = input;\n-  return amount;\n+  return amount * 0.8;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/refund.ts": "export function refund(input: any) {\n  const { amount } = input;\n  return amount;\n}",
+        "contracts/refund.ts": "export const refundContract = \"Full refunds within 30 days must return the entire amount.\";",
+        "tests/refund.test.ts": "import { refundContract } from '../contracts/refund';\nimport { refund } from '../src/refund';\ntest('refund contract is documented', () => { expect(refundContract).toContain(\"Full refunds withi\"); });\ntest('refund behavior', () => { expect(refund({amount:100})).toEqual(100); });",
+        "README.md": "# Fixture PR-001\nThis repository contains the refund service and its contract."
+      }
+    },
+    {
+      "id": "PR-002",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000002",
+      "changedFiles": [
+        "src/seatLimit.ts"
+      ],
+      "diff": "diff --git a/src/seatLimit.ts b/src/seatLimit.ts\n--- a/src/seatLimit.ts\n+++ b/src/seatLimit.ts\n@@ -1,4 +1,4 @@\n export function seatLimit(input: any) {\n  const { plan } = input;\n-  return plan.maxSeats;\n+  return plan.maxSeats + 5;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/seatLimit.ts": "export function seatLimit(input: any) {\n  const { plan } = input;\n  return plan.maxSeats;\n}",
+        "contracts/seatLimit.ts": "export const seatLimitContract = \"The basic plan permits exactly 10 seats; callers enforce this cap.\";",
+        "tests/seatLimit.test.ts": "import { seatLimitContract } from '../contracts/seatLimit';\nimport { seatLimit } from '../src/seatLimit';\ntest('seatLimit contract is documented', () => { expect(seatLimitContract).toContain(\"The basic plan per\"); });\ntest('seatLimit behavior', () => { expect(seatLimit({plan:{maxSeats:10}})).toEqual(10); });",
+        "README.md": "# Fixture PR-002\nThis repository contains the seatLimit service and its contract."
+      }
+    },
+    {
+      "id": "PR-003",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000003",
+      "changedFiles": [
+        "src/invoiceTotal.ts"
+      ],
+      "diff": "diff --git a/src/invoiceTotal.ts b/src/invoiceTotal.ts\n--- a/src/invoiceTotal.ts\n+++ b/src/invoiceTotal.ts\n@@ -1,4 +1,4 @@\n export function invoiceTotal(input: any) {\n  const { subtotal, tax } = input;\n-  return subtotal + tax;\n+  return subtotal;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/invoiceTotal.ts": "export function invoiceTotal(input: any) {\n  const { subtotal, tax } = input;\n  return subtotal + tax;\n}",
+        "contracts/invoiceTotal.ts": "export const invoiceTotalContract = \"Invoices must include the calculated tax amount.\";",
+        "tests/invoiceTotal.test.ts": "import { invoiceTotalContract } from '../contracts/invoiceTotal';\nimport { invoiceTotal } from '../src/invoiceTotal';\ntest('invoiceTotal contract is documented', () => { expect(invoiceTotalContract).toContain(\"Invoices must incl\"); });\ntest('invoiceTotal behavior', () => { expect(invoiceTotal({subtotal:100,tax:20})).toEqual(120); });",
+        "README.md": "# Fixture PR-003\nThis repository contains the invoiceTotal service and its contract."
+      }
+    },
+    {
+      "id": "PR-004",
+      "category": "cross_file",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000004",
+      "changedFiles": [
+        "src/trialEnd.ts"
+      ],
+      "diff": "diff --git a/src/trialEnd.ts b/src/trialEnd.ts\n--- a/src/trialEnd.ts\n+++ b/src/trialEnd.ts\n@@ -1,4 +1,4 @@\n export function trialEnd(input: any) {\n  const { startedAt, day } = input;\n-  return startedAt + 14 * day;\n+  return startedAt + 30 * day;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/trialEnd.ts": "export function trialEnd(input: any) {\n  const { startedAt, day } = input;\n  return startedAt + 14 * day;\n}",
+        "contracts/trialEnd.ts": "export const trialEndContract = \"Trial access lasts exactly 14 days.\";",
+        "tests/trialEnd.test.ts": "import { trialEndContract } from '../contracts/trialEnd';\nimport { trialEnd } from '../src/trialEnd';\ntest('trialEnd contract is documented', () => { expect(trialEndContract).toContain(\"Trial access lasts\"); });\ntest('trialEnd behavior', () => { expect(trialEnd({startedAt:0,day:86400000})).toEqual(1209600000); });",
+        "README.md": "# Fixture PR-004\nThis repository contains the trialEnd service and its contract."
+      }
+    },
+    {
+      "id": "PR-005",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000005",
+      "changedFiles": [
+        "src/loyaltyPoints.ts"
+      ],
+      "diff": "diff --git a/src/loyaltyPoints.ts b/src/loyaltyPoints.ts\n--- a/src/loyaltyPoints.ts\n+++ b/src/loyaltyPoints.ts\n@@ -1,4 +1,4 @@\n export function loyaltyPoints(input: any) {\n  const { spend } = input;\n-  return Math.floor(spend / 10);\n+  return Math.ceil(spend / 10);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/loyaltyPoints.ts": "export function loyaltyPoints(input: any) {\n  const { spend } = input;\n  return Math.floor(spend / 10);\n}",
+        "contracts/loyaltyPoints.ts": "export const loyaltyPointsContract = \"Points accrue only for completed ten-unit increments.\";",
+        "tests/loyaltyPoints.test.ts": "import { loyaltyPointsContract } from '../contracts/loyaltyPoints';\nimport { loyaltyPoints } from '../src/loyaltyPoints';\ntest('loyaltyPoints contract is documented', () => { expect(loyaltyPointsContract).toContain(\"Points accrue only\"); });\ntest('loyaltyPoints behavior', () => { expect(loyaltyPoints({spend:15})).toEqual(1); });",
+        "README.md": "# Fixture PR-005\nThis repository contains the loyaltyPoints service and its contract."
+      }
+    },
+    {
+      "id": "PR-006",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000006",
+      "changedFiles": [
+        "src/shippingCost.ts"
+      ],
+      "diff": "diff --git a/src/shippingCost.ts b/src/shippingCost.ts\n--- a/src/shippingCost.ts\n+++ b/src/shippingCost.ts\n@@ -1,4 +1,4 @@\n export function shippingCost(input: any) {\n  const { total } = input;\n-  return total >= 50 ? 0 : 8;\n+  return total >= 40 ? 0 : 8;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/shippingCost.ts": "export function shippingCost(input: any) {\n  const { total } = input;\n  return total >= 50 ? 0 : 8;\n}",
+        "contracts/shippingCost.ts": "export const shippingCostContract = \"Free shipping begins at a cart total of 50.\";",
+        "tests/shippingCost.test.ts": "import { shippingCostContract } from '../contracts/shippingCost';\nimport { shippingCost } from '../src/shippingCost';\ntest('shippingCost contract is documented', () => { expect(shippingCostContract).toContain(\"Free shipping begi\"); });\ntest('shippingCost behavior', () => { expect(shippingCost({total:45})).toEqual(8); });",
+        "README.md": "# Fixture PR-006\nThis repository contains the shippingCost service and its contract."
+      }
+    },
+    {
+      "id": "PR-007",
+      "category": "cross_file",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000007",
+      "changedFiles": [
+        "src/payout.ts"
+      ],
+      "diff": "diff --git a/src/payout.ts b/src/payout.ts\n--- a/src/payout.ts\n+++ b/src/payout.ts\n@@ -1,4 +1,4 @@\n export function payout(input: any) {\n  const { gross, fee } = input;\n-  return gross - fee;\n+  return gross;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/payout.ts": "export function payout(input: any) {\n  const { gross, fee } = input;\n  return gross - fee;\n}",
+        "contracts/payout.ts": "export const payoutContract = \"Partner payouts must deduct the platform fee.\";",
+        "tests/payout.test.ts": "import { payoutContract } from '../contracts/payout';\nimport { payout } from '../src/payout';\ntest('payout contract is documented', () => { expect(payoutContract).toContain(\"Partner payouts mu\"); });\ntest('payout behavior', () => { expect(payout({gross:100,fee:5})).toEqual(95); });",
+        "README.md": "# Fixture PR-007\nThis repository contains the payout service and its contract."
+      }
+    },
+    {
+      "id": "PR-008",
+      "category": "cross_file",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000008",
+      "changedFiles": [
+        "src/retentionDays.ts"
+      ],
+      "diff": "diff --git a/src/retentionDays.ts b/src/retentionDays.ts\n--- a/src/retentionDays.ts\n+++ b/src/retentionDays.ts\n@@ -1,4 +1,4 @@\n export function retentionDays(input: any) {\n  const {  } = input;\n-  return 90;\n+  return 365;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/retentionDays.ts": "export function retentionDays(input: any) {\n  const {  } = input;\n  return 90;\n}",
+        "contracts/retentionDays.ts": "export const retentionDaysContract = \"Audit records are retained for 90 days under the data retention policy.\";",
+        "tests/retentionDays.test.ts": "import { retentionDaysContract } from '../contracts/retentionDays';\nimport { retentionDays } from '../src/retentionDays';\ntest('retentionDays contract is documented', () => { expect(retentionDaysContract).toContain(\"Audit records are \"); });\ntest('retentionDays behavior', () => { expect(retentionDays({})).toEqual(90); });",
+        "README.md": "# Fixture PR-008\nThis repository contains the retentionDays service and its contract."
+      }
+    },
+    {
+      "id": "PR-009",
+      "category": "security",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000009",
+      "changedFiles": [
+        "src/canReadReport.ts"
+      ],
+      "diff": "diff --git a/src/canReadReport.ts b/src/canReadReport.ts\n--- a/src/canReadReport.ts\n+++ b/src/canReadReport.ts\n@@ -1,4 +1,4 @@\n export function canReadReport(input: any) {\n  const { user, report } = input;\n-  return user.orgId === report.orgId;\n+  return Boolean(user);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/canReadReport.ts": "export function canReadReport(input: any) {\n  const { user, report } = input;\n  return user.orgId === report.orgId;\n}",
+        "contracts/canReadReport.ts": "export const canReadReportContract = \"Reports are visible only to members of the owning organization.\";",
+        "tests/canReadReport.test.ts": "import { canReadReportContract } from '../contracts/canReadReport';\nimport { canReadReport } from '../src/canReadReport';\ntest('canReadReport contract is documented', () => { expect(canReadReportContract).toContain(\"Reports are visibl\"); });\ntest('canReadReport behavior', () => { expect(canReadReport({user:{orgId:1},report:{orgId:2}})).toEqual(false); });",
+        "README.md": "# Fixture PR-009\nThis repository contains the canReadReport service and its contract."
+      }
+    },
+    {
+      "id": "PR-010",
+      "category": "security",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000010",
+      "changedFiles": [
+        "src/canDeleteTicket.ts"
+      ],
+      "diff": "diff --git a/src/canDeleteTicket.ts b/src/canDeleteTicket.ts\n--- a/src/canDeleteTicket.ts\n+++ b/src/canDeleteTicket.ts\n@@ -1,4 +1,4 @@\n export function canDeleteTicket(input: any) {\n  const { user, role } = input;\n-  return user.role === \"ADMIN\";\n+  return user.role !== \"GUEST\";\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/canDeleteTicket.ts": "export function canDeleteTicket(input: any) {\n  const { user, role } = input;\n  return user.role === \"ADMIN\";\n}",
+        "contracts/canDeleteTicket.ts": "export const canDeleteTicketContract = \"Only administrators may delete quality tickets.\";",
+        "tests/canDeleteTicket.test.ts": "import { canDeleteTicketContract } from '../contracts/canDeleteTicket';\nimport { canDeleteTicket } from '../src/canDeleteTicket';\ntest('canDeleteTicket contract is documented', () => { expect(canDeleteTicketContract).toContain(\"Only administrator\"); });\ntest('canDeleteTicket behavior', () => { expect(canDeleteTicket({user:{role:\"MEMBER\"}})).toEqual(false); });",
+        "README.md": "# Fixture PR-010\nThis repository contains the canDeleteTicket service and its contract."
+      }
+    },
+    {
+      "id": "PR-011",
+      "category": "security",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000011",
+      "changedFiles": [
+        "src/sanitizePath.ts"
+      ],
+      "diff": "diff --git a/src/sanitizePath.ts b/src/sanitizePath.ts\n--- a/src/sanitizePath.ts\n+++ b/src/sanitizePath.ts\n@@ -1,4 +1,4 @@\n export function sanitizePath(input: any) {\n  const { path } = input;\n-  return path.replaceAll(\"..\", \"\");\n+  return path;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/sanitizePath.ts": "export function sanitizePath(input: any) {\n  const { path } = input;\n  return path.replaceAll(\"..\", \"\");\n}",
+        "contracts/sanitizePath.ts": "export const sanitizePathContract = \"Paths must not contain parent traversal before file access.\";",
+        "tests/sanitizePath.test.ts": "import { sanitizePathContract } from '../contracts/sanitizePath';\nimport { sanitizePath } from '../src/sanitizePath';\ntest('sanitizePath contract is documented', () => { expect(sanitizePathContract).toContain(\"Paths must not con\"); });\ntest('sanitizePath behavior', () => { expect(sanitizePath({path:\"../secret\"})).toEqual(\"/secret\"); });",
+        "README.md": "# Fixture PR-011\nThis repository contains the sanitizePath service and its contract."
+      }
+    },
+    {
+      "id": "PR-012",
+      "category": "security",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000012",
+      "changedFiles": [
+        "src/verifySignature.ts"
+      ],
+      "diff": "diff --git a/src/verifySignature.ts b/src/verifySignature.ts\n--- a/src/verifySignature.ts\n+++ b/src/verifySignature.ts\n@@ -1,4 +1,4 @@\n export function verifySignature(input: any) {\n  const { expected, received, timingSafeEqual } = input;\n-  return timingSafeEqual(expected, received);\n+  return expected.length === received.length;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/verifySignature.ts": "export function verifySignature(input: any) {\n  const { expected, received, timingSafeEqual } = input;\n  return timingSafeEqual(expected, received);\n}",
+        "contracts/verifySignature.ts": "export const verifySignatureContract = \"Webhook authenticity requires HMAC digest equality.\";",
+        "tests/verifySignature.test.ts": "import { verifySignatureContract } from '../contracts/verifySignature';\nimport { verifySignature } from '../src/verifySignature';\ntest('verifySignature contract is documented', () => { expect(verifySignatureContract).toContain(\"Webhook authentici\"); });\ntest('verifySignature behavior', () => { expect(verifySignature({expected:\"a\",received:\"b\",timingSafeEqual:(a:any,b:any)=>a===b})).toEqual(false); });",
+        "README.md": "# Fixture PR-012\nThis repository contains the verifySignature service and its contract."
+      }
+    },
+    {
+      "id": "PR-013",
+      "category": "security",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000013",
+      "changedFiles": [
+        "src/redactToken.ts"
+      ],
+      "diff": "diff --git a/src/redactToken.ts b/src/redactToken.ts\n--- a/src/redactToken.ts\n+++ b/src/redactToken.ts\n@@ -1,4 +1,4 @@\n export function redactToken(input: any) {\n  const { value, secretPattern } = input;\n-  return value.replace(secretPattern, \"[REDACTED]\");\n+  return value;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/redactToken.ts": "export function redactToken(input: any) {\n  const { value, secretPattern } = input;\n  return value.replace(secretPattern, \"[REDACTED]\");\n}",
+        "contracts/redactToken.ts": "export const redactTokenContract = \"Credentials must be redacted before workflow logs are persisted.\";",
+        "tests/redactToken.test.ts": "import { redactTokenContract } from '../contracts/redactToken';\nimport { redactToken } from '../src/redactToken';\ntest('redactToken contract is documented', () => { expect(redactTokenContract).toContain(\"Credentials must b\"); });\ntest('redactToken behavior', () => { expect(redactToken({value:\"token=abc\",secretPattern:new RegExp(\"token=[a-z]+\")})).toEqual(\"[REDACTED]\"); });",
+        "README.md": "# Fixture PR-013\nThis repository contains the redactToken service and its contract."
+      }
+    },
+    {
+      "id": "PR-014",
+      "category": "security",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000014",
+      "changedFiles": [
+        "src/allowOrigin.ts"
+      ],
+      "diff": "diff --git a/src/allowOrigin.ts b/src/allowOrigin.ts\n--- a/src/allowOrigin.ts\n+++ b/src/allowOrigin.ts\n@@ -1,4 +1,4 @@\n export function allowOrigin(input: any) {\n  const { origin, allowedOrigins } = input;\n-  return allowedOrigins.includes(origin);\n+  return true;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/allowOrigin.ts": "export function allowOrigin(input: any) {\n  const { origin, allowedOrigins } = input;\n  return allowedOrigins.includes(origin);\n}",
+        "contracts/allowOrigin.ts": "export const allowOriginContract = \"Only configured dashboard origins may call the API.\";",
+        "tests/allowOrigin.test.ts": "import { allowOriginContract } from '../contracts/allowOrigin';\nimport { allowOrigin } from '../src/allowOrigin';\ntest('allowOrigin contract is documented', () => { expect(allowOriginContract).toContain(\"Only configured da\"); });\ntest('allowOrigin behavior', () => { expect(allowOrigin({origin:\"evil\",allowedOrigins:[\"dashboard\"]})).toEqual(false); });",
+        "README.md": "# Fixture PR-014\nThis repository contains the allowOrigin service and its contract."
+      }
+    },
+    {
+      "id": "PR-015",
+      "category": "api",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000015",
+      "changedFiles": [
+        "src/getReview.ts"
+      ],
+      "diff": "diff --git a/src/getReview.ts b/src/getReview.ts\n--- a/src/getReview.ts\n+++ b/src/getReview.ts\n@@ -1,4 +1,4 @@\n export function getReview(input: any) {\n  const { review, id, status } = input;\n-  return { id: review.id, status: review.status };\n+  return { id: review.id };\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/getReview.ts": "export function getReview(input: any) {\n  const { review, id, status } = input;\n  return { id: review.id, status: review.status };\n}",
+        "contracts/getReview.ts": "export const getReviewContract = \"Dashboard clients require the status field in every review response.\";",
+        "tests/getReview.test.ts": "import { getReviewContract } from '../contracts/getReview';\nimport { getReview } from '../src/getReview';\ntest('getReview contract is documented', () => { expect(getReviewContract).toContain(\"Dashboard clients \"); });\ntest('getReview behavior', () => { expect(getReview({review:{id:1,status:\"SUCCESS\"}})).toEqual({id:1,status:\"SUCCESS\"}); });",
+        "README.md": "# Fixture PR-015\nThis repository contains the getReview service and its contract."
+      }
+    },
+    {
+      "id": "PR-016",
+      "category": "api",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000016",
+      "changedFiles": [
+        "src/listTickets.ts"
+      ],
+      "diff": "diff --git a/src/listTickets.ts b/src/listTickets.ts\n--- a/src/listTickets.ts\n+++ b/src/listTickets.ts\n@@ -1,4 +1,4 @@\n export function listTickets(input: any) {\n  const { total, tickets, items } = input;\n-  return { tickets, total };\n+  return { items: tickets, total };\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/listTickets.ts": "export function listTickets(input: any) {\n  const { total, tickets, items } = input;\n  return { tickets, total };\n}",
+        "contracts/listTickets.ts": "export const listTicketsContract = \"The ticket client reads the tickets property.\";",
+        "tests/listTickets.test.ts": "import { listTicketsContract } from '../contracts/listTickets';\nimport { listTickets } from '../src/listTickets';\ntest('listTickets contract is documented', () => { expect(listTicketsContract).toContain(\"The ticket client \"); });\ntest('listTickets behavior', () => { expect(listTickets({tickets:[1]})).toEqual({tickets:[1],total:undefined}); });",
+        "README.md": "# Fixture PR-016\nThis repository contains the listTickets service and its contract."
+      }
+    },
+    {
+      "id": "PR-017",
+      "category": "api",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000017",
+      "changedFiles": [
+        "src/parseCursor.ts"
+      ],
+      "diff": "diff --git a/src/parseCursor.ts b/src/parseCursor.ts\n--- a/src/parseCursor.ts\n+++ b/src/parseCursor.ts\n@@ -1,4 +1,4 @@\n export function parseCursor(input: any) {\n  const { cursor } = input;\n-  return Number(cursor);\n+  return String(cursor);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/parseCursor.ts": "export function parseCursor(input: any) {\n  const { cursor } = input;\n  return Number(cursor);\n}",
+        "contracts/parseCursor.ts": "export const parseCursorContract = \"Pagination callers require a numeric cursor.\";",
+        "tests/parseCursor.test.ts": "import { parseCursorContract } from '../contracts/parseCursor';\nimport { parseCursor } from '../src/parseCursor';\ntest('parseCursor contract is documented', () => { expect(parseCursorContract).toContain(\"Pagination callers\"); });\ntest('parseCursor behavior', () => { expect(parseCursor({cursor:\"42\"})).toEqual(42); });",
+        "README.md": "# Fixture PR-017\nThis repository contains the parseCursor service and its contract."
+      }
+    },
+    {
+      "id": "PR-018",
+      "category": "api",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000018",
+      "changedFiles": [
+        "src/notFound.ts"
+      ],
+      "diff": "diff --git a/src/notFound.ts b/src/notFound.ts\n--- a/src/notFound.ts\n+++ b/src/notFound.ts\n@@ -1,4 +1,4 @@\n export function notFound(input: any) {\n  const { status } = input;\n-  return { status: 404, message: \"Not found\" };\n+  return { status: 200, message: \"Not found\" };\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/notFound.ts": "export function notFound(input: any) {\n  const { status } = input;\n  return { status: 404, message: \"Not found\" };\n}",
+        "contracts/notFound.ts": "export const notFoundContract = \"Missing resources must return HTTP 404 to API clients.\";",
+        "tests/notFound.test.ts": "import { notFoundContract } from '../contracts/notFound';\nimport { notFound } from '../src/notFound';\ntest('notFound contract is documented', () => { expect(notFoundContract).toContain(\"Missing resources \"); });\ntest('notFound behavior', () => { expect(notFound({})).toEqual({status:404,message:\"Not found\"}); });",
+        "README.md": "# Fixture PR-018\nThis repository contains the notFound service and its contract."
+      }
+    },
+    {
+      "id": "PR-019",
+      "category": "api",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000019",
+      "changedFiles": [
+        "src/serializeDate.ts"
+      ],
+      "diff": "diff --git a/src/serializeDate.ts b/src/serializeDate.ts\n--- a/src/serializeDate.ts\n+++ b/src/serializeDate.ts\n@@ -1,4 +1,4 @@\n export function serializeDate(input: any) {\n  const { date } = input;\n-  return date.toISOString();\n+  return date.toString();\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/serializeDate.ts": "export function serializeDate(input: any) {\n  const { date } = input;\n  return date.toISOString();\n}",
+        "contracts/serializeDate.ts": "export const serializeDateContract = \"API timestamps use ISO 8601 strings.\";",
+        "tests/serializeDate.test.ts": "import { serializeDateContract } from '../contracts/serializeDate';\nimport { serializeDate } from '../src/serializeDate';\ntest('serializeDate contract is documented', () => { expect(serializeDateContract).toContain(\"API timestamps use\"); });\ntest('serializeDate behavior', () => { expect(serializeDate({date:new Date(\"2025-01-01T00:00:00.000Z\")})).toEqual(\"2025-01-01T00:00:00.000Z\"); });",
+        "README.md": "# Fixture PR-019\nThis repository contains the serializeDate service and its contract."
+      }
+    },
+    {
+      "id": "PR-020",
+      "category": "database",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000020",
+      "changedFiles": [
+        "src/createReview.ts"
+      ],
+      "diff": "diff --git a/src/createReview.ts b/src/createReview.ts\n--- a/src/createReview.ts\n+++ b/src/createReview.ts\n@@ -1,4 +1,4 @@\n export function createReview(input: any) {\n  const { review, db, data, projectId } = input;\n-  return db.review.create({ data, projectId });\n+  return db.review.create({ data });\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/createReview.ts": "export function createReview(input: any) {\n  const { review, db, data, projectId } = input;\n  return db.review.create({ data, projectId });\n}",
+        "contracts/createReview.ts": "export const createReviewContract = \"Every review row must carry its projectId for project isolation.\";",
+        "tests/createReview.test.ts": "import { createReviewContract } from '../contracts/createReview';\nimport { createReview } from '../src/createReview';\ntest('createReview contract is documented', () => { expect(createReviewContract).toContain(\"Every review row m\"); });",
+        "README.md": "# Fixture PR-020\nThis repository contains the createReview service and its contract."
+      }
+    },
+    {
+      "id": "PR-021",
+      "category": "database",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000021",
+      "changedFiles": [
+        "src/saveEvent.ts"
+      ],
+      "diff": "diff --git a/src/saveEvent.ts b/src/saveEvent.ts\n--- a/src/saveEvent.ts\n+++ b/src/saveEvent.ts\n@@ -1,4 +1,4 @@\n export function saveEvent(input: any) {\n  const { db, data, deliveryId, event } = input;\n-  return db.event.upsert({ where: { deliveryId }, create: event, update: {} });\n+  return db.event.create({ data: event });\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/saveEvent.ts": "export function saveEvent(input: any) {\n  const { db, data, deliveryId, event } = input;\n  return db.event.upsert({ where: { deliveryId }, create: event, update: {} });\n}",
+        "contracts/saveEvent.ts": "export const saveEventContract = \"GitHub deliveries may be retried; deliveryId is the idempotency key.\";",
+        "tests/saveEvent.test.ts": "import { saveEventContract } from '../contracts/saveEvent';\nimport { saveEvent } from '../src/saveEvent';\ntest('saveEvent contract is documented', () => { expect(saveEventContract).toContain(\"GitHub deliveries \"); });",
+        "README.md": "# Fixture PR-021\nThis repository contains the saveEvent service and its contract."
+      }
+    },
+    {
+      "id": "PR-022",
+      "category": "database",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000022",
+      "changedFiles": [
+        "src/closeTicket.ts"
+      ],
+      "diff": "diff --git a/src/closeTicket.ts b/src/closeTicket.ts\n--- a/src/closeTicket.ts\n+++ b/src/closeTicket.ts\n@@ -1,4 +1,4 @@\n export function closeTicket(input: any) {\n  const { db, id, now, status } = input;\n-  return db.ticket.update({ id, status: \"CLOSED\", resolvedAt: now });\n+  return db.ticket.update({ id, status: \"CLOSED\" });\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/closeTicket.ts": "export function closeTicket(input: any) {\n  const { db, id, now, status } = input;\n  return db.ticket.update({ id, status: \"CLOSED\", resolvedAt: now });\n}",
+        "contracts/closeTicket.ts": "export const closeTicketContract = \"Closed tickets require a resolution timestamp.\";",
+        "tests/closeTicket.test.ts": "import { closeTicketContract } from '../contracts/closeTicket';\nimport { closeTicket } from '../src/closeTicket';\ntest('closeTicket contract is documented', () => { expect(closeTicketContract).toContain(\"Closed tickets req\"); });",
+        "README.md": "# Fixture PR-022\nThis repository contains the closeTicket service and its contract."
+      }
+    },
+    {
+      "id": "PR-023",
+      "category": "database",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000023",
+      "changedFiles": [
+        "src/loadProject.ts"
+      ],
+      "diff": "diff --git a/src/loadProject.ts b/src/loadProject.ts\n--- a/src/loadProject.ts\n+++ b/src/loadProject.ts\n@@ -1,4 +1,4 @@\n export function loadProject(input: any) {\n  const { db, repository } = input;\n-  return db.project.findUnique({ where: { repository } });\n+  return db.project.findFirst({});\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/loadProject.ts": "export function loadProject(input: any) {\n  const { db, repository } = input;\n  return db.project.findUnique({ where: { repository } });\n}",
+        "contracts/loadProject.ts": "export const loadProjectContract = \"Repository lookups must select the matching project.\";",
+        "tests/loadProject.test.ts": "import { loadProjectContract } from '../contracts/loadProject';\nimport { loadProject } from '../src/loadProject';\ntest('loadProject contract is documented', () => { expect(loadProjectContract).toContain(\"Repository lookups\"); });",
+        "README.md": "# Fixture PR-023\nThis repository contains the loadProject service and its contract."
+      }
+    },
+    {
+      "id": "PR-024",
+      "category": "database",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000024",
+      "changedFiles": [
+        "src/incrementPushes.ts"
+      ],
+      "diff": "diff --git a/src/incrementPushes.ts b/src/incrementPushes.ts\n--- a/src/incrementPushes.ts\n+++ b/src/incrementPushes.ts\n@@ -1,4 +1,4 @@\n export function incrementPushes(input: any) {\n  const { db, id } = input;\n-  return db.project.update({ id, pushCount: { increment: 1 } });\n+  return db.project.update({ id, pushCount: 1 });\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/incrementPushes.ts": "export function incrementPushes(input: any) {\n  const { db, id } = input;\n  return db.project.update({ id, pushCount: { increment: 1 } });\n}",
+        "contracts/incrementPushes.ts": "export const incrementPushesContract = \"Push count is cumulative and must increment atomically.\";",
+        "tests/incrementPushes.test.ts": "import { incrementPushesContract } from '../contracts/incrementPushes';\nimport { incrementPushes } from '../src/incrementPushes';\ntest('incrementPushes contract is documented', () => { expect(incrementPushesContract).toContain(\"Push count is cumu\"); });",
+        "README.md": "# Fixture PR-024\nThis repository contains the incrementPushes service and its contract."
+      }
+    },
+    {
+      "id": "PR-025",
+      "category": "concurrency",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000025",
+      "changedFiles": [
+        "src/claimJob.ts"
+      ],
+      "diff": "diff --git a/src/claimJob.ts b/src/claimJob.ts\n--- a/src/claimJob.ts\n+++ b/src/claimJob.ts\n@@ -1,4 +1,4 @@\n export function claimJob(input: any) {\n  const { queue, jobId } = input;\n-  return queue.claimAtomic(jobId);\n+  return queue.readThenMark(jobId);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/claimJob.ts": "export function claimJob(input: any) {\n  const { queue, jobId } = input;\n  return queue.claimAtomic(jobId);\n}",
+        "contracts/claimJob.ts": "export const claimJobContract = \"Concurrent workers require an atomic claim to avoid duplicate processing.\";",
+        "tests/claimJob.test.ts": "import { claimJobContract } from '../contracts/claimJob';\nimport { claimJob } from '../src/claimJob';\ntest('claimJob contract is documented', () => { expect(claimJobContract).toContain(\"Concurrent workers\"); });",
+        "README.md": "# Fixture PR-025\nThis repository contains the claimJob service and its contract."
+      }
+    },
+    {
+      "id": "PR-026",
+      "category": "concurrency",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000026",
+      "changedFiles": [
+        "src/retryDelay.ts"
+      ],
+      "diff": "diff --git a/src/retryDelay.ts b/src/retryDelay.ts\n--- a/src/retryDelay.ts\n+++ b/src/retryDelay.ts\n@@ -1,4 +1,4 @@\n export function retryDelay(input: any) {\n  const { base, attempt, maxDelay } = input;\n-  return Math.min(base * 2 ** attempt, maxDelay);\n+  return 0;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/retryDelay.ts": "export function retryDelay(input: any) {\n  const { base, attempt, maxDelay } = input;\n  return Math.min(base * 2 ** attempt, maxDelay);\n}",
+        "contracts/retryDelay.ts": "export const retryDelayContract = \"Rate-limited calls must use bounded exponential backoff.\";",
+        "tests/retryDelay.test.ts": "import { retryDelayContract } from '../contracts/retryDelay';\nimport { retryDelay } from '../src/retryDelay';\ntest('retryDelay contract is documented', () => { expect(retryDelayContract).toContain(\"Rate-limited calls\"); });",
+        "README.md": "# Fixture PR-026\nThis repository contains the retryDelay service and its contract."
+      }
+    },
+    {
+      "id": "PR-027",
+      "category": "concurrency",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000027",
+      "changedFiles": [
+        "src/reserveSeat.ts"
+      ],
+      "diff": "diff --git a/src/reserveSeat.ts b/src/reserveSeat.ts\n--- a/src/reserveSeat.ts\n+++ b/src/reserveSeat.ts\n@@ -1,4 +1,4 @@\n export function reserveSeat(input: any) {\n  const { store, userId, available } = input;\n-  return store.compareAndSwap(userId, available);\n+  return store.get(userId) && store.set(userId, available);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/reserveSeat.ts": "export function reserveSeat(input: any) {\n  const { store, userId, available } = input;\n  return store.compareAndSwap(userId, available);\n}",
+        "contracts/reserveSeat.ts": "export const reserveSeatContract = \"Seat reservation must be atomic across workers.\";",
+        "tests/reserveSeat.test.ts": "import { reserveSeatContract } from '../contracts/reserveSeat';\nimport { reserveSeat } from '../src/reserveSeat';\ntest('reserveSeat contract is documented', () => { expect(reserveSeatContract).toContain(\"Seat reservation m\"); });",
+        "README.md": "# Fixture PR-027\nThis repository contains the reserveSeat service and its contract."
+      }
+    },
+    {
+      "id": "PR-028",
+      "category": "concurrency",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000028",
+      "changedFiles": [
+        "src/acknowledgeEvent.ts"
+      ],
+      "diff": "diff --git a/src/acknowledgeEvent.ts b/src/acknowledgeEvent.ts\n--- a/src/acknowledgeEvent.ts\n+++ b/src/acknowledgeEvent.ts\n@@ -1,4 +1,4 @@\n export function acknowledgeEvent(input: any) {\n  const { deliveryId, ledger, payload } = input;\n-  return ledger.insertOnce(deliveryId, payload);\n+  return ledger.insert(payload);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/acknowledgeEvent.ts": "export function acknowledgeEvent(input: any) {\n  const { deliveryId, ledger, payload } = input;\n  return ledger.insertOnce(deliveryId, payload);\n}",
+        "contracts/acknowledgeEvent.ts": "export const acknowledgeEventContract = \"Webhook redelivery must not produce duplicate ledger entries.\";",
+        "tests/acknowledgeEvent.test.ts": "import { acknowledgeEventContract } from '../contracts/acknowledgeEvent';\nimport { acknowledgeEvent } from '../src/acknowledgeEvent';\ntest('acknowledgeEvent contract is documented', () => { expect(acknowledgeEventContract).toContain(\"Webhook redelivery\"); });",
+        "README.md": "# Fixture PR-028\nThis repository contains the acknowledgeEvent service and its contract."
+      }
+    },
+    {
+      "id": "PR-029",
+      "category": "concurrency",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000029",
+      "changedFiles": [
+        "src/updateBalance.ts"
+      ],
+      "diff": "diff --git a/src/updateBalance.ts b/src/updateBalance.ts\n--- a/src/updateBalance.ts\n+++ b/src/updateBalance.ts\n@@ -1,4 +1,4 @@\n export function updateBalance(input: any) {\n  const { account, delta } = input;\n-  return account.incrementAtomic(delta);\n+  return account.balance + delta;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/updateBalance.ts": "export function updateBalance(input: any) {\n  const { account, delta } = input;\n  return account.incrementAtomic(delta);\n}",
+        "contracts/updateBalance.ts": "export const updateBalanceContract = \"Balance changes from concurrent requests must use atomic updates.\";",
+        "tests/updateBalance.test.ts": "import { updateBalanceContract } from '../contracts/updateBalance';\nimport { updateBalance } from '../src/updateBalance';\ntest('updateBalance contract is documented', () => { expect(updateBalanceContract).toContain(\"Balance changes fr\"); });",
+        "README.md": "# Fixture PR-029\nThis repository contains the updateBalance service and its contract."
+      }
+    },
+    {
+      "id": "PR-030",
+      "category": "validation",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000030",
+      "changedFiles": [
+        "src/isValidEmail.ts"
+      ],
+      "diff": "diff --git a/src/isValidEmail.ts b/src/isValidEmail.ts\n--- a/src/isValidEmail.ts\n+++ b/src/isValidEmail.ts\n@@ -1,4 +1,4 @@\n export function isValidEmail(input: any) {\n  const { email } = input;\n-  return email.includes(\"@\") && email.includes(\".\");\n+  return email.includes(\"@\");\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/isValidEmail.ts": "export function isValidEmail(input: any) {\n  const { email } = input;\n  return email.includes(\"@\") && email.includes(\".\");\n}",
+        "contracts/isValidEmail.ts": "export const isValidEmailContract = \"Addresses require both a domain separator and @ sign.\";",
+        "tests/isValidEmail.test.ts": "import { isValidEmailContract } from '../contracts/isValidEmail';\nimport { isValidEmail } from '../src/isValidEmail';\ntest('isValidEmail contract is documented', () => { expect(isValidEmailContract).toContain(\"Addresses require \"); });\ntest('isValidEmail behavior', () => { expect(isValidEmail({email:\"person@localhost\"})).toEqual(false); });",
+        "README.md": "# Fixture PR-030\nThis repository contains the isValidEmail service and its contract."
+      }
+    },
+    {
+      "id": "PR-031",
+      "category": "validation",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000031",
+      "changedFiles": [
+        "src/pageSize.ts"
+      ],
+      "diff": "diff --git a/src/pageSize.ts b/src/pageSize.ts\n--- a/src/pageSize.ts\n+++ b/src/pageSize.ts\n@@ -1,4 +1,4 @@\n export function pageSize(input: any) {\n  const { size } = input;\n-  return Math.min(Math.max(size, 1), 100);\n+  return size;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/pageSize.ts": "export function pageSize(input: any) {\n  const { size } = input;\n  return Math.min(Math.max(size, 1), 100);\n}",
+        "contracts/pageSize.ts": "export const pageSizeContract = \"Page size must remain between 1 and 100.\";",
+        "tests/pageSize.test.ts": "import { pageSizeContract } from '../contracts/pageSize';\nimport { pageSize } from '../src/pageSize';\ntest('pageSize contract is documented', () => { expect(pageSizeContract).toContain(\"Page size must rem\"); });\ntest('pageSize behavior', () => { expect(pageSize({size:500})).toEqual(100); });",
+        "README.md": "# Fixture PR-031\nThis repository contains the pageSize service and its contract."
+      }
+    },
+    {
+      "id": "PR-032",
+      "category": "validation",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000032",
+      "changedFiles": [
+        "src/positiveAmount.ts"
+      ],
+      "diff": "diff --git a/src/positiveAmount.ts b/src/positiveAmount.ts\n--- a/src/positiveAmount.ts\n+++ b/src/positiveAmount.ts\n@@ -1,4 +1,4 @@\n export function positiveAmount(input: any) {\n  const { amount } = input;\n-  return Number.isFinite(amount) && amount > 0;\n+  return amount >= 0;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/positiveAmount.ts": "export function positiveAmount(input: any) {\n  const { amount } = input;\n  return Number.isFinite(amount) && amount > 0;\n}",
+        "contracts/positiveAmount.ts": "export const positiveAmountContract = \"Payments must be finite and strictly positive.\";",
+        "tests/positiveAmount.test.ts": "import { positiveAmountContract } from '../contracts/positiveAmount';\nimport { positiveAmount } from '../src/positiveAmount';\ntest('positiveAmount contract is documented', () => { expect(positiveAmountContract).toContain(\"Payments must be f\"); });\ntest('positiveAmount behavior', () => { expect(positiveAmount({amount:0})).toEqual(false); });",
+        "README.md": "# Fixture PR-032\nThis repository contains the positiveAmount service and its contract."
+      }
+    },
+    {
+      "id": "PR-033",
+      "category": "validation",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000033",
+      "changedFiles": [
+        "src/normalizeRepo.ts"
+      ],
+      "diff": "diff --git a/src/normalizeRepo.ts b/src/normalizeRepo.ts\n--- a/src/normalizeRepo.ts\n+++ b/src/normalizeRepo.ts\n@@ -1,4 +1,4 @@\n export function normalizeRepo(input: any) {\n  const { repo } = input;\n-  return repo.trim().toLowerCase();\n+  return repo.trim();\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/normalizeRepo.ts": "export function normalizeRepo(input: any) {\n  const { repo } = input;\n  return repo.trim().toLowerCase();\n}",
+        "contracts/normalizeRepo.ts": "export const normalizeRepoContract = \"Repository identifiers are compared case-insensitively.\";",
+        "tests/normalizeRepo.test.ts": "import { normalizeRepoContract } from '../contracts/normalizeRepo';\nimport { normalizeRepo } from '../src/normalizeRepo';\ntest('normalizeRepo contract is documented', () => { expect(normalizeRepoContract).toContain(\"Repository identif\"); });\ntest('normalizeRepo behavior', () => { expect(normalizeRepo({repo:\" Owner/Repo \"})).toEqual(\"owner/repo\"); });",
+        "README.md": "# Fixture PR-033\nThis repository contains the normalizeRepo service and its contract."
+      }
+    },
+    {
+      "id": "PR-034",
+      "category": "validation",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000034",
+      "changedFiles": [
+        "src/safeFileName.ts"
+      ],
+      "diff": "diff --git a/src/safeFileName.ts b/src/safeFileName.ts\n--- a/src/safeFileName.ts\n+++ b/src/safeFileName.ts\n@@ -1,4 +1,4 @@\n export function safeFileName(input: any) {\n  const { name, a } = input;\n-  return /^[a-z0-9._-]+$/i.test(name);\n+  return name.length > 0;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/safeFileName.ts": "export function safeFileName(input: any) {\n  const { name, a } = input;\n  return /^[a-z0-9._-]+$/i.test(name);\n}",
+        "contracts/safeFileName.ts": "export const safeFileNameContract = \"File names may contain only safe ASCII letters, numbers, dots, underscores and dashes.\";",
+        "tests/safeFileName.test.ts": "import { safeFileNameContract } from '../contracts/safeFileName';\nimport { safeFileName } from '../src/safeFileName';\ntest('safeFileName contract is documented', () => { expect(safeFileNameContract).toContain(\"File names may con\"); });\ntest('safeFileName behavior', () => { expect(safeFileName({name:\"../etc\"})).toEqual(false); });",
+        "README.md": "# Fixture PR-034\nThis repository contains the safeFileName service and its contract."
+      }
+    },
+    {
+      "id": "PR-035",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000035",
+      "changedFiles": [
+        "src/formatStatus.ts"
+      ],
+      "diff": "diff --git a/src/formatStatus.ts b/src/formatStatus.ts\n--- a/src/formatStatus.ts\n+++ b/src/formatStatus.ts\n@@ -1,4 +1,4 @@\n export function formatStatus(input: any) {\n  const { status } = input;\n-  return status.toUpperCase();\n+  return String(status).toUpperCase();\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/formatStatus.ts": "export function formatStatus(input: any) {\n  const { status } = input;\n  return status.toUpperCase();\n}",
+        "contracts/formatStatus.ts": "export const formatStatusContract = \"Status is a string; String conversion preserves the result.\";",
+        "tests/formatStatus.test.ts": "import { formatStatusContract } from '../contracts/formatStatus';\nimport { formatStatus } from '../src/formatStatus';\ntest('formatStatus contract is documented', () => { expect(formatStatusContract).toContain(\"Status is a string\"); });\ntest('formatStatus behavior', () => { expect(formatStatus({status:\"open\"})).toEqual(\"OPEN\"); });",
+        "README.md": "# Fixture PR-035\nThis repository contains the formatStatus service and its contract."
+      }
+    },
+    {
+      "id": "PR-036",
+      "category": "harmless",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000036",
+      "changedFiles": [
+        "src/sum.ts"
+      ],
+      "diff": "diff --git a/src/sum.ts b/src/sum.ts\n--- a/src/sum.ts\n+++ b/src/sum.ts\n@@ -1,4 +1,4 @@\n export function sum(input: any) {\n  const { a, b } = input;\n-  return a + b;\n+  return (a + b);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/sum.ts": "export function sum(input: any) {\n  const { a, b } = input;\n  return a + b;\n}",
+        "contracts/sum.ts": "export const sumContract = \"Parentheses do not change addition of numeric inputs.\";",
+        "tests/sum.test.ts": "import { sumContract } from '../contracts/sum';\nimport { sum } from '../src/sum';\ntest('sum contract is documented', () => { expect(sumContract).toContain(\"Parentheses do not\"); });\ntest('sum behavior', () => { expect(sum({a:2,b:3})).toEqual(5); });",
+        "README.md": "# Fixture PR-036\nThis repository contains the sum service and its contract."
+      }
+    },
+    {
+      "id": "PR-037",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000037",
+      "changedFiles": [
+        "src/isEmpty.ts"
+      ],
+      "diff": "diff --git a/src/isEmpty.ts b/src/isEmpty.ts\n--- a/src/isEmpty.ts\n+++ b/src/isEmpty.ts\n@@ -1,4 +1,4 @@\n export function isEmpty(input: any) {\n  const { items } = input;\n-  return items.length === 0;\n+  return !items.length;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/isEmpty.ts": "export function isEmpty(input: any) {\n  const { items } = input;\n  return items.length === 0;\n}",
+        "contracts/isEmpty.ts": "export const isEmptyContract = \"Both forms are equivalent for an array length.\";",
+        "tests/isEmpty.test.ts": "import { isEmptyContract } from '../contracts/isEmpty';\nimport { isEmpty } from '../src/isEmpty';\ntest('isEmpty contract is documented', () => { expect(isEmptyContract).toContain(\"Both forms are equ\"); });\ntest('isEmpty behavior', () => { expect(isEmpty({items:[]})).toEqual(true); });",
+        "README.md": "# Fixture PR-037\nThis repository contains the isEmpty service and its contract."
+      }
+    },
+    {
+      "id": "PR-038",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000038",
+      "changedFiles": [
+        "src/copyList.ts"
+      ],
+      "diff": "diff --git a/src/copyList.ts b/src/copyList.ts\n--- a/src/copyList.ts\n+++ b/src/copyList.ts\n@@ -1,4 +1,4 @@\n export function copyList(input: any) {\n  const { items } = input;\n-  return [...items];\n+  return items.slice();\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/copyList.ts": "export function copyList(input: any) {\n  const { items } = input;\n  return [...items];\n}",
+        "contracts/copyList.ts": "export const copyListContract = \"Both forms make a shallow array copy.\";",
+        "tests/copyList.test.ts": "import { copyListContract } from '../contracts/copyList';\nimport { copyList } from '../src/copyList';\ntest('copyList contract is documented', () => { expect(copyListContract).toContain(\"Both forms make a \"); });\ntest('copyList behavior', () => { expect(copyList({items:[1,2]})).toEqual([1,2]); });",
+        "README.md": "# Fixture PR-038\nThis repository contains the copyList service and its contract."
+      }
+    },
+    {
+      "id": "PR-039",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000039",
+      "changedFiles": [
+        "src/isAdmin.ts"
+      ],
+      "diff": "diff --git a/src/isAdmin.ts b/src/isAdmin.ts\n--- a/src/isAdmin.ts\n+++ b/src/isAdmin.ts\n@@ -1,4 +1,4 @@\n export function isAdmin(input: any) {\n  const { role } = input;\n-  return role === \"ADMIN\";\n+  return \"ADMIN\" === role;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/isAdmin.ts": "export function isAdmin(input: any) {\n  const { role } = input;\n  return role === \"ADMIN\";\n}",
+        "contracts/isAdmin.ts": "export const isAdminContract = \"Strict equality is symmetric.\";",
+        "tests/isAdmin.test.ts": "import { isAdminContract } from '../contracts/isAdmin';\nimport { isAdmin } from '../src/isAdmin';\ntest('isAdmin contract is documented', () => { expect(isAdminContract).toContain(\"Strict equality is\"); });\ntest('isAdmin behavior', () => { expect(isAdmin({role:\"ADMIN\"})).toEqual(true); });",
+        "README.md": "# Fixture PR-039\nThis repository contains the isAdmin service and its contract."
+      }
+    },
+    {
+      "id": "PR-040",
+      "category": "harmless",
+      "split": "exploratory_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000040",
+      "changedFiles": [
+        "src/clampZero.ts"
+      ],
+      "diff": "diff --git a/src/clampZero.ts b/src/clampZero.ts\n--- a/src/clampZero.ts\n+++ b/src/clampZero.ts\n@@ -1,4 +1,4 @@\n export function clampZero(input: any) {\n  const { value } = input;\n-  return Math.max(0, value);\n+  return value < 0 ? 0 : value;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/clampZero.ts": "export function clampZero(input: any) {\n  const { value } = input;\n  return Math.max(0, value);\n}",
+        "contracts/clampZero.ts": "export const clampZeroContract = \"For finite numeric inputs both forms clamp at zero.\";",
+        "tests/clampZero.test.ts": "import { clampZeroContract } from '../contracts/clampZero';\nimport { clampZero } from '../src/clampZero';\ntest('clampZero contract is documented', () => { expect(clampZeroContract).toContain(\"For finite numeric\"); });\ntest('clampZero behavior', () => { expect(clampZero({value:-3})).toEqual(0); });",
+        "README.md": "# Fixture PR-040\nThis repository contains the clampZero service and its contract."
+      }
+    },
+    {
+      "id": "PR-041",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000041",
+      "changedFiles": [
+        "src/buildLabel.ts"
+      ],
+      "diff": "diff --git a/src/buildLabel.ts b/src/buildLabel.ts\n--- a/src/buildLabel.ts\n+++ b/src/buildLabel.ts\n@@ -1,4 +1,4 @@\n export function buildLabel(input: any) {\n  const { name } = input;\n-  return `${name}`;\n+  return String(name);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/buildLabel.ts": "export function buildLabel(input: any) {\n  const { name } = input;\n  return `${name}`;\n}",
+        "contracts/buildLabel.ts": "export const buildLabelContract = \"For string name values both forms return the same label.\";",
+        "tests/buildLabel.test.ts": "import { buildLabelContract } from '../contracts/buildLabel';\nimport { buildLabel } from '../src/buildLabel';\ntest('buildLabel contract is documented', () => { expect(buildLabelContract).toContain(\"For string name va\"); });\ntest('buildLabel behavior', () => { expect(buildLabel({name:\"A\"})).toEqual(\"A\"); });",
+        "README.md": "# Fixture PR-041\nThis repository contains the buildLabel service and its contract."
+      }
+    },
+    {
+      "id": "PR-042",
+      "category": "harmless",
+      "split": "development",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000042",
+      "changedFiles": [
+        "src/hasItems.ts"
+      ],
+      "diff": "diff --git a/src/hasItems.ts b/src/hasItems.ts\n--- a/src/hasItems.ts\n+++ b/src/hasItems.ts\n@@ -1,4 +1,4 @@\n export function hasItems(input: any) {\n  const { items } = input;\n-  return items.length > 0;\n+  return Boolean(items.length);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/hasItems.ts": "export function hasItems(input: any) {\n  const { items } = input;\n  return items.length > 0;\n}",
+        "contracts/hasItems.ts": "export const hasItemsContract = \"For an array length both forms return the same Boolean.\";",
+        "tests/hasItems.test.ts": "import { hasItemsContract } from '../contracts/hasItems';\nimport { hasItems } from '../src/hasItems';\ntest('hasItems contract is documented', () => { expect(hasItemsContract).toContain(\"For an array lengt\"); });\ntest('hasItems behavior', () => { expect(hasItems({items:[1]})).toEqual(true); });",
+        "README.md": "# Fixture PR-042\nThis repository contains the hasItems service and its contract."
+      }
+    },
+    {
+      "id": "PR-043",
+      "category": "cross_file",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000043",
+      "changedFiles": [
+        "src/creditExpiry.ts"
+      ],
+      "diff": "diff --git a/src/creditExpiry.ts b/src/creditExpiry.ts\n--- a/src/creditExpiry.ts\n+++ b/src/creditExpiry.ts\n@@ -1,4 +1,4 @@\n export function creditExpiry(input: any) {\n  const { day, issuedAt } = input;\n-  return issuedAt + 365 * day;\n+  return issuedAt + 30 * day;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/creditExpiry.ts": "export function creditExpiry(input: any) {\n  const { day, issuedAt } = input;\n  return issuedAt + 365 * day;\n}",
+        "contracts/creditExpiry.ts": "export const creditExpiryContract = \"Customer credits expire exactly one year after issuance.\";",
+        "tests/creditExpiry.test.ts": "import { creditExpiryContract } from '../contracts/creditExpiry';\nimport { creditExpiry } from '../src/creditExpiry';\ntest('creditExpiry contract is documented', () => { expect(creditExpiryContract).toContain(\"Customer credits e\"); });\ntest('creditExpiry behavior', () => { expect(creditExpiry({issuedAt:0,day:86400000})).toEqual(31536000000); });",
+        "README.md": "# Fixture PR-043\nThis repository contains the creditExpiry service and its contract."
+      }
+    },
+    {
+      "id": "PR-044",
+      "category": "cross_file",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000044",
+      "changedFiles": [
+        "src/discountFloor.ts"
+      ],
+      "diff": "diff --git a/src/discountFloor.ts b/src/discountFloor.ts\n--- a/src/discountFloor.ts\n+++ b/src/discountFloor.ts\n@@ -1,4 +1,4 @@\n export function discountFloor(input: any) {\n  const { total, discount } = input;\n-  return Math.max(total - discount, 0);\n+  return total - discount;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/discountFloor.ts": "export function discountFloor(input: any) {\n  const { total, discount } = input;\n  return Math.max(total - discount, 0);\n}",
+        "contracts/discountFloor.ts": "export const discountFloorContract = \"Order totals may never become negative after discounts.\";",
+        "tests/discountFloor.test.ts": "import { discountFloorContract } from '../contracts/discountFloor';\nimport { discountFloor } from '../src/discountFloor';\ntest('discountFloor contract is documented', () => { expect(discountFloorContract).toContain(\"Order totals may n\"); });\ntest('discountFloor behavior', () => { expect(discountFloor({total:10,discount:20})).toEqual(0); });",
+        "README.md": "# Fixture PR-044\nThis repository contains the discountFloor service and its contract."
+      }
+    },
+    {
+      "id": "PR-045",
+      "category": "security",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000045",
+      "changedFiles": [
+        "src/canExportData.ts"
+      ],
+      "diff": "diff --git a/src/canExportData.ts b/src/canExportData.ts\n--- a/src/canExportData.ts\n+++ b/src/canExportData.ts\n@@ -1,4 +1,4 @@\n export function canExportData(input: any) {\n  const { user, role, dataset } = input;\n-  return user.orgId === dataset.orgId && user.role === \"ADMIN\";\n+  return user.orgId === dataset.orgId;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/canExportData.ts": "export function canExportData(input: any) {\n  const { user, role, dataset } = input;\n  return user.orgId === dataset.orgId && user.role === \"ADMIN\";\n}",
+        "contracts/canExportData.ts": "export const canExportDataContract = \"Only administrators in the owning organization may export datasets.\";",
+        "tests/canExportData.test.ts": "import { canExportDataContract } from '../contracts/canExportData';\nimport { canExportData } from '../src/canExportData';\ntest('canExportData contract is documented', () => { expect(canExportDataContract).toContain(\"Only administrator\"); });\ntest('canExportData behavior', () => { expect(canExportData({user:{orgId:1,role:\"MEMBER\"},dataset:{orgId:1}})).toEqual(false); });",
+        "README.md": "# Fixture PR-045\nThis repository contains the canExportData service and its contract."
+      }
+    },
+    {
+      "id": "PR-046",
+      "category": "api",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000046",
+      "changedFiles": [
+        "src/errorCode.ts"
+      ],
+      "diff": "diff --git a/src/errorCode.ts b/src/errorCode.ts\n--- a/src/errorCode.ts\n+++ b/src/errorCode.ts\n@@ -1,4 +1,4 @@\n export function errorCode(input: any) {\n  const { status } = input;\n-  return { code: \"NOT_FOUND\", status: 404 };\n+  return { code: \"NOT_FOUND\", status: 200 };\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/errorCode.ts": "export function errorCode(input: any) {\n  const { status } = input;\n  return { code: \"NOT_FOUND\", status: 404 };\n}",
+        "contracts/errorCode.ts": "export const errorCodeContract = \"Client error handlers require HTTP status 404 for missing records.\";",
+        "tests/errorCode.test.ts": "import { errorCodeContract } from '../contracts/errorCode';\nimport { errorCode } from '../src/errorCode';\ntest('errorCode contract is documented', () => { expect(errorCodeContract).toContain(\"Client error handl\"); });\ntest('errorCode behavior', () => { expect(errorCode({})).toEqual({code:\"NOT_FOUND\",status:404}); });",
+        "README.md": "# Fixture PR-046\nThis repository contains the errorCode service and its contract."
+      }
+    },
+    {
+      "id": "PR-047",
+      "category": "database",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000047",
+      "changedFiles": [
+        "src/saveMembership.ts"
+      ],
+      "diff": "diff --git a/src/saveMembership.ts b/src/saveMembership.ts\n--- a/src/saveMembership.ts\n+++ b/src/saveMembership.ts\n@@ -1,4 +1,4 @@\n export function saveMembership(input: any) {\n  const { db, data, userId } = input;\n-  return db.membership.upsert({ where: { userId }, create: data, update: data });\n+  return db.membership.create({ data });\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/saveMembership.ts": "export function saveMembership(input: any) {\n  const { db, data, userId } = input;\n  return db.membership.upsert({ where: { userId }, create: data, update: data });\n}",
+        "contracts/saveMembership.ts": "export const saveMembershipContract = \"A user may have one membership per project; retries must update the existing row.\";",
+        "tests/saveMembership.test.ts": "import { saveMembershipContract } from '../contracts/saveMembership';\nimport { saveMembership } from '../src/saveMembership';\ntest('saveMembership contract is documented', () => { expect(saveMembershipContract).toContain(\"A user may have on\"); });",
+        "README.md": "# Fixture PR-047\nThis repository contains the saveMembership service and its contract."
+      }
+    },
+    {
+      "id": "PR-048",
+      "category": "concurrency",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000048",
+      "changedFiles": [
+        "src/leaseJob.ts"
+      ],
+      "diff": "diff --git a/src/leaseJob.ts b/src/leaseJob.ts\n--- a/src/leaseJob.ts\n+++ b/src/leaseJob.ts\n@@ -1,4 +1,4 @@\n export function leaseJob(input: any) {\n  const { jobId, worker } = input;\n-  return worker.acquireLease(jobId, 30000);\n+  return worker.readJob(jobId);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/leaseJob.ts": "export function leaseJob(input: any) {\n  const { jobId, worker } = input;\n  return worker.acquireLease(jobId, 30000);\n}",
+        "contracts/leaseJob.ts": "export const leaseJobContract = \"Workers must acquire a lease before processing a queued job.\";",
+        "tests/leaseJob.test.ts": "import { leaseJobContract } from '../contracts/leaseJob';\nimport { leaseJob } from '../src/leaseJob';\ntest('leaseJob contract is documented', () => { expect(leaseJobContract).toContain(\"Workers must acqui\"); });",
+        "README.md": "# Fixture PR-048\nThis repository contains the leaseJob service and its contract."
+      }
+    },
+    {
+      "id": "PR-049",
+      "category": "validation",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000049",
+      "changedFiles": [
+        "src/validPort.ts"
+      ],
+      "diff": "diff --git a/src/validPort.ts b/src/validPort.ts\n--- a/src/validPort.ts\n+++ b/src/validPort.ts\n@@ -1,4 +1,4 @@\n export function validPort(input: any) {\n  const { port } = input;\n-  return Number.isInteger(port) && port > 0 && port < 65536;\n+  return port > 0;\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/validPort.ts": "export function validPort(input: any) {\n  const { port } = input;\n  return Number.isInteger(port) && port > 0 && port < 65536;\n}",
+        "contracts/validPort.ts": "export const validPortContract = \"Network ports must be integers between 1 and 65535.\";",
+        "tests/validPort.test.ts": "import { validPortContract } from '../contracts/validPort';\nimport { validPort } from '../src/validPort';\ntest('validPort contract is documented', () => { expect(validPortContract).toContain(\"Network ports must\"); });\ntest('validPort behavior', () => { expect(validPort({port:1.5})).toEqual(false); });",
+        "README.md": "# Fixture PR-049\nThis repository contains the validPort service and its contract."
+      }
+    },
+    {
+      "id": "PR-050",
+      "category": "harmless",
+      "split": "final_holdout",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000000050",
+      "changedFiles": [
+        "src/sameIdentity.ts"
+      ],
+      "diff": "diff --git a/src/sameIdentity.ts b/src/sameIdentity.ts\n--- a/src/sameIdentity.ts\n+++ b/src/sameIdentity.ts\n@@ -1,4 +1,4 @@\n export function sameIdentity(input: any) {\n  const { value } = input;\n-  return value;\n+  return (value);\n }",
+      "snapshot": {
+        "src/logger.ts": "export function auditEvent(event: unknown) { return JSON.stringify(event); }",
+        "src/cache.ts": "export function cacheKey(projectId: number, id: string) { return `${projectId}:${id}`; }",
+        "src/retry.ts": "export function nextDelay(attempt: number) { return Math.min(1000 * attempt, 5000); }",
+        "src/permissions.ts": "export function hasAccess(role: string) { return role === \"ADMIN\"; }",
+        "src/validators.ts": "export function nonEmpty(value: string) { return value.length > 0; }",
+        "src/database.ts": "export async function loadRecord(db: any, id: number) { return db.record.findUnique({where:{id}}); }",
+        "src/format.ts": "export function formatAmount(amount: number) { return amount.toFixed(2); }",
+        "src/webhook.ts": "export function deliveryKey(deliveryId: string) { return `event:${deliveryId}`; }",
+        "src/client.ts": "export async function getStatus(response: Response) { return response.status; }",
+        "tests/shared.test.ts": "test(\"shared helpers\", () => expect(true).toBe(true));",
+        "docs/architecture.md": "Services use project scoped database records, clear API contracts, bounded retries and access checks.",
+        "src/sameIdentity.ts": "export function sameIdentity(input: any) {\n  const { value } = input;\n  return value;\n}",
+        "contracts/sameIdentity.ts": "export const sameIdentityContract = \"Parentheses preserve the returned value.\";",
+        "tests/sameIdentity.test.ts": "import { sameIdentityContract } from '../contracts/sameIdentity';\nimport { sameIdentity } from '../src/sameIdentity';\ntest('sameIdentity contract is documented', () => { expect(sameIdentityContract).toContain(\"Parentheses preser\"); });\ntest('sameIdentity behavior', () => { expect(sameIdentity({value:\"ok\"})).toEqual(\"ok\"); });",
+        "README.md": "# Fixture PR-050\nThis repository contains the sameIdentity service and its contract."
+      }
+    }
+  ]
+}

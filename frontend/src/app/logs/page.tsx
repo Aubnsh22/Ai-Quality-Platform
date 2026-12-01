@@ -61,6 +61,10 @@ export default function LogsPage() {
     // Authentication state is initialized from the browser-only local store.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setToken(savedToken);
+    setProjectId(window.localStorage.getItem('quality_selected_project') || 'ALL');
+    const syncProject = () => setProjectId(window.localStorage.getItem('quality_selected_project') || 'ALL');
+    window.addEventListener('quality-project-change', syncProject);
+    return () => window.removeEventListener('quality-project-change', syncProject);
   }, [router]);
 
   useEffect(() => {

@@ -1,0 +1,4308 @@
+{
+  "dataset": "v3",
+  "split": "development",
+  "n": 26,
+  "summary": {
+    "keyword": {
+      "recall1": 0,
+      "recall3": 0.6923076923076923,
+      "recall5": 0.9423076923076923,
+      "mrr": 0.4551282051282052,
+      "ndcg10": 0.6367471581238959,
+      "latencyMs": 2.407723076923079,
+      "contextChars": 673.4615384615385
+    },
+    "semantic": {
+      "recall1": 0,
+      "recall3": 0.9615384615384616,
+      "recall5": 1,
+      "mrr": 0.5,
+      "ndcg10": 0.6901567517857212,
+      "latencyMs": 2.4556230769230774,
+      "contextChars": 671.6538461538462
+    },
+    "hybrid": {
+      "recall1": 0,
+      "recall3": 0.8461538461538461,
+      "recall5": 0.9807692307692307,
+      "mrr": 0.4871794871794872,
+      "ndcg10": 0.6713828148579455,
+      "latencyMs": 2.375888461538468,
+      "contextChars": 685.8846153846154
+    },
+    "rrf10": {
+      "recall1": 0,
+      "recall3": 0.8269230769230769,
+      "recall5": 1,
+      "mrr": 0.5,
+      "ndcg10": 0.6776794930751728,
+      "latencyMs": 4.928161538461528,
+      "contextChars": 676
+    },
+    "rrf60": {
+      "recall1": 0,
+      "recall3": 0.8269230769230769,
+      "recall5": 1,
+      "mrr": 0.5,
+      "ndcg10": 0.6776794930751728,
+      "latencyMs": 4.898588461538461,
+      "contextChars": 676
+    },
+    "semantic90": {
+      "recall1": 0,
+      "recall3": 0.9615384615384616,
+      "recall5": 1,
+      "mrr": 0.5,
+      "ndcg10": 0.6901567517857212,
+      "latencyMs": 4.886392307692299,
+      "contextChars": 670.8461538461538
+    },
+    "semantic75": {
+      "recall1": 0,
+      "recall3": 0.9423076923076923,
+      "recall5": 1,
+      "mrr": 0.5,
+      "ndcg10": 0.6885219258699468,
+      "latencyMs": 4.894007692307685,
+      "contextChars": 670.8461538461538
+    }
+  },
+  "paired": {
+    "semanticMinusHybridRecall3": {
+      "difference": 0.11538461538461539,
+      "ci95": [
+        0.038461538461538464,
+        0.19230769230769232
+      ]
+    },
+    "semanticMinusHybridNdcg10": {
+      "difference": 0.018773936927775996,
+      "ci95": [
+        0.008295483884422302,
+        0.030771201328226284
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "PR-001",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5437713091520254,
+          "paths": [
+            "src/refund.ts",
+            "src/format.ts",
+            "contracts/refund.ts",
+            "src/database.ts",
+            "tests/refund.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.206900000000019,
+          "contextChars": 626
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "tests/refund.test.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.384799999999984,
+          "contextChars": 611
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "src/format.ts",
+            "tests/refund.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.9483999999999924,
+          "contextChars": 626
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "src/format.ts",
+            "tests/refund.test.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 8.980699999999956,
+          "contextChars": 626
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "src/format.ts",
+            "tests/refund.test.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 8.678200000000004,
+          "contextChars": 626
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "tests/refund.test.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "README.md"
+          ],
+          "latencyMs": 8.622900000000016,
+          "contextChars": 611
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/refund.ts",
+            "contracts/refund.ts",
+            "src/format.ts",
+            "tests/refund.test.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 8.658999999999992,
+          "contextChars": 611
+        }
+      }
+    },
+    {
+      "id": "PR-002",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.769200000000012,
+          "contextChars": 683
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.241899999999987,
+          "contextChars": 655
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.7381000000000313,
+          "contextChars": 683
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.079599999999971,
+          "contextChars": 655
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.043900000000008,
+          "contextChars": 655
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.066599999999994,
+          "contextChars": 655
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/seatLimit.ts",
+            "contracts/seatLimit.ts",
+            "tests/seatLimit.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.0441000000000145,
+          "contextChars": 655
+        }
+      }
+    },
+    {
+      "id": "PR-003",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1614000000000146,
+          "contextChars": 710
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.4243999999999915,
+          "contextChars": 690
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.1269000000000347,
+          "contextChars": 710
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.642100000000028,
+          "contextChars": 690
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.646200000000022,
+          "contextChars": 690
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.607400000000041,
+          "contextChars": 690
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/invoiceTotal.ts",
+            "contracts/invoiceTotal.ts",
+            "tests/invoiceTotal.test.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.6327,
+          "contextChars": 690
+        }
+      }
+    },
+    {
+      "id": "PR-005",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.4739999999999895,
+          "contextChars": 713
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.353499999999997,
+          "contextChars": 687
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.4762999999999806,
+          "contextChars": 698
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/client.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.940400000000011,
+          "contextChars": 687
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/client.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.8688999999999965,
+          "contextChars": 687
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.8694999999999595,
+          "contextChars": 687
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/loyaltyPoints.ts",
+            "contracts/loyaltyPoints.ts",
+            "tests/loyaltyPoints.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "README.md",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.882199999999955,
+          "contextChars": 687
+        }
+      }
+    },
+    {
+      "id": "PR-006",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1469999999999914,
+          "contextChars": 689
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/permissions.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.4635999999999854,
+          "contextChars": 658
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 2.1047000000000367,
+          "contextChars": 689
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 4.6568999999999505,
+          "contextChars": 658
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 4.641899999999964,
+          "contextChars": 658
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/permissions.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.627999999999986,
+          "contextChars": 658
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/shippingCost.ts",
+            "contracts/shippingCost.ts",
+            "tests/shippingCost.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 4.640999999999963,
+          "contextChars": 658
+        }
+      }
+    },
+    {
+      "id": "PR-007",
+      "category": "cross_file",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.4834999999999923,
+          "contextChars": 630
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.1246000000000436,
+          "contextChars": 605
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.471499999999992,
+          "contextChars": 626
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.686399999999992,
+          "contextChars": 605
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.641200000000026,
+          "contextChars": 605
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.6259000000000015,
+          "contextChars": 605
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/payout.ts",
+            "contracts/payout.ts",
+            "tests/payout.test.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.63900000000001,
+          "contextChars": 605
+        }
+      }
+    },
+    {
+      "id": "PR-009",
+      "category": "security",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "contracts/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "README.md",
+            "src/database.ts"
+          ],
+          "latencyMs": 2.2332000000000107,
+          "contextChars": 762
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "contracts/canReadReport.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "tests/shared.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.5500999999999863,
+          "contextChars": 756
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "contracts/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 2.3163999999999874,
+          "contextChars": 762
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "contracts/canReadReport.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/logger.ts",
+            "src/cache.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 4.815499999999986,
+          "contextChars": 756
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "contracts/canReadReport.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/cache.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 4.804699999999968,
+          "contextChars": 756
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "contracts/canReadReport.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "README.md",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 4.803600000000017,
+          "contextChars": 756
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canReadReport.ts",
+            "tests/canReadReport.test.ts",
+            "contracts/canReadReport.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/cache.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 4.803200000000004,
+          "contextChars": 756
+        }
+      }
+    },
+    {
+      "id": "PR-010",
+      "category": "security",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/database.ts"
+          ],
+          "latencyMs": 2.449200000000019,
+          "contextChars": 717
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "README.md",
+            "tests/shared.test.ts",
+            "src/database.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.0955000000000155,
+          "contextChars": 715
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "tests/shared.test.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.4184000000000196,
+          "contextChars": 717
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/format.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "tests/shared.test.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.5832000000000335,
+          "contextChars": 715
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/format.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "tests/shared.test.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.57080000000002,
+          "contextChars": 715
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "README.md",
+            "tests/shared.test.ts",
+            "src/database.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.560699999999997,
+          "contextChars": 715
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/canDeleteTicket.ts",
+            "contracts/canDeleteTicket.ts",
+            "tests/canDeleteTicket.test.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/format.ts",
+            "README.md",
+            "src/client.ts",
+            "tests/shared.test.ts",
+            "src/database.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.569600000000037,
+          "contextChars": 715
+        }
+      }
+    },
+    {
+      "id": "PR-011",
+      "category": "security",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "src/database.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1924000000000206,
+          "contextChars": 726
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 3.351099999999974,
+          "contextChars": 694
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.450499999999977,
+          "contextChars": 726
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.590599999999995,
+          "contextChars": 726
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.57729999999998,
+          "contextChars": 726
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.574100000000044,
+          "contextChars": 694
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/sanitizePath.ts",
+            "contracts/sanitizePath.ts",
+            "tests/sanitizePath.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 5.573299999999961,
+          "contextChars": 694
+        }
+      }
+    },
+    {
+      "id": "PR-013",
+      "category": "security",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1603000000000065,
+          "contextChars": 783
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.876899999999978,
+          "contextChars": 751
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/retry.ts"
+          ],
+          "latencyMs": 2.100599999999986,
+          "contextChars": 766
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.06819999999999,
+          "contextChars": 751
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.058800000000019,
+          "contextChars": 751
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/database.ts"
+          ],
+          "latencyMs": 5.054299999999955,
+          "contextChars": 751
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/redactToken.ts",
+            "contracts/redactToken.ts",
+            "tests/redactToken.test.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/client.ts",
+            "src/logger.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.057999999999993,
+          "contextChars": 751
+        }
+      }
+    },
+    {
+      "id": "PR-014",
+      "category": "security",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.832899999999995,
+          "contextChars": 753
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 3.0125999999999635,
+          "contextChars": 706
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 3.0873000000000275,
+          "contextChars": 753
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "README.md",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 5.889799999999923,
+          "contextChars": 706
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "README.md",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 5.874799999999993,
+          "contextChars": 706
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 5.86119999999994,
+          "contextChars": 706
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/allowOrigin.ts",
+            "contracts/allowOrigin.ts",
+            "tests/allowOrigin.test.ts",
+            "src/permissions.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "README.md",
+            "src/format.ts",
+            "src/retry.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 5.870499999999936,
+          "contextChars": 706
+        }
+      }
+    },
+    {
+      "id": "PR-015",
+      "category": "api",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5706417189553201,
+          "paths": [
+            "src/getReview.ts",
+            "src/client.ts",
+            "contracts/getReview.ts",
+            "tests/getReview.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.150199999999984,
+          "contextChars": 757
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "tests/getReview.test.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 3.2386999999999944,
+          "contextChars": 757
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "src/client.ts",
+            "tests/getReview.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 3.2565999999999917,
+          "contextChars": 757
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "src/client.ts",
+            "tests/getReview.test.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.451199999999972,
+          "contextChars": 757
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "src/client.ts",
+            "tests/getReview.test.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.436800000000005,
+          "contextChars": 757
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "tests/getReview.test.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 5.412599999999998,
+          "contextChars": 757
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/getReview.ts",
+            "contracts/getReview.ts",
+            "tests/getReview.test.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.416699999999935,
+          "contextChars": 757
+        }
+      }
+    },
+    {
+      "id": "PR-017",
+      "category": "api",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 0.5,
+          "mrr": 0.5,
+          "ndcg10": 0.5912352048230277,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "tests/parseCursor.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 3.1101000000000454,
+          "contextChars": 451
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "tests/parseCursor.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.1422000000000025,
+          "contextChars": 649
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "tests/parseCursor.test.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.2075000000000387,
+          "contextChars": 681
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "src/retry.ts",
+            "tests/parseCursor.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.332700000000045,
+          "contextChars": 681
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "src/retry.ts",
+            "tests/parseCursor.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/client.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.317300000000046,
+          "contextChars": 681
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "tests/parseCursor.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.282600000000059,
+          "contextChars": 649
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/parseCursor.ts",
+            "contracts/parseCursor.ts",
+            "tests/parseCursor.test.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 5.27780000000007,
+          "contextChars": 649
+        }
+      }
+    },
+    {
+      "id": "PR-018",
+      "category": "api",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5706417189553201,
+          "paths": [
+            "src/notFound.ts",
+            "src/client.ts",
+            "contracts/notFound.ts",
+            "tests/notFound.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1596000000000117,
+          "contextChars": 697
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "tests/notFound.test.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.4518000000000484,
+          "contextChars": 665
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "src/client.ts",
+            "tests/notFound.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.073799999999949,
+          "contextChars": 697
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "src/client.ts",
+            "tests/notFound.test.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.660000000000082,
+          "contextChars": 665
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "src/client.ts",
+            "tests/notFound.test.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.646400000000085,
+          "contextChars": 665
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "tests/notFound.test.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.628200000000049,
+          "contextChars": 665
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/notFound.ts",
+            "contracts/notFound.ts",
+            "tests/notFound.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.645200000000102,
+          "contextChars": 665
+        }
+      }
+    },
+    {
+      "id": "PR-019",
+      "category": "api",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "src/database.ts",
+            "tests/serializeDate.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.068499999999972,
+          "contextChars": 749
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.181600000000003,
+          "contextChars": 711
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 3.6211000000000126,
+          "contextChars": 749
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.301400000000001,
+          "contextChars": 711
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.273599999999988,
+          "contextChars": 711
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.270999999999958,
+          "contextChars": 711
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/serializeDate.ts",
+            "contracts/serializeDate.ts",
+            "tests/serializeDate.test.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.274000000000001,
+          "contextChars": 711
+        }
+      }
+    },
+    {
+      "id": "PR-021",
+      "category": "database",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5249810332008933,
+          "paths": [
+            "src/saveEvent.ts",
+            "src/webhook.ts",
+            "contracts/saveEvent.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "tests/saveEvent.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.7052999999999656,
+          "contextChars": 531
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "tests/saveEvent.test.ts",
+            "src/logger.ts",
+            "src/webhook.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.1200000000000045,
+          "contextChars": 648
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 0.5,
+          "mrr": 0.5,
+          "ndcg10": 0.6052602440527057,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "tests/saveEvent.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.050199999999961,
+          "contextChars": 531
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6240505200038379,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "tests/saveEvent.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.883800000000008,
+          "contextChars": 648
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6240505200038379,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "tests/saveEvent.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.857599999999934,
+          "contextChars": 648
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "tests/saveEvent.test.ts",
+            "src/logger.ts",
+            "src/webhook.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.840999999999951,
+          "contextChars": 648
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/saveEvent.ts",
+            "contracts/saveEvent.ts",
+            "tests/saveEvent.test.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.855399999999975,
+          "contextChars": 648
+        }
+      }
+    },
+    {
+      "id": "PR-022",
+      "category": "database",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "src/client.ts",
+            "tests/closeTicket.test.ts",
+            "src/database.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.1911999999999807,
+          "contextChars": 646
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "tests/closeTicket.test.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.5183000000000106,
+          "contextChars": 634
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "src/client.ts",
+            "tests/closeTicket.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 2.070799999999963,
+          "contextChars": 646
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "tests/closeTicket.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.767399999999952,
+          "contextChars": 634
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "tests/closeTicket.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.74430000000001,
+          "contextChars": 634
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "tests/closeTicket.test.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.726200000000006,
+          "contextChars": 634
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/closeTicket.ts",
+            "contracts/closeTicket.ts",
+            "tests/closeTicket.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.743599999999958,
+          "contextChars": 634
+        }
+      }
+    },
+    {
+      "id": "PR-023",
+      "category": "database",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5706417189553201,
+          "paths": [
+            "src/loadProject.ts",
+            "src/database.ts",
+            "contracts/loadProject.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 2.2187000000000126,
+          "contextChars": 640
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/loadProject.ts",
+            "contracts/loadProject.ts",
+            "src/database.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts",
+            "src/validators.ts"
+          ],
+          "latencyMs": 2.1643000000000256,
+          "contextChars": 640
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5706417189553201,
+          "paths": [
+            "src/loadProject.ts",
+            "src/database.ts",
+            "contracts/loadProject.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "docs/architecture.md",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.4401999999999475,
+          "contextChars": 640
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/loadProject.ts",
+            "contracts/loadProject.ts",
+            "src/database.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts",
+            "docs/architecture.md",
+            "src/validators.ts"
+          ],
+          "latencyMs": 4.422799999999938,
+          "contextChars": 640
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/loadProject.ts",
+            "contracts/loadProject.ts",
+            "src/database.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts",
+            "docs/architecture.md",
+            "src/validators.ts"
+          ],
+          "latencyMs": 4.40440000000001,
+          "contextChars": 640
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/loadProject.ts",
+            "contracts/loadProject.ts",
+            "src/database.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts",
+            "src/validators.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 4.399900000000002,
+          "contextChars": 640
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/loadProject.ts",
+            "contracts/loadProject.ts",
+            "src/database.ts",
+            "tests/loadProject.test.ts",
+            "README.md",
+            "src/cache.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/webhook.ts",
+            "src/validators.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 4.399600000000078,
+          "contextChars": 640
+        }
+      }
+    },
+    {
+      "id": "PR-025",
+      "category": "concurrency",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "src/database.ts",
+            "tests/claimJob.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.0973999999999933,
+          "contextChars": 608
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/format.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.057399999999916,
+          "contextChars": 595
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.0276999999999816,
+          "contextChars": 608
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "README.md",
+            "src/format.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.202999999999861,
+          "contextChars": 607
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/format.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.1878999999999,
+          "contextChars": 607
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/format.ts",
+            "src/logger.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.17129999999986,
+          "contextChars": 595
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/claimJob.ts",
+            "contracts/claimJob.ts",
+            "tests/claimJob.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/webhook.ts",
+            "src/format.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.187399999999911,
+          "contextChars": 595
+        }
+      }
+    },
+    {
+      "id": "PR-026",
+      "category": "concurrency",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5437713091520254,
+          "paths": [
+            "src/retryDelay.ts",
+            "src/retry.ts",
+            "contracts/retryDelay.ts",
+            "src/database.ts",
+            "tests/retryDelay.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.4646000000000186,
+          "contextChars": 638
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/retryDelay.ts",
+            "contracts/retryDelay.ts",
+            "src/retry.ts",
+            "tests/retryDelay.test.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.170600000000036,
+          "contextChars": 606
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5706417189553201,
+          "paths": [
+            "src/retryDelay.ts",
+            "src/retry.ts",
+            "contracts/retryDelay.ts",
+            "tests/retryDelay.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 2.128500000000031,
+          "contextChars": 638
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/retryDelay.ts",
+            "contracts/retryDelay.ts",
+            "src/retry.ts",
+            "tests/retryDelay.test.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.682100000000105,
+          "contextChars": 638
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/retryDelay.ts",
+            "contracts/retryDelay.ts",
+            "src/retry.ts",
+            "tests/retryDelay.test.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.6696000000000595,
+          "contextChars": 638
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/retryDelay.ts",
+            "contracts/retryDelay.ts",
+            "src/retry.ts",
+            "tests/retryDelay.test.ts",
+            "src/validators.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/webhook.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.652000000000044,
+          "contextChars": 606
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/retryDelay.ts",
+            "contracts/retryDelay.ts",
+            "src/retry.ts",
+            "tests/retryDelay.test.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/cache.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.668000000000006,
+          "contextChars": 606
+        }
+      }
+    },
+    {
+      "id": "PR-027",
+      "category": "concurrency",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg10": 0.5249810332008933,
+          "paths": [
+            "src/reserveSeat.ts",
+            "src/client.ts",
+            "contracts/reserveSeat.ts",
+            "README.md",
+            "src/database.ts",
+            "tests/reserveSeat.test.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 2.1259000000000015,
+          "contextChars": 486
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "tests/reserveSeat.test.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "README.md",
+            "tests/shared.test.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.08420000000001,
+          "contextChars": 641
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6240505200038379,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "src/client.ts",
+            "README.md",
+            "tests/reserveSeat.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "tests/shared.test.ts",
+            "src/format.ts"
+          ],
+          "latencyMs": 2.3777999999999793,
+          "contextChars": 615
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "src/client.ts",
+            "tests/reserveSeat.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "tests/shared.test.ts",
+            "docs/architecture.md",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.258299999999963,
+          "contextChars": 632
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "src/client.ts",
+            "tests/reserveSeat.test.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "src/validators.ts",
+            "tests/shared.test.ts",
+            "docs/architecture.md",
+            "src/format.ts"
+          ],
+          "latencyMs": 4.245300000000043,
+          "contextChars": 632
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "tests/reserveSeat.test.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/retry.ts",
+            "README.md",
+            "src/validators.ts",
+            "tests/shared.test.ts",
+            "src/format.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 4.243000000000052,
+          "contextChars": 620
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/reserveSeat.ts",
+            "contracts/reserveSeat.ts",
+            "tests/reserveSeat.test.ts",
+            "src/client.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/validators.ts",
+            "tests/shared.test.ts",
+            "src/format.ts",
+            "docs/architecture.md"
+          ],
+          "latencyMs": 4.2427000000000135,
+          "contextChars": 620
+        }
+      }
+    },
+    {
+      "id": "PR-029",
+      "category": "concurrency",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "src/database.ts",
+            "tests/updateBalance.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.0815999999999804,
+          "contextChars": 653
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.152599999999893,
+          "contextChars": 621
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/database.ts",
+            "README.md",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "src/cache.ts"
+          ],
+          "latencyMs": 2.0492000000000417,
+          "contextChars": 653
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.278299999999831,
+          "contextChars": 621
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.259099999999762,
+          "contextChars": 621
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.25689999999986,
+          "contextChars": 621
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/updateBalance.ts",
+            "contracts/updateBalance.ts",
+            "tests/updateBalance.test.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/validators.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/cache.ts"
+          ],
+          "latencyMs": 4.258599999999774,
+          "contextChars": 621
+        }
+      }
+    },
+    {
+      "id": "PR-030",
+      "category": "validation",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "src/database.ts",
+            "tests/isValidEmail.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.540899999999965,
+          "contextChars": 742
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.058400000000006,
+          "contextChars": 705
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 2.035400000000095,
+          "contextChars": 742
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.636099999999942,
+          "contextChars": 705
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.623699999999985,
+          "contextChars": 705
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.621699999999919,
+          "contextChars": 705
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/isValidEmail.ts",
+            "contracts/isValidEmail.ts",
+            "tests/isValidEmail.test.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/database.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/logger.ts",
+            "src/retry.ts",
+            "src/webhook.ts"
+          ],
+          "latencyMs": 4.622799999999984,
+          "contextChars": 705
+        }
+      }
+    },
+    {
+      "id": "PR-031",
+      "category": "validation",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6240505200038379,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "tests/pageSize.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.3812000000000353,
+          "contextChars": 661
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "tests/pageSize.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/logger.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.438600000000065,
+          "contextChars": 635
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "tests/pageSize.test.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "README.md",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.0973999999999933,
+          "contextChars": 661
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "src/retry.ts",
+            "tests/pageSize.test.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.866900000000101,
+          "contextChars": 635
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "src/retry.ts",
+            "tests/pageSize.test.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.85430000000008,
+          "contextChars": 635
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "tests/pageSize.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/client.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/logger.ts",
+            "README.md"
+          ],
+          "latencyMs": 4.843299999999999,
+          "contextChars": 635
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/pageSize.ts",
+            "contracts/pageSize.ts",
+            "tests/pageSize.test.ts",
+            "src/retry.ts",
+            "src/format.ts",
+            "src/validators.ts",
+            "src/cache.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/permissions.ts",
+            "README.md",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.844200000000114,
+          "contextChars": 635
+        }
+      }
+    },
+    {
+      "id": "PR-033",
+      "category": "validation",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 0.5,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6509209298071326,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "src/database.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md"
+          ],
+          "latencyMs": 2.0896999999999935,
+          "contextChars": 739
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.0813000000000557,
+          "contextChars": 707
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/database.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 2.0364000000000715,
+          "contextChars": 739
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/database.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.202300000000037,
+          "contextChars": 707
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.194500000000062,
+          "contextChars": 707
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/database.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.193700000000035,
+          "contextChars": 707
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/normalizeRepo.ts",
+            "contracts/normalizeRepo.ts",
+            "tests/normalizeRepo.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/database.ts",
+            "src/client.ts",
+            "src/format.ts",
+            "src/permissions.ts",
+            "src/cache.ts",
+            "src/logger.ts"
+          ],
+          "latencyMs": 4.194299999999998,
+          "contextChars": 707
+        }
+      }
+    },
+    {
+      "id": "PR-034",
+      "category": "validation",
+      "strategies": {
+        "keyword": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/database.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 2.1059000000000196,
+          "contextChars": 720
+        },
+        "semantic": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "README.md",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/database.ts"
+          ],
+          "latencyMs": 2.1072000000000344,
+          "contextChars": 721
+        },
+        "hybrid": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "README.md",
+            "src/validators.ts",
+            "src/database.ts",
+            "tests/shared.test.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/logger.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 2.0614000000000487,
+          "contextChars": 720
+        },
+        "rrf10": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "tests/shared.test.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 4.252500000000055,
+          "contextChars": 720
+        },
+        "rrf60": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "src/validators.ts",
+            "README.md",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "src/logger.ts",
+            "src/database.ts",
+            "tests/shared.test.ts",
+            "src/permissions.ts"
+          ],
+          "latencyMs": 4.241800000000012,
+          "contextChars": 720
+        },
+        "semantic90": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "src/format.ts",
+            "README.md",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "tests/shared.test.ts",
+            "src/database.ts"
+          ],
+          "latencyMs": 4.228600000000029,
+          "contextChars": 721
+        },
+        "semantic75": {
+          "recall1": 0,
+          "recall3": 1,
+          "recall5": 1,
+          "mrr": 0.5,
+          "ndcg10": 0.6934264036172708,
+          "paths": [
+            "src/safeFileName.ts",
+            "contracts/safeFileName.ts",
+            "tests/safeFileName.test.ts",
+            "src/validators.ts",
+            "src/retry.ts",
+            "src/cache.ts",
+            "README.md",
+            "src/format.ts",
+            "src/logger.ts",
+            "src/permissions.ts",
+            "src/database.ts",
+            "tests/shared.test.ts"
+          ],
+          "latencyMs": 4.241300000000024,
+          "contextChars": 721
+        }
+      }
+    }
+  ]
+}

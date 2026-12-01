@@ -94,6 +94,10 @@ export default function TicketsPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     try { setIsAdmin(JSON.parse(window.localStorage.getItem('quality_user') || '{}').role === 'ADMIN'); } catch { setIsAdmin(false); }
     setToken(savedToken);
+    setProjectId(window.localStorage.getItem('quality_selected_project') || 'ALL');
+    const syncProject = () => setProjectId(window.localStorage.getItem('quality_selected_project') || 'ALL');
+    window.addEventListener('quality-project-change', syncProject);
+    return () => window.removeEventListener('quality-project-change', syncProject);
   }, [router]);
 
   useEffect(() => {

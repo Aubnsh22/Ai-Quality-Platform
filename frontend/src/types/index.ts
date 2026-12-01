@@ -1,5 +1,6 @@
 export interface Review {
   id: number;
+  projectId: number;
   prNumber: number;
   repoFullName: string;
   senderName: string;

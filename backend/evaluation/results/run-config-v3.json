@@ -1,0 +1,16 @@
+{
+  "dataset": "v3",
+  "dataset_kind": "synthetic",
+  "review_model": "qwen2.5-coder:7b",
+  "review_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "embedding_model": "nomic-embed-text:latest",
+  "embedding_model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "temperature": 0.2,
+  "max_output_tokens": 300,
+  "seed_formula": "1000 + scenario_number * 10 + trial_number",
+  "trials_per_mode": 3,
+  "modes": ["baseline", "rag"],
+  "prompt_source": "backend/src/services/review-prompt.ts",
+  "review_selection": "30 development scenarios selected round-robin by category",
+  "note": "Model digests were read from the local Ollama /api/tags endpoint before the full run."
+}

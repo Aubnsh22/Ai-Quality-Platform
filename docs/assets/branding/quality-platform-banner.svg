@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" role="img" aria-labelledby="title desc">
+  <title id="title">AI Quality Platform</title><desc id="desc">Repository-aware code review with connected delivery signals</desc>
+  <rect width="1440" height="360" fill="#101b28"/>
+  <path d="M0 292H1440M0 152H1440M1030 0V360M1220 0V360" stroke="#344253" stroke-opacity=".5"/>
+  <g fill="none" stroke="#b8ed00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1104 180h42l24-54 36 106 27-52h59"/><circle cx="1104" cy="180" r="8" fill="#b8ed00"/><circle cx="1292" cy="180" r="8" fill="#b8ed00"/></g>
+  <rect x="62" y="57" width="60" height="60" rx="14" fill="#b8ed00"/><path d="M75 88h13l7-16 9 31 7-15h6" fill="none" stroke="#101b28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="145" y="96" fill="#b8ed00" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing="4">QUALITY / COMMAND</text>
+  <text x="62" y="204" fill="#f8fbf1" font-family="Arial,Helvetica,sans-serif" font-size="65" font-weight="700" letter-spacing="-2">AI Quality Platform</text>
+  <text x="64" y="256" fill="#c1d0d6" font-family="Arial,Helvetica,sans-serif" font-size="25">Code review with the repository in view.</text>
+  <text x="65" y="312" fill="#93a7ae" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="1">SIGNED WEBHOOKS  /  LOCAL EMBEDDINGS  /  EVIDENCE-LED EVALUATION</text>
+</svg>

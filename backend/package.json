@@ -9,8 +9,11 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test:smoke": "node scripts/smoke.cjs",
+    "test:rag": "tsx --test src/services/rag.test.ts src/services/review-prompt.test.ts",
+    "benchmark:validate": "tsx evaluation/generate.ts && tsx scripts/validate-benchmark.ts v3",
+    "benchmark:retrieval": "tsx scripts/benchmark-rag.ts --dataset v3 --retrieval-only --split all",
     "prisma:generate": "prisma generate",
-    "prisma:deploy": "prisma db push"
+    "prisma:deploy": "prisma migrate deploy"
   },
   "keywords": [],
   "author": "",
