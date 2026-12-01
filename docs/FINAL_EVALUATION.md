@@ -75,7 +75,7 @@ Live GitHub delivery, n8n notification delivery, a production database, independ
 - `backend/src/services/review-prompt.ts` and its test, plus `backend/src/app.ts`: shared review instructions and signed-webhook RAG integration.
 - `backend/prisma/schema.prisma` and `backend/prisma/migrations/`: project-scoped chunk table and migration history.
 - `backend/evaluation/`, `backend/scripts/benchmark-rag.ts`, `tune-retrieval.ts`, `report-rag.ts`, `report-v4.ts`, `validate-benchmark.ts`, `validate-v4.ts`, `integration-rag.ts`, and `verify-rag-db.ts`: versioned fixtures, raw results, reproducible evaluation, and local integration checks.
-- `README.md`, `docs/RAG.md`, `docs/FINAL_EVALUATION.md`, `docs/PORTFOLIO.md`, `backend/.env.example`, and `backend/package.json`: setup, architecture, evidence, and commands.
+- `README.md`, `docs/RAG.md`, `docs/FINAL_EVALUATION.md`, `docs/CASE_STUDY.md`, `backend/.env.example`, and `backend/package.json`: setup, architecture, evidence, and commands.
 
 ## Reproduction
 
@@ -94,7 +94,7 @@ npx tsx scripts/benchmark-rag.ts --dataset v4 --split untouched_v4 --configs bas
 npx tsx scripts/integration-rag.ts
 ```
 
-The V4 reproduction output uses the current post-fix indexer and is exploratory. The full-model command is expensive and opt-in. Use different output paths to preserve the original records. `npx tsx scripts/report-v4.ts` regenerates the checked-in report from the original canonical result paths; it does not read these separate reproduction files. The [portfolio and interview material](PORTFOLIO.md) contains wording restricted to verified work.
+The V4 reproduction output uses the current post-fix indexer and is exploratory. The full-model command is expensive and opt-in. Use different output paths to preserve the original records. `npx tsx scripts/report-v4.ts` regenerates the checked-in report from the original canonical result paths; it does not read these separate reproduction files. The [engineering case study](CASE_STUDY.md) summarizes the implementation and its measured limits.
 
 ## Production-readiness assessment
 

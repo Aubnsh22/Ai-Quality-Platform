@@ -95,4 +95,4 @@ The bulk LLM benchmark is opt-in and needs local Ollama. [Testing levels and rep
 
 Repository files are untrusted input. The index excludes common secret and generated paths, scopes chunks to a project, and permits sending retrieved private context to Groq only with `RAG_ALLOW_EXTERNAL_CONTEXT=true`. These filters are heuristic; use repository access review and normal secret scanning. Review findings and generated Jest tests require human inspection before adoption. See [security and operations](docs/OPERATIONS.md).
 
-Maintained by [Aubnsh22](https://github.com/Aubnsh22). No license file is present, so this repository does not currently grant an open-source license. Contributions and reuse require the owner's permission. [Contributing guide](CONTRIBUTING.md) · [Project case study](docs/PORTFOLIO.md).
+Maintained by [Aubnsh22](https://github.com/Aubnsh22). No license file is present, so this repository does not currently grant an open-source license. Contributions and reuse require the owner's permission. [Contributing guide](CONTRIBUTING.md) · [Engineering case study](docs/CASE_STUDY.md).
