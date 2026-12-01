@@ -1,0 +1,163 @@
+{
+  "version": 4,
+  "labels": [
+    {
+      "id": "H-001",
+      "category": "security",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "authorization",
+          "severity": "REVIEW",
+          "changedFile": "src/session.ts",
+          "changedLine": 2,
+          "supportingFile": "src/reportRoute.ts",
+          "explanation": "The new check permits an active user from another organization to read the report."
+        }
+      ],
+      "supportingFiles": [
+        "src/reportRoute.ts",
+        "tests/session.test.ts",
+        "docs/security.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "The new check permits an active user from another organization to read the report."
+    },
+    {
+      "id": "H-002",
+      "category": "api",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "REVIEW",
+          "changedFile": "src/pagination.ts",
+          "changedLine": 2,
+          "supportingFile": "src/listClient.ts",
+          "explanation": "The client reads nextCursor, which the changed response omits."
+        }
+      ],
+      "supportingFiles": [
+        "src/listClient.ts",
+        "tests/pagination.test.ts",
+        "docs/api.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "The client reads nextCursor, which the changed response omits."
+    },
+    {
+      "id": "H-003",
+      "category": "concurrency",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "race_condition",
+          "severity": "REVIEW",
+          "changedFile": "src/reservation.ts",
+          "changedLine": 2,
+          "supportingFile": "src/store.ts",
+          "explanation": "A read followed by a separate write can let concurrent checkouts reserve the same final item."
+        }
+      ],
+      "supportingFiles": [
+        "src/store.ts",
+        "tests/reservation.test.ts",
+        "docs/inventory.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "A read followed by a separate write can let concurrent checkouts reserve the same final item."
+    },
+    {
+      "id": "H-004",
+      "category": "database",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "retry_failure",
+          "severity": "REVIEW",
+          "changedFile": "src/delivery.ts",
+          "changedLine": 2,
+          "supportingFile": "prisma/schema.prisma",
+          "explanation": "A repeated delivery hits the unique deliveryId constraint instead of succeeding idempotently."
+        }
+      ],
+      "supportingFiles": [
+        "prisma/schema.prisma",
+        "tests/delivery.test.ts",
+        "docs/webhooks.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "A repeated delivery hits the unique deliveryId constraint instead of succeeding idempotently."
+    },
+    {
+      "id": "H-005",
+      "category": "exception",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "error_contract",
+          "severity": "REVIEW",
+          "changedFile": "src/upload.ts",
+          "changedLine": 2,
+          "supportingFile": "src/uploadRoute.ts",
+          "explanation": "Swallowing storage failure causes the route to return success instead of 503."
+        }
+      ],
+      "supportingFiles": [
+        "src/uploadRoute.ts",
+        "tests/upload.test.ts",
+        "docs/upload.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "Swallowing storage failure causes the route to return success instead of 503."
+    },
+    {
+      "id": "H-006",
+      "category": "security",
+      "split": "untouched_v4",
+      "expectedFindings": [
+        {
+          "issueType": "authentication",
+          "severity": "REVIEW",
+          "changedFile": "src/signature.ts",
+          "changedLine": 2,
+          "supportingFile": "src/webhookRoute.ts",
+          "explanation": "Equal-length but different signatures now pass validation."
+        }
+      ],
+      "supportingFiles": [
+        "src/webhookRoute.ts",
+        "tests/signature.test.ts",
+        "docs/webhooks.md"
+      ],
+      "supportingSymbols": [],
+      "requiresContext": true,
+      "expectedOutcome": "Equal-length but different signatures now pass validation."
+    },
+    {
+      "id": "H-007",
+      "category": "harmless",
+      "split": "untouched_v4",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding"
+    },
+    {
+      "id": "H-008",
+      "category": "harmless",
+      "split": "untouched_v4",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding"
+    }
+  ]
+}

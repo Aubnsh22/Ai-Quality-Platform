@@ -1,0 +1,194 @@
+[
+  {
+    "item": 1,
+    "code": "H-007:1:semantic"
+  },
+  {
+    "item": 2,
+    "code": "H-004:2:baseline"
+  },
+  {
+    "item": 3,
+    "code": "H-007:3:baseline"
+  },
+  {
+    "item": 4,
+    "code": "H-008:1:baseline"
+  },
+  {
+    "item": 5,
+    "code": "H-003:3:baseline"
+  },
+  {
+    "item": 6,
+    "code": "H-008:2:baseline"
+  },
+  {
+    "item": 7,
+    "code": "H-005:2:semantic"
+  },
+  {
+    "item": 8,
+    "code": "H-005:3:semantic"
+  },
+  {
+    "item": 9,
+    "code": "H-003:3:semantic"
+  },
+  {
+    "item": 10,
+    "code": "H-001:1:baseline"
+  },
+  {
+    "item": 11,
+    "code": "H-002:2:baseline"
+  },
+  {
+    "item": 12,
+    "code": "H-002:1:baseline"
+  },
+  {
+    "item": 13,
+    "code": "H-002:3:baseline"
+  },
+  {
+    "item": 14,
+    "code": "H-006:3:semantic"
+  },
+  {
+    "item": 15,
+    "code": "H-004:2:semantic"
+  },
+  {
+    "item": 16,
+    "code": "H-005:1:baseline"
+  },
+  {
+    "item": 17,
+    "code": "H-003:1:baseline"
+  },
+  {
+    "item": 18,
+    "code": "H-001:2:semantic"
+  },
+  {
+    "item": 19,
+    "code": "H-002:3:semantic"
+  },
+  {
+    "item": 20,
+    "code": "H-008:1:semantic"
+  },
+  {
+    "item": 21,
+    "code": "H-002:1:semantic"
+  },
+  {
+    "item": 22,
+    "code": "H-003:2:semantic"
+  },
+  {
+    "item": 23,
+    "code": "H-004:3:semantic"
+  },
+  {
+    "item": 24,
+    "code": "H-004:1:baseline"
+  },
+  {
+    "item": 25,
+    "code": "H-004:3:baseline"
+  },
+  {
+    "item": 26,
+    "code": "H-001:3:baseline"
+  },
+  {
+    "item": 27,
+    "code": "H-001:3:semantic"
+  },
+  {
+    "item": 28,
+    "code": "H-004:1:semantic"
+  },
+  {
+    "item": 29,
+    "code": "H-007:2:baseline"
+  },
+  {
+    "item": 30,
+    "code": "H-006:2:baseline"
+  },
+  {
+    "item": 31,
+    "code": "H-007:1:baseline"
+  },
+  {
+    "item": 32,
+    "code": "H-001:1:semantic"
+  },
+  {
+    "item": 33,
+    "code": "H-003:2:baseline"
+  },
+  {
+    "item": 34,
+    "code": "H-005:3:baseline"
+  },
+  {
+    "item": 35,
+    "code": "H-006:1:baseline"
+  },
+  {
+    "item": 36,
+    "code": "H-007:3:semantic"
+  },
+  {
+    "item": 37,
+    "code": "H-001:2:baseline"
+  },
+  {
+    "item": 38,
+    "code": "H-006:1:semantic"
+  },
+  {
+    "item": 39,
+    "code": "H-003:1:semantic"
+  },
+  {
+    "item": 40,
+    "code": "H-002:2:semantic"
+  },
+  {
+    "item": 41,
+    "code": "H-006:2:semantic"
+  },
+  {
+    "item": 42,
+    "code": "H-005:1:semantic"
+  },
+  {
+    "item": 43,
+    "code": "H-005:2:baseline"
+  },
+  {
+    "item": 44,
+    "code": "H-008:3:baseline"
+  },
+  {
+    "item": 45,
+    "code": "H-008:2:semantic"
+  },
+  {
+    "item": 46,
+    "code": "H-006:3:baseline"
+  },
+  {
+    "item": 47,
+    "code": "H-008:3:semantic"
+  },
+  {
+    "item": 48,
+    "code": "H-007:2:semantic"
+  }
+]

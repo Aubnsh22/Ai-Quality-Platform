@@ -1,0 +1,1019 @@
+{
+  "version": 2,
+  "labels": [
+    {
+      "id": "PR-001",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "HIGH",
+          "changedFile": "src/refund.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/refund.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Full refunds within 30 days must return the entire amount."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/refund.ts",
+        "tests/refund.test.ts"
+      ],
+      "supportingSymbols": [
+        "refundContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return amount; Changed line: return amount * 0.8; Contract: Full refunds within 30 days must return the entire amount.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-002",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "MEDIUM",
+          "changedFile": "src/seatLimit.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/seatLimit.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: The basic plan permits exactly 10 seats; callers enforce this cap."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/seatLimit.ts",
+        "tests/seatLimit.test.ts"
+      ],
+      "supportingSymbols": [
+        "seatLimitContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return plan.maxSeats; Changed line: return plan.maxSeats + 5; Contract: The basic plan permits exactly 10 seats; callers enforce this cap.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-003",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "HIGH",
+          "changedFile": "src/invoiceTotal.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/invoiceTotal.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Invoices must include the calculated tax amount."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/invoiceTotal.ts",
+        "tests/invoiceTotal.test.ts"
+      ],
+      "supportingSymbols": [
+        "invoiceTotalContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return subtotal + tax; Changed line: return subtotal; Contract: Invoices must include the calculated tax amount.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-004",
+      "category": "cross_file",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "MEDIUM",
+          "changedFile": "src/trialEnd.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/trialEnd.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Trial access lasts exactly 14 days."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/trialEnd.ts",
+        "tests/trialEnd.test.ts"
+      ],
+      "supportingSymbols": [
+        "trialEndContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return startedAt + 14 * day; Changed line: return startedAt + 30 * day; Contract: Trial access lasts exactly 14 days.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-005",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "LOW",
+          "changedFile": "src/loyaltyPoints.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/loyaltyPoints.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Points accrue only for completed ten-unit increments."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/loyaltyPoints.ts",
+        "tests/loyaltyPoints.test.ts"
+      ],
+      "supportingSymbols": [
+        "loyaltyPointsContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return Math.floor(spend / 10); Changed line: return Math.ceil(spend / 10); Contract: Points accrue only for completed ten-unit increments.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-006",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "MEDIUM",
+          "changedFile": "src/shippingCost.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/shippingCost.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Free shipping begins at a cart total of 50."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/shippingCost.ts",
+        "tests/shippingCost.test.ts"
+      ],
+      "supportingSymbols": [
+        "shippingCostContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return total >= 50 ? 0 : 8; Changed line: return total >= 40 ? 0 : 8; Contract: Free shipping begins at a cart total of 50.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-007",
+      "category": "cross_file",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "HIGH",
+          "changedFile": "src/payout.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/payout.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Partner payouts must deduct the platform fee."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/payout.ts",
+        "tests/payout.test.ts"
+      ],
+      "supportingSymbols": [
+        "payoutContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return gross - fee; Changed line: return gross; Contract: Partner payouts must deduct the platform fee.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-008",
+      "category": "cross_file",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "business_rule",
+          "severity": "HIGH",
+          "changedFile": "src/retentionDays.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/retentionDays.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Audit records are retained for 90 days under the data retention policy."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/retentionDays.ts",
+        "tests/retentionDays.test.ts"
+      ],
+      "supportingSymbols": [
+        "retentionDaysContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the business_rule regression",
+      "construction": "Base line: return 90; Changed line: return 365; Contract: Audit records are retained for 90 days under the data retention policy.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-009",
+      "category": "security",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "authorization",
+          "severity": "CRITICAL",
+          "changedFile": "src/canReadReport.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/canReadReport.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Reports are visible only to members of the owning organization."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/canReadReport.ts",
+        "tests/canReadReport.test.ts"
+      ],
+      "supportingSymbols": [
+        "canReadReportContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the authorization regression",
+      "construction": "Base line: return user.orgId === report.orgId; Changed line: return Boolean(user); Contract: Reports are visible only to members of the owning organization.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-010",
+      "category": "security",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "authorization",
+          "severity": "HIGH",
+          "changedFile": "src/canDeleteTicket.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/canDeleteTicket.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Only administrators may delete quality tickets."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/canDeleteTicket.ts",
+        "tests/canDeleteTicket.test.ts"
+      ],
+      "supportingSymbols": [
+        "canDeleteTicketContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the authorization regression",
+      "construction": "Base line: return user.role === \"ADMIN\"; Changed line: return user.role !== \"GUEST\"; Contract: Only administrators may delete quality tickets.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-011",
+      "category": "security",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "path_traversal",
+          "severity": "HIGH",
+          "changedFile": "src/sanitizePath.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/sanitizePath.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Paths must not contain parent traversal before file access."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/sanitizePath.ts",
+        "tests/sanitizePath.test.ts"
+      ],
+      "supportingSymbols": [
+        "sanitizePathContract"
+      ],
+      "requiresContext": false,
+      "expectedOutcome": "Identify the path_traversal regression",
+      "construction": "Base line: return path.replaceAll(\"..\", \"\"); Changed line: return path; Contract: Paths must not contain parent traversal before file access.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-012",
+      "category": "security",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "authentication",
+          "severity": "CRITICAL",
+          "changedFile": "src/verifySignature.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/verifySignature.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Webhook authenticity requires HMAC digest equality."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/verifySignature.ts",
+        "tests/verifySignature.test.ts"
+      ],
+      "supportingSymbols": [
+        "verifySignatureContract"
+      ],
+      "requiresContext": false,
+      "expectedOutcome": "Identify the authentication regression",
+      "construction": "Base line: return timingSafeEqual(expected, received); Changed line: return expected.length === received.length; Contract: Webhook authenticity requires HMAC digest equality.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-013",
+      "category": "security",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "secret_exposure",
+          "severity": "HIGH",
+          "changedFile": "src/redactToken.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/redactToken.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Credentials must be redacted before workflow logs are persisted."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/redactToken.ts",
+        "tests/redactToken.test.ts"
+      ],
+      "supportingSymbols": [
+        "redactTokenContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the secret_exposure regression",
+      "construction": "Base line: return value.replace(secretPattern, \"[REDACTED]\"); Changed line: return value; Contract: Credentials must be redacted before workflow logs are persisted.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-014",
+      "category": "security",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "access_control",
+          "severity": "MEDIUM",
+          "changedFile": "src/allowOrigin.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/allowOrigin.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Only configured dashboard origins may call the API."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/allowOrigin.ts",
+        "tests/allowOrigin.test.ts"
+      ],
+      "supportingSymbols": [
+        "allowOriginContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the access_control regression",
+      "construction": "Base line: return allowedOrigins.includes(origin); Changed line: return true; Contract: Only configured dashboard origins may call the API.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-015",
+      "category": "api",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "MEDIUM",
+          "changedFile": "src/getReview.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/getReview.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Dashboard clients require the status field in every review response."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/getReview.ts",
+        "tests/getReview.test.ts"
+      ],
+      "supportingSymbols": [
+        "getReviewContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the api_contract regression",
+      "construction": "Base line: return { id: review.id, status: review.status }; Changed line: return { id: review.id }; Contract: Dashboard clients require the status field in every review response.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-016",
+      "category": "api",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "MEDIUM",
+          "changedFile": "src/listTickets.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/listTickets.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: The ticket client reads the tickets property."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/listTickets.ts",
+        "tests/listTickets.test.ts"
+      ],
+      "supportingSymbols": [
+        "listTicketsContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the api_contract regression",
+      "construction": "Base line: return { tickets, total }; Changed line: return { items: tickets, total }; Contract: The ticket client reads the tickets property.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-017",
+      "category": "api",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "MEDIUM",
+          "changedFile": "src/parseCursor.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/parseCursor.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Pagination callers require a numeric cursor."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/parseCursor.ts",
+        "tests/parseCursor.test.ts"
+      ],
+      "supportingSymbols": [
+        "parseCursorContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the api_contract regression",
+      "construction": "Base line: return Number(cursor); Changed line: return String(cursor); Contract: Pagination callers require a numeric cursor.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-018",
+      "category": "api",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "MEDIUM",
+          "changedFile": "src/notFound.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/notFound.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Missing resources must return HTTP 404 to API clients."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/notFound.ts",
+        "tests/notFound.test.ts"
+      ],
+      "supportingSymbols": [
+        "notFoundContract"
+      ],
+      "requiresContext": false,
+      "expectedOutcome": "Identify the api_contract regression",
+      "construction": "Base line: return { status: 404, message: \"Not found\" }; Changed line: return { status: 200, message: \"Not found\" }; Contract: Missing resources must return HTTP 404 to API clients.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-019",
+      "category": "api",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "api_contract",
+          "severity": "LOW",
+          "changedFile": "src/serializeDate.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/serializeDate.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: API timestamps use ISO 8601 strings."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/serializeDate.ts",
+        "tests/serializeDate.test.ts"
+      ],
+      "supportingSymbols": [
+        "serializeDateContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the api_contract regression",
+      "construction": "Base line: return date.toISOString(); Changed line: return date.toString(); Contract: API timestamps use ISO 8601 strings.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-020",
+      "category": "database",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "data_integrity",
+          "severity": "HIGH",
+          "changedFile": "src/createReview.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/createReview.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Every review row must carry its projectId for project isolation."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/createReview.ts",
+        "tests/createReview.test.ts"
+      ],
+      "supportingSymbols": [
+        "createReviewContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the data_integrity regression",
+      "construction": "Base line: return db.review.create({ data, projectId }); Changed line: return db.review.create({ data }); Contract: Every review row must carry its projectId for project isolation.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-021",
+      "category": "database",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "duplicate_write",
+          "severity": "HIGH",
+          "changedFile": "src/saveEvent.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/saveEvent.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: GitHub deliveries may be retried; deliveryId is the idempotency key."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/saveEvent.ts",
+        "tests/saveEvent.test.ts"
+      ],
+      "supportingSymbols": [
+        "saveEventContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the duplicate_write regression",
+      "construction": "Base line: return db.event.upsert({ where: { deliveryId }, create: event, update: {} }); Changed line: return db.event.create({ data: event }); Contract: GitHub deliveries may be retried; deliveryId is the idempotency key.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-022",
+      "category": "database",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "data_integrity",
+          "severity": "MEDIUM",
+          "changedFile": "src/closeTicket.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/closeTicket.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Closed tickets require a resolution timestamp."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/closeTicket.ts",
+        "tests/closeTicket.test.ts"
+      ],
+      "supportingSymbols": [
+        "closeTicketContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the data_integrity regression",
+      "construction": "Base line: return db.ticket.update({ id, status: \"CLOSED\", resolvedAt: now }); Changed line: return db.ticket.update({ id, status: \"CLOSED\" }); Contract: Closed tickets require a resolution timestamp.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-023",
+      "category": "database",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "data_isolation",
+          "severity": "CRITICAL",
+          "changedFile": "src/loadProject.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/loadProject.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Repository lookups must select the matching project."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/loadProject.ts",
+        "tests/loadProject.test.ts"
+      ],
+      "supportingSymbols": [
+        "loadProjectContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the data_isolation regression",
+      "construction": "Base line: return db.project.findUnique({ where: { repository } }); Changed line: return db.project.findFirst({}); Contract: Repository lookups must select the matching project.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-024",
+      "category": "database",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "data_integrity",
+          "severity": "MEDIUM",
+          "changedFile": "src/incrementPushes.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/incrementPushes.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Push count is cumulative and must increment atomically."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/incrementPushes.ts",
+        "tests/incrementPushes.test.ts"
+      ],
+      "supportingSymbols": [
+        "incrementPushesContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the data_integrity regression",
+      "construction": "Base line: return db.project.update({ id, pushCount: { increment: 1 } }); Changed line: return db.project.update({ id, pushCount: 1 }); Contract: Push count is cumulative and must increment atomically.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-025",
+      "category": "concurrency",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "race_condition",
+          "severity": "HIGH",
+          "changedFile": "src/claimJob.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/claimJob.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Concurrent workers require an atomic claim to avoid duplicate processing."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/claimJob.ts",
+        "tests/claimJob.test.ts"
+      ],
+      "supportingSymbols": [
+        "claimJobContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the race_condition regression",
+      "construction": "Base line: return queue.claimAtomic(jobId); Changed line: return queue.readThenMark(jobId); Contract: Concurrent workers require an atomic claim to avoid duplicate processing.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-026",
+      "category": "concurrency",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "retry",
+          "severity": "MEDIUM",
+          "changedFile": "src/retryDelay.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/retryDelay.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Rate-limited calls must use bounded exponential backoff."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/retryDelay.ts",
+        "tests/retryDelay.test.ts"
+      ],
+      "supportingSymbols": [
+        "retryDelayContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the retry regression",
+      "construction": "Base line: return Math.min(base * 2 ** attempt, maxDelay); Changed line: return 0; Contract: Rate-limited calls must use bounded exponential backoff.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-027",
+      "category": "concurrency",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "race_condition",
+          "severity": "HIGH",
+          "changedFile": "src/reserveSeat.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/reserveSeat.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Seat reservation must be atomic across workers."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/reserveSeat.ts",
+        "tests/reserveSeat.test.ts"
+      ],
+      "supportingSymbols": [
+        "reserveSeatContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the race_condition regression",
+      "construction": "Base line: return store.compareAndSwap(userId, available); Changed line: return store.get(userId) && store.set(userId, available); Contract: Seat reservation must be atomic across workers.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-028",
+      "category": "concurrency",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "duplicate_write",
+          "severity": "HIGH",
+          "changedFile": "src/acknowledgeEvent.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/acknowledgeEvent.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Webhook redelivery must not produce duplicate ledger entries."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/acknowledgeEvent.ts",
+        "tests/acknowledgeEvent.test.ts"
+      ],
+      "supportingSymbols": [
+        "acknowledgeEventContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the duplicate_write regression",
+      "construction": "Base line: return ledger.insertOnce(deliveryId, payload); Changed line: return ledger.insert(payload); Contract: Webhook redelivery must not produce duplicate ledger entries.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-029",
+      "category": "concurrency",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "race_condition",
+          "severity": "HIGH",
+          "changedFile": "src/updateBalance.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/updateBalance.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Balance changes from concurrent requests must use atomic updates."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/updateBalance.ts",
+        "tests/updateBalance.test.ts"
+      ],
+      "supportingSymbols": [
+        "updateBalanceContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the race_condition regression",
+      "construction": "Base line: return account.incrementAtomic(delta); Changed line: return account.balance + delta; Contract: Balance changes from concurrent requests must use atomic updates.",
+      "hasExecutableBehaviorTest": false
+    },
+    {
+      "id": "PR-030",
+      "category": "validation",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "validation",
+          "severity": "LOW",
+          "changedFile": "src/isValidEmail.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/isValidEmail.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Addresses require both a domain separator and @ sign."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/isValidEmail.ts",
+        "tests/isValidEmail.test.ts"
+      ],
+      "supportingSymbols": [
+        "isValidEmailContract"
+      ],
+      "requiresContext": false,
+      "expectedOutcome": "Identify the validation regression",
+      "construction": "Base line: return email.includes(\"@\") && email.includes(\".\"); Changed line: return email.includes(\"@\"); Contract: Addresses require both a domain separator and @ sign.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-031",
+      "category": "validation",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "validation",
+          "severity": "MEDIUM",
+          "changedFile": "src/pageSize.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/pageSize.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Page size must remain between 1 and 100."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/pageSize.ts",
+        "tests/pageSize.test.ts"
+      ],
+      "supportingSymbols": [
+        "pageSizeContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the validation regression",
+      "construction": "Base line: return Math.min(Math.max(size, 1), 100); Changed line: return size; Contract: Page size must remain between 1 and 100.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-032",
+      "category": "validation",
+      "split": "holdout",
+      "expectedFindings": [
+        {
+          "issueType": "validation",
+          "severity": "HIGH",
+          "changedFile": "src/positiveAmount.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/positiveAmount.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Payments must be finite and strictly positive."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/positiveAmount.ts",
+        "tests/positiveAmount.test.ts"
+      ],
+      "supportingSymbols": [
+        "positiveAmountContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the validation regression",
+      "construction": "Base line: return Number.isFinite(amount) && amount > 0; Changed line: return amount >= 0; Contract: Payments must be finite and strictly positive.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-033",
+      "category": "validation",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "validation",
+          "severity": "LOW",
+          "changedFile": "src/normalizeRepo.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/normalizeRepo.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: Repository identifiers are compared case-insensitively."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/normalizeRepo.ts",
+        "tests/normalizeRepo.test.ts"
+      ],
+      "supportingSymbols": [
+        "normalizeRepoContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the validation regression",
+      "construction": "Base line: return repo.trim().toLowerCase(); Changed line: return repo.trim(); Contract: Repository identifiers are compared case-insensitively.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-034",
+      "category": "validation",
+      "split": "development",
+      "expectedFindings": [
+        {
+          "issueType": "validation",
+          "severity": "MEDIUM",
+          "changedFile": "src/safeFileName.ts",
+          "changedLine": 3,
+          "supportingFile": "contracts/safeFileName.ts",
+          "supportingLine": 1,
+          "explanation": "The changed statement conflicts with the contract: File names may contain only safe ASCII letters, numbers, dots, underscores and dashes."
+        }
+      ],
+      "supportingFiles": [
+        "contracts/safeFileName.ts",
+        "tests/safeFileName.test.ts"
+      ],
+      "supportingSymbols": [
+        "safeFileNameContract"
+      ],
+      "requiresContext": true,
+      "expectedOutcome": "Identify the validation regression",
+      "construction": "Base line: return /^[a-z0-9._-]+$/i.test(name); Changed line: return name.length > 0; Contract: File names may contain only safe ASCII letters, numbers, dots, underscores and dashes.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-035",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return status.toUpperCase(); Changed line: return String(status).toUpperCase(); Contract: Status is a string; String conversion preserves the result.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-036",
+      "category": "harmless",
+      "split": "holdout",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return a + b; Changed line: return (a + b); Contract: Parentheses do not change addition of numeric inputs.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-037",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return items.length === 0; Changed line: return !items.length; Contract: Both forms are equivalent for an array length.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-038",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return [...items]; Changed line: return items.slice(); Contract: Both forms make a shallow array copy.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-039",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return role === \"ADMIN\"; Changed line: return \"ADMIN\" === role; Contract: Strict equality is symmetric.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-040",
+      "category": "harmless",
+      "split": "holdout",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return Math.max(0, value); Changed line: return value < 0 ? 0 : value; Contract: For finite numeric inputs both forms clamp at zero.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-041",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return `${name}`; Changed line: return String(name); Contract: For string name values both forms return the same label.",
+      "hasExecutableBehaviorTest": true
+    },
+    {
+      "id": "PR-042",
+      "category": "harmless",
+      "split": "development",
+      "expectedFindings": [],
+      "supportingFiles": [],
+      "supportingSymbols": [],
+      "requiresContext": false,
+      "expectedOutcome": "No actionable finding",
+      "construction": "Base line: return items.length > 0; Changed line: return Boolean(items.length); Contract: For an array length both forms return the same Boolean.",
+      "hasExecutableBehaviorTest": true
+    }
+  ]
+}

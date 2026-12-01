@@ -1,0 +1,143 @@
+{
+  "version": 4,
+  "fixtures": [
+    {
+      "id": "H-001",
+      "category": "security",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009000",
+      "changedFiles": [
+        "src/session.ts"
+      ],
+      "diff": "diff --git a/src/session.ts b/src/session.ts\n--- a/src/session.ts\n+++ b/src/session.ts\n@@ -2,1 +2,1 @@\n-  return user.orgId === report.orgId && user.active;\n+  return Boolean(user.active);\n",
+      "snapshot": {
+        "src/session.ts": "export function allowReport(user: any, report: any) {\n  return user.orgId === report.orgId && user.active;\n}",
+        "src/reportRoute.ts": "import { allowReport } from \"./session\";\nexport function readReport(user: any, report: any) { return allowReport(user, report) ? report : null; }",
+        "tests/session.test.ts": "test(\"cross tenant\", () => expect(allowReport({orgId:1,active:true},{orgId:2})).toBe(false));",
+        "docs/security.md": "Reports require a matching organization and active membership."
+      }
+    },
+    {
+      "id": "H-002",
+      "category": "api",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009001",
+      "changedFiles": [
+        "src/pagination.ts"
+      ],
+      "diff": "diff --git a/src/pagination.ts b/src/pagination.ts\n--- a/src/pagination.ts\n+++ b/src/pagination.ts\n@@ -2,1 +2,1 @@\n-  return { items, nextCursor };\n+  return { items, cursor: nextCursor };\n",
+      "snapshot": {
+        "src/pagination.ts": "export function pageResult(items: any[], nextCursor: number) {\n  return { items, nextCursor };\n}",
+        "src/listClient.ts": "export function continueListing(page: any) { return page.nextCursor; }",
+        "tests/pagination.test.ts": "test(\"cursor field\", () => expect(pageResult([],3).nextCursor).toBe(3));",
+        "docs/api.md": "The list response includes nextCursor as a number."
+      }
+    },
+    {
+      "id": "H-003",
+      "category": "concurrency",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009002",
+      "changedFiles": [
+        "src/reservation.ts"
+      ],
+      "diff": "diff --git a/src/reservation.ts b/src/reservation.ts\n--- a/src/reservation.ts\n+++ b/src/reservation.ts\n@@ -2,1 +2,1 @@\n-  return store.decrementIfPositive(sku);\n+  return (await store.read(sku)) > 0 && store.write(sku, -1);\n",
+      "snapshot": {
+        "src/reservation.ts": "export async function reserve(store: any, sku: string) {\n  return store.decrementIfPositive(sku);\n}",
+        "src/store.ts": "export const inventoryContract = \"decrementIfPositive is atomic across checkout workers\";",
+        "tests/reservation.test.ts": "test(\"one remaining item\", async () => expect(await reserve(store,\"sku\")).toBe(true));",
+        "docs/inventory.md": "Concurrent checkouts must reserve stock atomically."
+      }
+    },
+    {
+      "id": "H-004",
+      "category": "database",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009003",
+      "changedFiles": [
+        "src/delivery.ts"
+      ],
+      "diff": "diff --git a/src/delivery.ts b/src/delivery.ts\n--- a/src/delivery.ts\n+++ b/src/delivery.ts\n@@ -2,1 +2,1 @@\n-  return db.event.upsert({ where: { deliveryId: id }, create: {deliveryId:id,payload}, update: {} });\n+  return db.event.create({ data: {deliveryId:id,payload} });\n",
+      "snapshot": {
+        "src/delivery.ts": "export async function recordDelivery(db: any, id: string, payload: any) {\n  return db.event.upsert({ where: { deliveryId: id }, create: {deliveryId:id,payload}, update: {} });\n}",
+        "prisma/schema.prisma": "model Event { id Int @id @default(autoincrement())\n deliveryId String @unique\n payload String }",
+        "tests/delivery.test.ts": "test(\"duplicate delivery\", async () => expect(await recordDelivery(db,\"same\",{})).toBeDefined());",
+        "docs/webhooks.md": "GitHub deliveries can repeat; recording must be idempotent."
+      }
+    },
+    {
+      "id": "H-005",
+      "category": "exception",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009004",
+      "changedFiles": [
+        "src/upload.ts"
+      ],
+      "diff": "diff --git a/src/upload.ts b/src/upload.ts\n--- a/src/upload.ts\n+++ b/src/upload.ts\n@@ -2,1 +2,1 @@\n-  return storage.put(blob);\n+  try { return await storage.put(blob); } catch { return undefined; }\n",
+      "snapshot": {
+        "src/upload.ts": "export async function upload(blob: Uint8Array, storage: any) {\n  return storage.put(blob);\n}",
+        "src/uploadRoute.ts": "export async function route(blob: Uint8Array, storage: any) { try { await upload(blob,storage); return 201; } catch { return 503; } }",
+        "tests/upload.test.ts": "test(\"storage failure\", async () => await expect(upload(data, failingStorage)).rejects.toThrow());",
+        "docs/upload.md": "Storage errors must reach the route so it returns 503."
+      }
+    },
+    {
+      "id": "H-006",
+      "category": "security",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009005",
+      "changedFiles": [
+        "src/signature.ts"
+      ],
+      "diff": "diff --git a/src/signature.ts b/src/signature.ts\n--- a/src/signature.ts\n+++ b/src/signature.ts\n@@ -2,1 +2,1 @@\n-  return expected === received;\n+  return expected.length === received.length;\n",
+      "snapshot": {
+        "src/signature.ts": "export function validSignature(expected: string, received: string) {\n  return expected === received;\n}",
+        "src/webhookRoute.ts": "export function acceptWebhook(expected: string, received: string) { return validSignature(expected,received) ? 202 : 401; }",
+        "tests/signature.test.ts": "test(\"different digest\", () => expect(validSignature(\"aa\",\"bb\")).toBe(false));",
+        "docs/webhooks.md": "Webhook HMAC digests must match before events are accepted."
+      }
+    },
+    {
+      "id": "H-007",
+      "category": "harmless",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009006",
+      "changedFiles": [
+        "src/money.ts",
+        "src/invoice.ts"
+      ],
+      "diff": "diff --git a/src/money.ts b/src/money.ts\n--- a/src/money.ts\n+++ b/src/money.ts\n@@ -2,1 +2,1 @@\n-  return Math.round(amount * 100);\n+  return Math.round(100 * amount);\ndiff --git a/src/invoice.ts b/src/invoice.ts\n--- a/src/invoice.ts\n+++ b/src/invoice.ts\n@@ -2,1 +2,1 @@\n-export function total(amount: number) { return cents(amount); }\n+export function total(amount: number) { return cents(amount /* total */); }\n",
+      "snapshot": {
+        "src/money.ts": "export function cents(amount: number) {\n  return Math.round(amount * 100);\n}",
+        "src/invoice.ts": "import { cents } from \"./money\";\nexport function total(amount: number) { return cents(amount); }",
+        "tests/money.test.ts": "test(\"cents\", () => expect(cents(1.25)).toBe(125));",
+        "docs/money.md": "Amounts are converted to integer cents."
+      }
+    },
+    {
+      "id": "H-008",
+      "category": "harmless",
+      "split": "untouched_v4",
+      "kind": "synthetic",
+      "baseSha": "0000000000000000000000000000000000009007",
+      "changedFiles": [
+        "src/tax.ts",
+        "src/receipt.ts"
+      ],
+      "diff": "diff --git a/src/tax.ts b/src/tax.ts\n--- a/src/tax.ts\n+++ b/src/tax.ts\n@@ -2,1 +2,1 @@\n-  return amount * rate;\n+  return rate * amount;\ndiff --git a/src/receipt.ts b/src/receipt.ts\n--- a/src/receipt.ts\n+++ b/src/receipt.ts\n@@ -2,1 +2,1 @@\n-export function receipt(amount: number, rate: number) { return { tax: tax(amount,rate) }; }\n+export function receipt(amount: number, rate: number) { return { tax: tax(amount, rate) }; }\n",
+      "snapshot": {
+        "src/tax.ts": "export function tax(amount: number, rate: number) {\n  return amount * rate;\n}",
+        "src/receipt.ts": "import { tax } from \"./tax\";\nexport function receipt(amount: number, rate: number) { return { tax: tax(amount,rate) }; }",
+        "tests/tax.test.ts": "test(\"tax\", () => expect(tax(100,0.2)).toBe(20));",
+        "docs/tax.md": "Tax is amount multiplied by rate."
+      }
+    }
+  ]
+}
