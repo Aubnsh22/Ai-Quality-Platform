@@ -2,15 +2,15 @@
 
 <p align="center"><strong>Repository-aware pull request reviews, test suggestions, and delivery signals in one project workspace.</strong></p>
 
+![Running project dashboard populated with synthetic demonstration data](docs/assets/screenshots/dashboard.png)
+
+<sub>Real application capture with synthetic demonstration data.</sub>
+
 <p align="center"><img src="docs/assets/branding/stack-badges.svg" alt="TypeScript · Next.js · MySQL · Ollama" width="490"></p>
 
 <p align="center"><a href="docs/README.md">Documentation</a> · <a href="docs/RAG.md">RAG design</a> · <a href="docs/FINAL_EVALUATION.md">Evaluation</a> · <a href="docs/GETTING_STARTED.md">Get started</a></p>
 
 GitHub diffs often omit the policy, caller, or test that makes a change dangerous. AI Quality Platform indexes the pull request's **base commit**, retrieves related repository code with local embeddings, and supplies that evidence to the existing reviewer. Signed webhooks also drive GitHub comments, Jest suggestions, workflow failure analysis, tickets, and project dashboards. RAG is optional; diff-only review remains available when context cannot be retrieved.
-
-![Running project dashboard populated with synthetic demonstration data](docs/assets/screenshots/dashboard.png)
-
-<sub>Actual Next.js application captured locally in Microsoft Edge at 1600 × 1000 CSS pixels. The records are synthetic demonstration data, not a production deployment.</sub>
 
 ## What is implemented
 
