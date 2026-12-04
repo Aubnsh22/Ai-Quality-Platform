@@ -11,6 +11,7 @@ Start with [the project README](../README.md) for a one-page overview.
 | [Evaluation](FINAL_EVALUATION.md) | Experiments, results, errors, and limits of the evidence |
 | [Benchmark fixtures](../backend/evaluation/README.md) | Dataset construction, runner commands, and raw artifacts |
 | [Testing](TESTING.md) | Fast checks, integration fixtures, and what each test proves |
+| [Screenshot evidence](SHOWCASE_EVIDENCE.md) | Source links, exact snapshot counts, and metric definitions |
 | [Operations and security](OPERATIONS.md) | Secrets, project isolation, logging, and deployment boundaries |
 | [Architecture decisions](adr/README.md) | Decisions supported by measurements and implementation constraints |
 | [Project case study](PORTFOLIO.md) | Technical summary for interviews |

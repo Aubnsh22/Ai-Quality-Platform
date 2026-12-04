@@ -6,6 +6,8 @@
 
 <sub>Real application capture. The dashboard uses public GitHub history and recorded local verification runs in an isolated database; it is not a live production feed.</sub>
 
+The [screenshot evidence snapshot](docs/SHOWCASE_EVIDENCE.md) links the underlying repositories, pull request, CI run, and tracked issue, and explains exactly what each displayed metric counts.
+
 <p align="center"><img src="docs/assets/branding/stack-badges.svg" alt="TypeScript · Next.js · MySQL · Ollama" width="490"></p>
 
 <p align="center"><a href="docs/README.md">Documentation</a> · <a href="docs/RAG.md">RAG design</a> · <a href="docs/FINAL_EVALUATION.md">Evaluation</a> · <a href="docs/GETTING_STARTED.md">Get started</a></p>
