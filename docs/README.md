@@ -14,7 +14,7 @@ Start with [the project README](../README.md) for a one-page overview.
 | [Screenshot evidence](SHOWCASE_EVIDENCE.md) | Source links, exact snapshot counts, and metric definitions |
 | [Operations and security](OPERATIONS.md) | Secrets, project isolation, logging, and deployment boundaries |
 | [Architecture decisions](adr/README.md) | Decisions supported by measurements and implementation constraints |
-| [Project case study](PORTFOLIO.md) | Technical summary for interviews |
+| [Engineering case study](CASE_STUDY.md) | Problem, implementation, measured results, and remaining limits |
 | [Branching strategy](BRANCHING_STRATEGY.md) | Repository workflow |
 
 All screenshots in [assets/screenshots](assets/screenshots/) are captures of the running local UI populated from public GitHub records and actual local verification runs in an isolated database. Archived events retain their original timestamps and source URLs. The screenshots are a historical view, not evidence of a continuously running production deployment. Charts in [assets/charts](assets/charts/) are generated from saved raw artifacts with `python docs/scripts/generate-charts.py`.
