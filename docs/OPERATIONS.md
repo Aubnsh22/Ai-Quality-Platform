@@ -25,8 +25,8 @@ Use a private `.env`; never commit tokens or model prompts containing private so
 
 The index is keyed by project and PR base SHA; blob SHA supports reuse and changed-file invalidation. The retrieval path has keyword fallback when local embeddings are unavailable or incompatible. If no usable context is found, the review path can continue diff-only. A missing review model cannot be repaired by retrieval fallback. Webhook delivery IDs help prevent duplicate event processing; test this against your deployment topology before relying on exactly-once behavior.
 
-Log IDs, timing, outcomes, and counts instead of credentials or source snippets. Local fixture and synthetic screenshot data are safe to share; production traces may contain private repository names or user details. The current benchmark does not measure large-repository or concurrent production load.
+Log IDs, timing, outcomes, and counts instead of credentials or source snippets. The screenshot archive imports only public GitHub repositories, but still review captures before sharing because issue text and comments are user-authored. Production traces may contain private repository names or user details. The current benchmark does not measure large-repository or concurrent production load.
 
 ## n8n
 
-The existing [quality-ticket workflow](../n8n/quality-ticket-workflow.json) is an optional integration. Import it into your own n8n instance, configure notification destinations, activate it, and set `N8N_WEBHOOK_URL`. The local screenshot demo does not assert that external notifications were delivered.
+The existing [quality-ticket workflow](../n8n/quality-ticket-workflow.json) is an optional integration. Import it into your own n8n instance, configure notification destinations, activate it, and set `N8N_WEBHOOK_URL`. The screenshot archive does not assert that external notifications were delivered.

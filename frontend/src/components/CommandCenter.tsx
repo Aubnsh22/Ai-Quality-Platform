@@ -237,7 +237,7 @@ function QualityChart({ trend }: { trend: DashboardOverview["trend"] }) {
             Engineering activity
           </h2>
           <p className="mt-1 text-[10px] text-[#7488bd]">
-            Live review, event, workflow and ticket volume
+            Recorded review, event, workflow and ticket volume
           </p>
         </div>
         <div className="flex items-center gap-4 text-[9px] text-[#8195ca]">
@@ -388,7 +388,7 @@ function AutomationCard({ overview }: { overview?: DashboardOverview }) {
     },
     {
       icon: TestTube2,
-      label: "TNR passed",
+      label: "Tests passed",
       value: metrics?.tnrPassed ?? "No data yet",
       progress: metrics?.tnrSuccessRate ?? 0,
     },
@@ -480,9 +480,9 @@ function RepositoryTable({
             Repository health
           </h2>
           <p className="mt-1 text-[10px] text-[#7187bb]">
-            <span className="text-[#4ce0b7]">Live</span> {repositories.length}{" "}
+            <span className="text-[#4ce0b7]">Tracked</span> {repositories.length}{" "}
             {repositories.length === 1 ? "repository" : "repositories"}{" "}
-            monitored
+            in workspace
           </p>
         </div>
         <Link
@@ -513,7 +513,7 @@ function RepositoryTable({
                   <th className="px-4 py-3 font-medium">Reviews</th>
                   <th className="px-4 py-3 font-medium">Open issues</th>
                   <th className="px-4 py-3 font-medium">Workflow</th>
-                  <th className="px-4 py-3 font-medium">TNR</th>
+                  <th className="px-4 py-3 font-medium">Tests</th>
                 </tr>
               </thead>
               <tbody>
@@ -538,7 +538,7 @@ function RepositoryTable({
                       </div>
                     </td>
                     <td className="px-4 text-xs font-semibold text-white">
-                      {repo.score}
+                      {repo.score ?? "—"}
                     </td>
                     <td className="px-4 text-xs text-[#cfddfa]">
                       {repo.reviews}
@@ -583,7 +583,7 @@ function RepositoryTable({
                     </p>
                   </div>
                   <p className="text-lg font-semibold text-white">
-                    {repo.score}
+                    {repo.score ?? "—"}
                   </p>
                 </div>
                 <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px]">
@@ -592,7 +592,7 @@ function RepositoryTable({
                   </span>
                   <span className="text-[#b9caed]">{repo.openIssues} open</span>
                   <span className="text-[#b9caed]">
-                    TNR{" "}
+                    Tests{" "}
                     {repo.tnrSuccessRate == null
                       ? "—"
                       : `${repo.tnrSuccessRate}%`}
@@ -626,7 +626,7 @@ function ActivityCard({
             Recent AI reviews
           </h2>
         </div>
-        <span className="text-[9px] text-[#53699f]">Live</span>
+        <span className="text-[9px] text-[#53699f]">Recorded</span>
       </div>
       <div className="mt-4 space-y-2">
         {rows.length ? (
@@ -723,7 +723,7 @@ export default function CommandCenter({
       },
       {
         icon: GitBranch,
-        label: "Pushes",
+        label: "Push CI runs",
         value: live?.pushes ?? "No data yet",
         loading: isLoading,
       },
@@ -754,14 +754,14 @@ export default function CommandCenter({
       },
       {
         icon: TestTube2,
-        label: "TNR passed",
+        label: "Tests passed",
         value: live?.tnrPassed ?? "No data yet",
         tone: "mint" as const,
         loading: isLoading,
       },
       {
         icon: ShieldCheck,
-        label: "TNR success rate",
+        label: "Test success rate",
         value:
           live?.tnrSuccessRate == null
             ? "No data yet"
@@ -859,14 +859,14 @@ export default function CommandCenter({
                     : "No review available"
                 }
               >
-                <p className="vision-micro p-5 pb-0">Review health</p>
+                <p className="vision-micro p-5 pb-0">Review processing</p>
                 <Gauge
                   value={
                     live?.reviewPassRate == null
                       ? "—"
                       : `${live.reviewPassRate}%`
                   }
-                  label="Pass rate"
+                  label="Completed"
                   color="blue"
                   score={reviewScore}
                 />

@@ -570,7 +570,7 @@ app.get(['/api/dashboard/overview', '/dashboard/overview'], requireAuth, require
                 where: projectWhere,
                 select: { id: true, name: true, repository: true, createdAt: true }
             }),
-            prisma.githubEvent.findMany({ where: { ...eventWhere, createdAt: { gte: since } }, select: { eventType: true, action: true, payload: true, createdAt: true } }),
+            prisma.githubEvent.findMany({ where: eventWhere, select: { eventType: true, action: true, payload: true, createdAt: true } }),
             prisma.review.findMany({ where: reviewWhere, select: { repoFullName: true, status: true, tnrScript: true, createdAt: true } }),
             prisma.ticket.findMany({ where: ticketWhere, select: { projectId: true, status: true, severity: true, category: true, createdAt: true, resolvedAt: true } }),
             prisma.workflowLog.findMany({ where: workflowWhere, select: { projectId: true, workflowName: true, status: true, source: true, createdAt: true } })
@@ -583,7 +583,8 @@ app.get(['/api/dashboard/overview', '/dashboard/overview'], requireAuth, require
             try { return Boolean(JSON.parse(event.payload)?.pull_request?.merged); } catch { return false; }
         }).length;
         const successfulReviews = reviews.filter(review => review.status === 'SUCCESS').length;
-        const tnrRuns = workflows.filter(run => /(?:tnr|jest|test)/i.test(`${run.workflowName || ''} ${run.source}`));
+        const isTestRun = (run: { workflowName: string | null; source: string }) => /\b(?:tnr|jest|tests?)\b/i.test(`${run.workflowName || ''} ${run.source}`);
+        const tnrRuns = workflows.filter(isTestRun);
         const tnrPassed = tnrRuns.filter(run => ['SUCCESS', 'COMPLETED'].includes(run.status)).length;
         const successfulWorkflows = workflows.filter(run => ['SUCCESS', 'COMPLETED'].includes(run.status)).length;
         const resolvedTickets = tickets.filter(ticket => ticket.resolvedAt);
@@ -611,13 +612,15 @@ app.get(['/api/dashboard/overview', '/dashboard/overview'], requireAuth, require
             const latestWorkflow = projectWorkflows.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
             const failures = projectWorkflows.filter(workflow => ['FAILURE', 'FAILED', 'CANCELLED', 'TIMED_OUT'].includes(workflow.status)).length;
             const critical = projectTickets.filter(ticket => ticket.severity === 'CRITICAL' && !['RESOLVED', 'CLOSED'].includes(ticket.status)).length;
-            const projectTnrRuns = projectWorkflows.filter(workflow => /(?:tnr|jest|test)/i.test(`${workflow.workflowName || ''} ${workflow.source}`));
+            const projectTnrRuns = projectWorkflows.filter(isTestRun);
             const projectTnrPassed = projectTnrRuns.filter(workflow => ['SUCCESS', 'COMPLETED'].includes(workflow.status)).length;
             return {
                 id: project.id,
                 name: project.name,
                 repository: project.repository,
-                score: Math.max(0, 100 - failures * 5 - critical * 15),
+                score: projectReviews.length || projectTickets.length || projectWorkflows.length
+                    ? Math.max(0, 100 - failures * 5 - critical * 15)
+                    : null,
                 reviews: projectReviews.length,
                 openIssues: projectTickets.filter(ticket => !['RESOLVED', 'CLOSED'].includes(ticket.status)).length,
                 workflow: latestWorkflow?.status || null,

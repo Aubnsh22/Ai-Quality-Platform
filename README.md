@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Repository-aware pull request reviews, test suggestions, and delivery signals in one project workspace.</strong></p>
 
-![Running project dashboard populated with synthetic demonstration data](docs/assets/screenshots/dashboard.png)
+![Running project dashboard populated with archived GitHub activity and executed local checks](docs/assets/screenshots/dashboard.png)
 
-<sub>Real application capture with synthetic demonstration data.</sub>
+<sub>Real application capture. The dashboard uses public GitHub history and recorded local verification runs in an isolated database; it is not a live production feed.</sub>
 
 <p align="center"><img src="docs/assets/branding/stack-badges.svg" alt="TypeScript · Next.js · MySQL · Ollama" width="490"></p>
 
@@ -22,7 +22,7 @@ GitHub diffs often omit the policy, caller, or test that makes a change dangerou
 | Workspace | Next.js dashboards, repository/project scope, reviews, tickets, logs, and administration |
 | Evaluation | Versioned synthetic PR fixtures, deterministic retrieval checks, resumable LLM runs, raw outputs and documented uncertainty |
 
-<p align="center"><img src="docs/assets/screenshots/review.png" alt="Actual AI review dialog with synthetic example review" width="49%"> <img src="docs/assets/screenshots/jest-suggestion.png" alt="Actual Jest suggestion tab with synthetic example" width="49%"></p>
+<p align="center"><img src="docs/assets/screenshots/review.png" alt="Archived AI review from a real GitHub pull request" width="49%"> <img src="docs/assets/screenshots/workflow-detail.png" alt="Recorded execution details from a real check" width="49%"></p>
 
 ## Evidence, with its limits
 
