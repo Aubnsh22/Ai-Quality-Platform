@@ -48,7 +48,7 @@ export interface DashboardOverview {
     id: number;
     name: string;
     repository: string;
-    score: number;
+    score: number | null;
     reviews: number;
     openIssues: number;
     workflow: string | null;

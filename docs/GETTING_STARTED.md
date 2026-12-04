@@ -35,23 +35,27 @@ Set `GITHUB_TOKEN` with access to the authorized repository and `GITHUB_WEBHOOK_
 
 ## Reproduce the screenshots
 
-The documentation screenshots came from a dedicated local schema named `ai_quality_docs_demo`. Apply existing migrations to that schema, then:
+The documentation screenshots came from a dedicated local schema named `ai_quality_docs_demo`. They combine public GitHub history with checks that were actually executed locally. The importer refuses any other database name. With Docker and the GitHub CLI authenticated, reproduce them with:
 
 ```powershell
-$env:DATABASE_URL='mysql://USER:PASSWORD@127.0.0.1:3306/ai_quality_docs_demo'
-$env:DOCS_DEMO_PASSWORD='choose-a-local-password-of-at-least-12-characters'
+docker run -d --name ai-quality-docs-showcase -p 127.0.0.1:3309:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=ai_quality_docs_demo mysql:8.4
+$env:DATABASE_URL='mysql://root@127.0.0.1:3309/ai_quality_docs_demo'
+$env:EVIDENCE_VIEWER_PASSWORD='choose-a-local-password-of-at-least-16-characters'
 cd backend
-npx tsx scripts/seed-docs-demo.ts
+npx prisma migrate deploy
+npx tsx scripts/import-github-history.ts
+npx tsx scripts/record-local-verification.ts
+npx tsx scripts/ensure-evidence-viewer.ts
 ```
 
-Start backend and frontend against that database. The seed script refuses other database names and marks all records as synthetic. For reproducible captures, return to the repository root and run:
+Start backend and frontend against that database, using the same `DATABASE_URL` override for the backend. The importer uses the GitHub CLI's authenticated account to read the listed public repositories. It stores source URLs and original event timestamps; it does not turn commits into push events or create fictional reviews. The verification script stores the exit code and output of each check. For captures, return to the repository root and run:
 
 ```powershell
 npm install --no-save --no-package-lock --prefix docs/.capture-tools playwright
 node docs/scripts/capture-screenshots.cjs
 ```
 
-Keep `DOCS_DEMO_PASSWORD` set. The script uses installed Microsoft Edge at 1600 × 1000 and saves seven PNGs. The capture tool is ignored and is not an application dependency.
+Keep `EVIDENCE_VIEWER_PASSWORD` set. The script uses installed Microsoft Edge at 1600 × 1000 and saves nine PNGs. The capture tool is ignored and is not an application dependency. Public GitHub activity changes over time, so fresh captures may show higher totals than the examples in this repository.
 
 ## Troubleshooting
 
